@@ -1,0 +1,275 @@
+schema_version: 0.2.0
+compounds:
+- schema_version: 0.2.0
+  id: vitae_glycoside
+  name: Vitae Glycoside
+  family_id: glycoside
+  role: source
+  maturity: connected
+  branch_ids:
+  - healing_preservation
+  description: A muted green restorative precursor that releases Vitaene through water-assisted heating.
+  tags:
+  - precursor
+  - water_favoring
+  phase_affinity:
+    water: 0.75
+    ethanol: 0.35
+    oil: 0.05
+  physical:
+    color: '#6E8E62'
+    color_strength: 0.52
+    opacity: 0.03
+    volatility: 0.0
+  effects: {}
+  progression:
+    minimum_tier: 0
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Muted Green Glycoside
+    observable_traits:
+    - green extraction
+    - weak effect while intact
+- schema_version: 0.2.0
+  id: vitaene
+  name: Vitaene
+  family_id: vital_compound
+  role: active
+  maturity: connected
+  branch_ids:
+  - healing_preservation
+  description: A vivid restorative active that can be stabilized in water or deliberately transferred into oil as
+    an ester.
+  tags:
+  - active
+  - heat_sensitive
+  - esterifiable
+  phase_affinity:
+    water: 0.9
+    ethanol: 0.45
+    oil: 0.15
+  physical:
+    color: '#35B36B'
+    color_strength: 0.88
+    opacity: 0.03
+    volatility: 0.01
+  effects:
+    healing: 0.85
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.22
+    light_sensitivity: 0.18
+    storage_note: Scorches rapidly at high heat unless protected in a stable complex.
+  knowledge:
+    initial_label: Emerald Restorative
+    observable_traits:
+    - vivid emerald color
+    - strong restorative response
+- schema_version: 0.2.0
+  id: azure_salt
+  name: Azure Salt
+  family_id: mineral_salt
+  role: reagent
+  maturity: connected
+  branch_ids:
+  - healing_preservation
+  - stimulation_volatiles
+  - shared_reagents_wastes
+  description: A pale blue stabilizing salt used to form durable restorative and cooling complexes.
+  tags:
+  - crystallizable
+  - stabilizer
+  - shared_reagent
+  phase_affinity:
+    water: 1.1
+    ethanol: 0.18
+    oil: 0.0
+  physical:
+    color: '#BFE9F5'
+    color_strength: 0.18
+    opacity: 0.01
+    volatility: 0.0
+  effects:
+    stability: 0.25
+    cooling: 0.1
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - crystallization_dish
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.035
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.07
+      - temperature_c: 60
+        capacity_eu_per_ml: 0.155
+      - temperature_c: 90
+        capacity_eu_per_ml: 0.22
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 1.0
+      - fraction: 0.5
+        multiplier: 0.55
+      - fraction: 0.9
+        multiplier: 0.15
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.1
+        growth_rate: 0.08
+        redissolution_rate: 0.12
+        crystal_color: '#BFE9F5'
+        filterability: 0.86
+  knowledge:
+    initial_label: Pale Blue Stabilizing Salt
+    observable_traits:
+    - frost-blue crystals in spirit-rich liquid
+- schema_version: 0.2.0
+  id: vitacline
+  name: Vitacline
+  family_id: complex
+  role: product
+  maturity: connected
+  branch_ids:
+  - healing_preservation
+  description: A blue-green Vitaene complex with reduced immediate potency but much greater storage stability.
+  tags:
+  - stable_complex
+  - storage
+  phase_affinity:
+    water: 0.75
+    ethanol: 0.25
+    oil: 0.02
+  physical:
+    color: '#4FAE8E'
+    color_strength: 0.62
+    opacity: 0.02
+    volatility: 0.0
+  effects:
+    healing: 0.68
+    stability: 0.78
+    duration: 0.35
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Blue-Green Restorative Complex
+    observable_traits:
+    - green shifts toward teal
+    - slower but durable healing
+- schema_version: 0.2.0
+  id: oleic_resin
+  name: Oleic Resin
+  family_id: resin
+  role: reagent
+  maturity: connected
+  branch_ids:
+  - healing_preservation
+  description: A golden reactive carrier resin that binds Vitaene into an oil-soluble slow-delivery ester.
+  tags:
+  - oil_favoring
+  - carrier
+  - reactive_resin
+  phase_affinity:
+    water: 0.02
+    ethanol: 0.45
+    oil: 1.4
+  physical:
+    color: '#D5A94D'
+    color_strength: 0.42
+    opacity: 0.03
+    volatility: 0.01
+    emulsifier_strength: 0.12
+  effects:
+    topical_delivery: 0.2
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - separatory_funnel
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Golden Carrier Resin
+    observable_traits:
+    - collects in the oil layer
+    - warm resinous sheen
+- schema_version: 0.2.0
+  id: viteryl_ester
+  name: Viteryl Ester
+  family_id: ester
+  role: product
+  maturity: connected
+  branch_ids:
+  - healing_preservation
+  description: An oil-soluble restorative ester with slow onset, long duration, and excellent topical delivery.
+  tags:
+  - oil_product
+  - slow_release
+  - alternate_success
+  phase_affinity:
+    water: 0.03
+    ethanol: 0.55
+    oil: 1.5
+  physical:
+    color: '#6EAE55'
+    color_strength: 0.72
+    opacity: 0.02
+    volatility: 0.01
+  effects:
+    healing: 0.62
+    topical_delivery: 0.92
+    duration: 0.72
+    onset: 0.08
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - separatory_funnel
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Green-Gold Restorative Oil
+    observable_traits:
+    - healing color migrates into the oil layer
+    - slow topical response
+- schema_version: 0.2.0
+  id: bitter_ash
+  name: Bitter Ash
+  family_id: degradation_product
+  role: waste
+  maturity: connected
+  branch_ids:
+  - healing_preservation
+  - stimulation_volatiles
+  description: A brown scorched residue produced by destroyed restorative or cooling actives.
+  tags:
+  - waste
+  - scorched
+  - filterable
+  phase_affinity:
+    water: 0.35
+    ethanol: 0.3
+    oil: 0.1
+  physical:
+    color: '#71543C'
+    color_strength: 0.72
+    opacity: 0.24
+    volatility: 0.0
+  effects:
+    nausea: 0.5
+    toxicity: 0.25
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Bitter Brown Ash
+    observable_traits:
+    - brown clouding
+    - sharp bitter smell

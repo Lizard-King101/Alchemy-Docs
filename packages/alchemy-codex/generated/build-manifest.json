@@ -1,0 +1,121 @@
+{
+  "codex_version": "0.2.0",
+  "source_digest": "9d42f5f6e9d269457692b9ec9b5c88faa11a02f13b9c34791b26f91849ab054e",
+  "files": [
+    {
+      "path": "contract\\constants.yaml",
+      "sha256": "0b6c7a88b440ce3065bc3c73a428209679941f3087256346d41f57d9309d6f7f",
+      "bytes": 1105
+    },
+    {
+      "path": "contract\\taxonomy.yaml",
+      "sha256": "1ead4a9c731f2c8ddc272042995d83c63bb8a24eb04f0695dd9df78d44b931e4",
+      "bytes": 1600
+    },
+    {
+      "path": "data\\apparatus.yaml",
+      "sha256": "ed04f79a1d9c80311a74d24c149c28dd3762dc9cca4e8878f6d38099bc8e82d9",
+      "bytes": 2562
+    },
+    {
+      "path": "data\\compounds\\analgesia-toxins.yaml",
+      "sha256": "d4d5ea6f3b9090aec2d7e88723ec5f9bd6db1579a4c47e6b3c641dc6cd857597",
+      "bytes": 7738
+    },
+    {
+      "path": "data\\compounds\\catalysts-reagents.yaml",
+      "sha256": "4acfe54b78ff946a3f430a7142e4dfe2e28bd96e5ca8bdf56fe5dfdd81cf6a00",
+      "bytes": 5962
+    },
+    {
+      "path": "data\\compounds\\dream-sleep.yaml",
+      "sha256": "aa996ed5abd8a6aa985e72db82f644de63e1718c9551bc695c4af670d0074f8e",
+      "bytes": 11852
+    },
+    {
+      "path": "data\\compounds\\healing-preservation.yaml",
+      "sha256": "cd8d85f735fc23cfc308567493cc4a0a65404b6a565df29b87942785df7d2f5c",
+      "bytes": 6881
+    },
+    {
+      "path": "data\\compounds\\stimulation-volatiles.yaml",
+      "sha256": "8a790198e68b886e3c579a5a613ea5ee4b98b2344496b79699b0c95985eb84a7",
+      "bytes": 7163
+    },
+    {
+      "path": "data\\compounds\\wastes-byproducts.yaml",
+      "sha256": "63fa4928d6d897d9fdf148dc1587958e1c18eb7605aa1611f57633f56d016843",
+      "bytes": 4691
+    },
+    {
+      "path": "data\\effects.yaml",
+      "sha256": "4110b52fb88fddbe4fad7c11c517de61b4b762e30155a27c1b4dad018a4d4f39",
+      "bytes": 1410
+    },
+    {
+      "path": "data\\experiments\\topology-experiment-index.yaml",
+      "sha256": "9a8e38425ec89f3ddb002c1ed36f42e376ac17b95102293dea2ca10992c71bb6",
+      "bytes": 1875
+    },
+    {
+      "path": "data\\families.yaml",
+      "sha256": "912c8748d575928cd4d041fb7d2093ef5a382c6dd9bbb71f278496f2f3c2c08d",
+      "bytes": 1975
+    },
+    {
+      "path": "data\\ingredients\\bloodroot.yaml",
+      "sha256": "1b262585c052168618b8b45c44d37d57569218ba9f6638d4638a22f848060721",
+      "bytes": 4545
+    },
+    {
+      "path": "data\\ingredients\\emberroot.yaml",
+      "sha256": "1dfbf82b7a3cd1e25745b36d8445681cbba6a974ad9a8667b19bbe0d8343991c",
+      "bytes": 4412
+    },
+    {
+      "path": "data\\ingredients\\moonflower.yaml",
+      "sha256": "bdfb953c1bd6e1fb4b16dd152a9def30da2be9291685e1a17e7f0cd4e2e9feb8",
+      "bytes": 4748
+    },
+    {
+      "path": "data\\ingredients\\silver_moss.yaml",
+      "sha256": "45fdecfd9fa87b7fbfffb2aa73e843f1ea7901503491215a69961733e191c480",
+      "bytes": 4641
+    },
+    {
+      "path": "data\\processes.yaml",
+      "sha256": "4b54147e8004aace2a2ccfa2089666dd3c48a9ef678a9c62f8422f5508482001",
+      "bytes": 2596
+    },
+    {
+      "path": "data\\reactions\\analgesia-toxins.yaml",
+      "sha256": "73b4c9ef497ee9cdee58728c1820aed3bca1ba03f8f27a55baf1a12633706264",
+      "bytes": 6123
+    },
+    {
+      "path": "data\\reactions\\dream-sleep.yaml",
+      "sha256": "2b287b8840cff4f5a2c4066d14085af09b2f87006b6acb837a9e5db448be2cfe",
+      "bytes": 12834
+    },
+    {
+      "path": "data\\reactions\\healing-preservation.yaml",
+      "sha256": "ca4f0798193a93c373756502beeafd0c29f25fe74924a3d55b86aa539edad498",
+      "bytes": 8331
+    },
+    {
+      "path": "data\\reactions\\shared-reagents-wastes.yaml",
+      "sha256": "53f45887e70ab7c5301278cee0174bd01b08a8307627aac62ca8cea65ef18ee9",
+      "bytes": 5478
+    },
+    {
+      "path": "data\\reactions\\stimulation-volatiles.yaml",
+      "sha256": "7826b556ee27eac0fb81029a0251bae4a69c9dddfd44d92ff1863a96e3736ff3",
+      "bytes": 9083
+    },
+    {
+      "path": "data\\solvents.yaml",
+      "sha256": "f724bc304ad4bd97587ea4fd33ffe6b8b6be3fefe6a0fa15dda9585f05d7ee8e",
+      "bytes": 1411
+    }
+  ]
+}

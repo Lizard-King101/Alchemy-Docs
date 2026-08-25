@@ -1,0 +1,131 @@
+ingredients:
+- schema_version: 0.1.0
+  id: moonflower
+  name: Moonflower
+  maturity: concept
+  progression_tier: 0
+  lore:
+    short: A pale marsh flower associated with sleep and vivid dreams.
+    source_regions:
+    - northern_marsh
+  matrix:
+    id: delicate_petal
+    type: fibrous_petal
+    base_mass_g_range:
+      minimum: 8.0
+      maximum: 12.0
+    solvent_accessibility:
+      water: 0.86
+      ethanol: 0.72
+      oil: 0.12
+    base_extraction_rate_per_s: 0.0042
+    heat_softening_c: 44
+    heat_rupture_c: 72
+    debris_profile: fine
+  baseline_compounds:
+  - compound_id: somnine
+    amount_eu_range: {minimum: 4.5, maximum: 6.0}
+  - compound_id: veiloside
+    amount_eu_range: {minimum: 3.0, maximum: 4.5}
+  - compound_id: lunal_salt
+    amount_eu_range: {minimum: 0.8, maximum: 1.4}
+  baseline_moisture_fraction: {minimum: 0.55, maximum: 0.70}
+  forms:
+    whole:
+      extraction_rate_multiplier: 0.65
+      oxidation_rate_multiplier: 0.70
+      debris_multiplier: 0.55
+      storage_rate_multiplier: 1.0
+      volatile_retention_multiplier: 1.0
+    dried:
+      extraction_rate_multiplier: 1.15
+      oxidation_rate_multiplier: 0.90
+      debris_multiplier: 0.90
+      storage_rate_multiplier: 0.45
+      volatile_retention_multiplier: 0.92
+    crushed:
+      extraction_rate_multiplier: 1.70
+      oxidation_rate_multiplier: 1.20
+      debris_multiplier: 1.40
+      storage_rate_multiplier: 1.15
+      volatile_retention_multiplier: 0.96
+  variation_profiles:
+    regions:
+      northern_marsh:
+        compound_multipliers:
+          veiloside: {minimum: 1.05, maximum: 1.20}
+        moisture_fraction_add: {minimum: 0.02, maximum: 0.06}
+        visible_trait_ids: [marsh_dark_edges]
+    seasons:
+      wet:
+        compound_multipliers:
+          veiloside: {minimum: 1.08, maximum: 1.18}
+        moisture_fraction_add: {minimum: 0.08, maximum: 0.15}
+        attribute_multipliers:
+          solvent_penetration: {minimum: 0.82, maximum: 0.92}
+        visible_trait_ids: [wet_dark_petals]
+      dry:
+        compound_multipliers:
+          somnine: {minimum: 1.05, maximum: 1.12}
+          veiloside: {minimum: 0.95, maximum: 1.02}
+        moisture_fraction_add: {minimum: -0.16, maximum: -0.10}
+        mass_multiplier: {minimum: 0.82, maximum: 0.92}
+        attribute_multipliers:
+          thermal_fragility: {minimum: 1.05, maximum: 1.15}
+        visible_trait_ids: [dry_brittle_petals]
+    suppliers:
+      old_marta:
+        price_multiplier: {minimum: 0.96, maximum: 1.04}
+        visible_trait_ids: [twine_tied_bundle]
+    grades:
+      common:
+        compound_multipliers:
+          somnine: {minimum: 0.94, maximum: 1.02}
+        price_multiplier: {minimum: 0.90, maximum: 1.00}
+        visible_trait_ids: [mixed_bloom_sizes]
+      premium:
+        compound_multipliers:
+          somnine: {minimum: 1.08, maximum: 1.18}
+          veiloside: {minimum: 1.04, maximum: 1.10}
+        mass_multiplier: {minimum: 0.96, maximum: 1.04}
+        price_multiplier: {minimum: 1.35, maximum: 1.55}
+        visible_trait_ids: [even_pale_blooms]
+    lot_variation:
+      compound_multipliers:
+        somnine: {minimum: 0.97, maximum: 1.03}
+        veiloside: {minimum: 0.97, maximum: 1.03}
+        lunal_salt: {minimum: 0.95, maximum: 1.05}
+      moisture_fraction_add: {minimum: -0.015, maximum: 0.015}
+      mass_multiplier: {minimum: 0.96, maximum: 1.04}
+      price_multiplier: {minimum: 0.96, maximum: 1.04}
+  baseline_visible_trait_ids: [pale_lunar_bloom]
+  observations:
+  - id: pale_lunar_bloom
+    text: The petals have a faint pearl sheen.
+  - id: marsh_dark_edges
+    text: The petal edges are darkened by marsh moisture.
+  - id: wet_dark_petals
+    text: The petals are unusually dark and cool to the touch.
+  - id: dry_brittle_petals
+    text: The pale petals feel light and brittle.
+  - id: twine_tied_bundle
+    text: The stems are tied in Old Marta's blue marsh twine.
+  - id: mixed_bloom_sizes
+    text: Large and small blooms are mixed together.
+  - id: even_pale_blooms
+    text: The blooms are evenly sized and carefully sorted.
+  authoring_notes:
+    intended_route: Warm a water-rich extraction gently to release Veiline while retaining Somnine.
+    fair_trap: Violet chemistry remains visible even while excessive heat quietly degrades Somnine.
+    clues:
+    - Wet, dark petals signal extra moisture and slower spirit penetration.
+    - Brittleness signals a dry lot that is more heat-fragile.
+    alternate_products:
+    - Sedative infusion
+    - Oneirite feedstock
+    - Dreamglass crystals and reusable mother liquor
+    trap_solutions:
+    - Use covered gentle heat below the Somnine degradation window.
+    - Separate activation and synthesis into controlled stages.
+  commercial:
+    base_price: 14

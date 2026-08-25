@@ -1,0 +1,114 @@
+ingredients:
+- schema_version: 0.1.0
+  id: silver_moss
+  name: Silver Moss
+  maturity: concept
+  progression_tier: 1
+  lore:
+    short: A metallic lichen whose silver threads carry catalytic resin and green mineral salts.
+    source_regions:
+    - chalk_fens
+  matrix:
+    id: mineral_lichen_mesh
+    type: mineral_moss
+    base_mass_g_range: {minimum: 7.0, maximum: 11.0}
+    solvent_accessibility: {water: 0.68, ethanol: 0.82, oil: 0.42}
+    base_extraction_rate_per_s: 0.0031
+    heat_softening_c: 52
+    heat_rupture_c: 96
+    debris_profile: mineral
+  baseline_compounds:
+  - compound_id: argent_resin
+    amount_eu_range: {minimum: 0.7, maximum: 1.5}
+  - compound_id: verdant_salt
+    amount_eu_range: {minimum: 1.8, maximum: 3.4}
+  baseline_moisture_fraction: {minimum: 0.18, maximum: 0.34}
+  forms:
+    whole:
+      extraction_rate_multiplier: 0.58
+      oxidation_rate_multiplier: 0.55
+      debris_multiplier: 0.65
+      storage_rate_multiplier: 0.70
+      volatile_retention_multiplier: 1.0
+    dried:
+      extraction_rate_multiplier: 1.02
+      oxidation_rate_multiplier: 0.78
+      debris_multiplier: 1.0
+      storage_rate_multiplier: 0.40
+      volatile_retention_multiplier: 1.0
+    crushed:
+      extraction_rate_multiplier: 1.62
+      oxidation_rate_multiplier: 1.42
+      debris_multiplier: 1.75
+      storage_rate_multiplier: 1.08
+      volatile_retention_multiplier: 1.0
+  variation_profiles:
+    regions:
+      chalk_fens:
+        compound_multipliers:
+          verdant_salt: {minimum: 1.05, maximum: 1.18}
+        attribute_multipliers:
+          mineral_debris: {minimum: 1.08, maximum: 1.22}
+        visible_trait_ids: [chalk_dusted_threads]
+    seasons:
+      rain:
+        moisture_fraction_add: {minimum: 0.07, maximum: 0.13}
+        compound_multipliers:
+          argent_resin: {minimum: 1.03, maximum: 1.10}
+        visible_trait_ids: [supple_silver_threads]
+      dry:
+        moisture_fraction_add: {minimum: -0.09, maximum: -0.04}
+        attribute_multipliers:
+          mineral_debris: {minimum: 1.10, maximum: 1.28}
+        visible_trait_ids: [powdery_mineral_crust]
+    suppliers:
+      fen_collectors:
+        price_multiplier: {minimum: 0.95, maximum: 1.05}
+        visible_trait_ids: [reed_paper_packet]
+    grades:
+      low:
+        compound_multipliers:
+          argent_resin: {minimum: 0.74, maximum: 0.90}
+          verdant_salt: {minimum: 0.92, maximum: 1.08}
+        attribute_multipliers:
+          mineral_debris: {minimum: 1.35, maximum: 1.65}
+        price_multiplier: {minimum: 0.62, maximum: 0.78}
+        visible_trait_ids: [heavy_grit]
+      apothecary:
+        compound_multipliers:
+          argent_resin: {minimum: 1.08, maximum: 1.18}
+        attribute_multipliers:
+          mineral_debris: {minimum: 0.55, maximum: 0.75}
+        price_multiplier: {minimum: 1.35, maximum: 1.55}
+        visible_trait_ids: [clean_bright_threads]
+    lot_variation:
+      compound_multipliers:
+        argent_resin: {minimum: 0.94, maximum: 1.06}
+        verdant_salt: {minimum: 0.96, maximum: 1.04}
+      moisture_fraction_add: {minimum: -0.012, maximum: 0.012}
+      mass_multiplier: {minimum: 0.96, maximum: 1.04}
+      price_multiplier: {minimum: 0.96, maximum: 1.04}
+  baseline_visible_trait_ids: [silver_green_mesh]
+  observations:
+  - {id: silver_green_mesh, text: Fine silver threads cross a muted green mesh.}
+  - {id: chalk_dusted_threads, text: Chalky white dust clings between the threads.}
+  - {id: supple_silver_threads, text: The threads bend easily without shedding much grit.}
+  - {id: powdery_mineral_crust, text: A brittle mineral crust flakes from the moss.}
+  - {id: reed_paper_packet, text: The moss is folded into a Fen Collectors reed-paper packet.}
+  - {id: heavy_grit, text: The packet feels unusually heavy with loose grit.}
+  - {id: clean_bright_threads, text: The silver threads are bright and carefully cleaned.}
+  authoring_notes:
+    intended_route: Keep the Argent Resin-bearing matrix in contact long enough to catalyze a later reaction, then recover Verdant Salt.
+    fair_trap: Early filtration removes the suspended catalytic material before it provides its benefit.
+    clues:
+    - Silver threads dull toward grey as the catalyst oxidizes.
+    - Heavy grit signals filtration burden rather than greater catalyst strength.
+    alternate_products:
+    - Low-temperature catalyst source
+    - Verdant Salt toxin-binding reagent
+    - Mineral-rich filtration material
+    trap_solutions:
+    - Delay filtration until after the catalyzed hold.
+    - Extract the resin separately and add it back as a measured catalyst fraction.
+  commercial:
+    base_price: 12

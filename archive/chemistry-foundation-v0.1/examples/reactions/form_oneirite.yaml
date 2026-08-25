@@ -1,0 +1,42 @@
+schema_version: 0.1.0
+id: form_oneirite
+name: Oneirite Formation
+kind: synthesis
+maturity: connected
+description: Veiline and Emberic Acid combine in the polar phase to form vivid lucid-dream compound Oneirite.
+reactants:
+  - { compound_id: veiline, coefficient: 1.0, phase: polar, state: dissolved }
+  - { compound_id: emberic_acid, coefficient: 1.0, phase: polar, state: dissolved }
+products:
+  - { compound_id: oneirite, coefficient: 1.0, phase: polar, state: dissolved }
+locus: polar
+conditions:
+  temperature_c:
+    minimum: 48
+    optimum: 66
+    maximum: 88
+    shape: bell
+  water_fraction:
+    minimum: 0.10
+  acidity_index:
+    minimum: 3.5
+    maximum: 6.5
+kinetics:
+  base_rate: 0.014
+  concentration_model: mass_action
+catalysts:
+  - compound_id: argent_resin
+    rate_multiplier: 4.5
+    consumed: false
+    required_phase: polar
+    minimum_amount_eu: 0.05
+reversible:
+  enabled: false
+presentation:
+  observation_threshold_eu: 0.02
+  observation: The mixture develops a brilliant violet hue.
+  intentionally_subtle: false
+progression:
+  minimum_tier: 1
+  required_apparatus_ids: [precision_burner]
+  design_role: Demonstrates controlled synthesis and non-consumed catalysis.

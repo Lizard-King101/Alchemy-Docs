@@ -1,0 +1,50 @@
+schema_version: 0.2.0
+experiments:
+- id: gentle_veiloside_activation
+  branch_id: dream_sleep
+  minimum_tier: 1
+  purpose: Convert Veiloside to Veiline while retaining Somnine.
+- id: overheated_sleep_brew
+  branch_id: dream_sleep
+  minimum_tier: 1
+  purpose: Confirm Somnalene and Umbrol pathways become dominant under excessive heat.
+- id: catalyzed_oneirite_window
+  branch_id: dream_sleep
+  minimum_tier: 1
+  purpose: Show Argent Resin improves Oneirite yield inside the Somnine-safe window.
+- id: dreamglass_crystallization
+  branch_id: dream_sleep
+  minimum_tier: 2
+  purpose: Create and redissolve Dreamglass through cooling and warm spirit.
+- id: aetherveil_interface
+  branch_id: dream_sleep
+  minimum_tier: 3
+  purpose: Require oil contact and mixing for Aetherveil formation.
+- id: viteryl_layer_trap
+  branch_id: healing_preservation
+  minimum_tier: 3
+  purpose: Demonstrate healing effect migrating into oil during warm interface contact.
+- id: vigilene_oxidation
+  branch_id: stimulation_volatiles
+  minimum_tier: 2
+  purpose: Demonstrate vigorous hot stirring creating Acrylene.
+- id: frostaline_storage
+  branch_id: stimulation_volatiles
+  minimum_tier: 2
+  purpose: Capture volatile Mentharin as a stable crystal and release it later.
+- id: mordrine_detox
+  branch_id: analgesia_toxins
+  minimum_tier: 2
+  purpose: Precipitate Mordate and remove it by filtration.
+- id: mordate_acid_trap
+  branch_id: analgesia_toxins
+  minimum_tier: 3
+  purpose: Show that later acidification can remobilize previously removed toxin.
+- id: acid_base_phase_swap
+  branch_id: analgesia_toxins
+  minimum_tier: 3
+  purpose: Move Dolorine between polar and oil phases using Thornic Acid and Calx.
+- id: open_heat_solvent_drift
+  branch_id: shared_reagents_wastes
+  minimum_tier: 2
+  purpose: Verify preferential spirit loss changes downstream solubility and reaction competition.

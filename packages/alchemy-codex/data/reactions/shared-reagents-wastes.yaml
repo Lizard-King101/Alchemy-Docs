@@ -1,0 +1,213 @@
+schema_version: 0.2.0
+reactions:
+- schema_version: 0.2.0
+  id: oxidize_argent_resin
+  name: Argent Resin Exhaustion
+  kind: oxidation
+  maturity: connected
+  branch_id: shared_reagents_wastes
+  description: Hot aerated mixing oxidizes catalytic Argent Resin into inactive Grey Resin.
+  reactants:
+  - compound_id: argent_resin
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  products:
+  - compound_id: grey_resin
+    coefficient: 1
+    phase: solid
+    state: suspended
+  locus: any_liquid
+  conditions:
+    temperature_c:
+      minimum: 72
+      optimum: 96
+      shape: ramp
+    oxygen_exposure:
+      minimum: 0.35
+    mixing_intensity:
+      minimum: 0.4
+  kinetics:
+    base_rate: 0.006
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Silver flecks turn dull grey and begin to settle.
+    intentionally_subtle: true
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: neutralize_emberic_acid
+  name: Emberic Acid Neutralization
+  kind: neutralization
+  maturity: connected
+  branch_id: shared_reagents_wastes
+  description: Calx consumes free Emberic Acid and produces inert Calxate.
+  reactants:
+  - compound_id: emberic_acid
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: calx
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: calxate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 10
+      optimum: 32
+      shape: bell
+      maximum: 68
+    acidity_index:
+      minimum: 4.0
+      maximum: 10.5
+      optimum: 7.5
+  kinetics:
+    base_rate: 0.014
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Orange acidity fades and off-white neutral salt appears.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: neutralize_thornic_acid
+  name: Thornic Acid Neutralization
+  kind: neutralization
+  maturity: connected
+  branch_id: shared_reagents_wastes
+  description: Calx consumes free Thornic Acid and produces inert Calxate.
+  reactants:
+  - compound_id: thornic_acid
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: calx
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: calxate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 10
+      optimum: 32
+      shape: bell
+      maximum: 68
+    acidity_index:
+      minimum: 4.0
+      maximum: 10.5
+      optimum: 7.5
+  kinetics:
+    base_rate: 0.014
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Rose acidity fades and off-white neutral salt appears.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: caramelize_saccharum
+  name: Saccharum Caramelization
+  kind: decomposition
+  maturity: connected
+  branch_id: shared_reagents_wastes
+  description: Concentrated Saccharum darkens into Caramelum under high heat and low remaining water.
+  reactants:
+  - compound_id: saccharum
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: caramelum
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 106
+      optimum: 128
+      shape: ramp
+    water_fraction:
+      maximum: 0.35
+  kinetics:
+    base_rate: 0.006
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The liquid browns and develops a burnt sweetness.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: char_brume_resin
+  name: Brume Resin Charring
+  kind: decomposition
+  maturity: connected
+  branch_id: shared_reagents_wastes
+  description: Sustained high heat converts Brume Resin into opaque Resin Tar.
+  reactants:
+  - compound_id: brume_resin
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  products:
+  - compound_id: resin_tar
+    coefficient: 1
+    phase: solid
+    state: suspended
+  locus: any_liquid
+  conditions:
+    temperature_c:
+      minimum: 110
+      optimum: 134
+      shape: ramp
+    oxygen_exposure:
+      minimum: 0.15
+  kinetics:
+    base_rate: 0.006
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The milky emulsion develops dark tarry flecks.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.

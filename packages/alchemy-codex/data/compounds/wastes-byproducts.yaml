@@ -1,0 +1,188 @@
+schema_version: 0.2.0
+compounds:
+- schema_version: 0.2.0
+  id: grey_resin
+  name: Grey Resin
+  family_id: degradation_product
+  role: waste
+  maturity: connected
+  branch_ids:
+  - shared_reagents_wastes
+  description: An inactive oxidized form of Argent Resin that settles as dull grey particulate.
+  tags:
+  - waste
+  - filterable
+  - spent_catalyst
+  phase_affinity:
+    water: 0.04
+    ethanol: 0.08
+    oil: 0.12
+  physical:
+    color: '#777C82'
+    color_strength: 0.55
+    opacity: 0.38
+    volatility: 0.0
+  effects: {}
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Dull Grey Resin
+    observable_traits:
+    - grey suspended flecks
+    - lost catalytic activity
+- schema_version: 0.2.0
+  id: saccharum
+  name: Saccharum
+  family_id: inert_byproduct
+  role: product
+  maturity: connected
+  branch_ids:
+  - shared_reagents_wastes
+  description: A clear sugar-like hydrolysis byproduct that can concentrate and caramelize under harsh heating.
+  tags:
+  - hydrolysis_byproduct
+  - caramelizable
+  phase_affinity:
+    water: 1.1
+    ethanol: 0.2
+    oil: 0.0
+  physical:
+    color: '#FFF5D6'
+    color_strength: 0.03
+    opacity: 0.0
+    volatility: 0.0
+  effects: {}
+  progression:
+    minimum_tier: 0
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Clear Sweet Residue
+    observable_traits:
+    - sweetness increases as solvent evaporates
+- schema_version: 0.2.0
+  id: caramelum
+  name: Caramelum
+  family_id: inert_byproduct
+  role: waste
+  maturity: connected
+  branch_ids:
+  - shared_reagents_wastes
+  description: A brown concentrated sugar product that changes taste and color without necessarily destroying the
+    desired active.
+  tags:
+  - waste
+  - visual_false_friend
+  phase_affinity:
+    water: 0.45
+    ethanol: 0.1
+    oil: 0.05
+  physical:
+    color: '#8C5528'
+    color_strength: 0.85
+    opacity: 0.08
+    volatility: 0.0
+  effects:
+    nausea: 0.05
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Brown Sweet Concentrate
+    observable_traits:
+    - brown color
+    - burnt sweetness
+- schema_version: 0.2.0
+  id: resin_tar
+  name: Resin Tar
+  family_id: inert_byproduct
+  role: waste
+  maturity: connected
+  branch_ids:
+  - shared_reagents_wastes
+  description: A dark insoluble char produced by overheated resins and volatile oils.
+  tags:
+  - waste
+  - filterable
+  - opaque
+  phase_affinity:
+    water: 0.01
+    ethanol: 0.08
+    oil: 0.9
+  physical:
+    color: '#2D241E'
+    color_strength: 0.95
+    opacity: 0.82
+    volatility: 0.0
+  effects:
+    nausea: 0.2
+    toxicity: 0.2
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Black-Brown Tar
+    observable_traits:
+    - opaque dark clumps
+    - burnt resin odor
+- schema_version: 0.2.0
+  id: calxate
+  name: Calxate
+  family_id: inert_byproduct
+  role: waste
+  maturity: connected
+  branch_ids:
+  - shared_reagents_wastes
+  description: A mostly inert neutralization salt produced when Calx captures free or bound organic acid.
+  tags:
+  - neutralization_product
+  - crystallizable
+  phase_affinity:
+    water: 0.65
+    ethanol: 0.05
+    oil: 0.0
+  physical:
+    color: '#E6E1D4'
+    color_strength: 0.1
+    opacity: 0.03
+    volatility: 0.0
+  effects: {}
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.02
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.045
+      - temperature_c: 60
+        capacity_eu_per_ml: 0.1
+      - temperature_c: 90
+        capacity_eu_per_ml: 0.145
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 1.0
+      - fraction: 0.5
+        multiplier: 0.4
+      - fraction: 0.9
+        multiplier: 0.08
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.1
+        growth_rate: 0.08
+        redissolution_rate: 0.12
+        crystal_color: '#E6E1D4'
+        filterability: 0.88
+  knowledge:
+    initial_label: Off-White Neutral Salt
+    observable_traits:
+    - off-white crystals after neutralization

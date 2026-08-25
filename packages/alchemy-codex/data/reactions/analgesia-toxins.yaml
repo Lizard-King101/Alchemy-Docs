@@ -1,0 +1,243 @@
+schema_version: 0.2.0
+reactions:
+- schema_version: 0.2.0
+  id: form_dolorate
+  name: Dolorate Formation
+  kind: salt_formation
+  maturity: connected
+  branch_id: analgesia_toxins
+  description: Dolorine captures Thornic Acid to form fast-onset polar Dolorate.
+  reactants:
+  - compound_id: dolorine
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: thornic_acid
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: dolorate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 18
+      optimum: 44
+      shape: bell
+      maximum: 70
+    water_fraction:
+      minimum: 0.2
+    acidity_index:
+      minimum: 3.2
+      maximum: 6.5
+      optimum: 4.9
+  kinetics:
+    base_rate: 0.011
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: A pale rose tone appears as the analgesic moves into the polar phase.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: liberate_dolorine
+  name: Dolorine Liberation
+  kind: neutralization
+  maturity: connected
+  branch_id: analgesia_toxins
+  description: Calx removes Thornic Acid from Dolorate, restoring oil-favoring Dolorine and producing Calxate.
+  reactants:
+  - compound_id: dolorate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: calx
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: dolorine
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: calxate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 15
+      optimum: 38
+      shape: bell
+      maximum: 66
+    acidity_index:
+      minimum: 6.5
+      maximum: 11.5
+      optimum: 8.5
+  kinetics:
+    base_rate: 0.012
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Rose color fades while the freed analgesic begins favoring oil.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - field_analyzer
+    - separatory_funnel
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: degrade_dolorine
+  name: Dolorine Degradation
+  kind: decomposition
+  maturity: connected
+  branch_id: analgesia_toxins
+  description: High heat or harsh acidity converts Dolorine into toxic Nocylene.
+  reactants:
+  - compound_id: dolorine
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  products:
+  - compound_id: nocylene
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  locus: any_liquid
+  conditions:
+    temperature_c:
+      minimum: 84
+      optimum: 102
+      shape: ramp
+    acidity_index:
+      maximum: 5.0
+  kinetics:
+    base_rate: 0.008
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Only a faint amber trace appears as analgesic quality falls.
+    intentionally_subtle: true
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: precipitate_mordate
+  name: Mordate Precipitation
+  kind: reactive_precipitation
+  maturity: connected
+  branch_id: analgesia_toxins
+  description: Mordrine and Verdant Salt form insoluble, mostly inert Mordate.
+  reactants:
+  - compound_id: mordrine
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: verdant_salt
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: mordate
+    coefficient: 1
+    phase: solid
+    state: suspended
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 25
+      optimum: 52
+      shape: bell
+      maximum: 82
+    water_fraction:
+      minimum: 0.55
+    ethanol_fraction:
+      maximum: 0.55
+    acidity_index:
+      minimum: 5.0
+      maximum: 9.0
+      optimum: 7.0
+  kinetics:
+    base_rate: 0.013
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: A pale green-grey cloud forms while toxicity falls.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - filter_stand
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: remobilize_mordate
+  name: Mordate Acid Remobilization
+  kind: decomposition
+  maturity: connected
+  branch_id: analgesia_toxins
+  description: Strong acidity breaks Mordate apart and releases toxic Mordrine back into solution.
+  reactants:
+  - compound_id: mordate
+    coefficient: 1
+    phase: solid
+    state: any
+  products:
+  - compound_id: mordrine
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: verdant_salt
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: solid_liquid
+  conditions:
+    temperature_c:
+      minimum: 20
+      optimum: 48
+      shape: bell
+      maximum: 76
+    acidity_index:
+      minimum: 0.5
+      maximum: 4.2
+      optimum: 2.8
+  kinetics:
+    base_rate: 0.006
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The detox precipitate shrinks even though the liquid remains deceptively pale.
+    intentionally_subtle: true
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+  catalysts:
+  - compound_id: emberic_acid
+    rate_multiplier: 2.0
+    consumed: false
+    required_phase: polar
+    minimum_amount_eu: 0.04

@@ -1,0 +1,48 @@
+schema_version: 0.1.0
+id: veiline
+name: Veiline
+formula: Vei
+family_id: veil_compound
+role: intermediate
+maturity: connected
+description: >-
+  A violet dream-active compound released from Veiloside. It can remain in
+  the spirit-rich polar phase, react with Emberic Acid, or cross the oil
+  interface in the presence of Aetherol.
+tags: [dream, heat_sensitive, colored]
+phase_affinity:
+  water: 0.35
+  ethanol: 0.82
+  oil: 0.28
+physical:
+  color: "#7651D8"
+  color_strength: 0.90
+  opacity: 0.04
+  volatility: 0.08
+  emulsifier_strength: 0.05
+acidity:
+  direction: neutral
+  strength: 0.0
+  buffer_capacity: 0.0
+stability:
+  oxygen_sensitivity: 0.30
+  light_sensitivity: 0.20
+  storage_note: Degrades under excessive heat and prolonged exposure.
+effects:
+  dreaming: 0.80
+  lucidity: 0.20
+  confusion: 0.12
+knowledge:
+  initial_label: Unknown Violet Compound
+  observable_traits:
+    - violet coloration
+    - dream-active response
+  instrument_traits:
+    - low volatility
+    - spirit-favoring polar affinity
+progression:
+  minimum_tier: 1
+  required_apparatus_ids: [precision_burner]
+  design_role: First visible intermediate produced through controlled heat.
+notes:
+  - Incoming and outgoing reactions are stored separately.

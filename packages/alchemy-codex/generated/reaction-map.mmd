@@ -1,0 +1,190 @@
+flowchart LR
+  c_acrylene(["Acrylene"]):::b2
+  c_aetherol(["Aetherol"]):::b0
+  c_aetherveil(["Aetherveil"]):::b0
+  c_argent_resin(["Argent Resin"]):::b0
+  c_azure_salt(["Azure Salt"]):::b1
+  c_bitter_ash(["Bitter Ash"]):::b1
+  c_brume_resin(["Brume Resin"]):::b1
+  c_calx(["Calx"]):::b3
+  c_calxate(["Calxate"]):::b4
+  c_caramelum(["Caramelum"]):::b4
+  c_dolorate(["Dolorate"]):::b3
+  c_dolorine(["Dolorine"]):::b3
+  c_dreamglass(["Dreamglass"]):::b0
+  c_emberic_acid(["Emberic Acid"]):::b0
+  c_frostaline(["Frostaline"]):::b2
+  c_grey_resin(["Grey Resin"]):::b4
+  c_lunal_salt(["Lunal Salt"]):::b0
+  c_mentharin(["Mentharin"]):::b2
+  c_mordate(["Mordate"]):::b3
+  c_mordrine(["Mordrine"]):::b3
+  c_nocylene(["Nocylene"]):::b3
+  c_oleic_resin(["Oleic Resin"]):::b1
+  c_oneirite(["Oneirite"]):::b0
+  c_pyrrhol(["Pyrrhol"]):::b2
+  c_resin_tar(["Resin Tar"]):::b4
+  c_saccharum(["Saccharum"]):::b4
+  c_somnalene(["Somnalene"]):::b0
+  c_somnate(["Somnate"]):::b0
+  c_somnine(["Somnine"]):::b0
+  c_thornic_acid(["Thornic Acid"]):::b3
+  c_umbrol(["Umbrol"]):::b0
+  c_veiline(["Veiline"]):::b0
+  c_veiloside(["Veiloside"]):::b0
+  c_verdant_salt(["Verdant Salt"]):::b3
+  c_vigilate(["Vigilate"]):::b2
+  c_vigilene(["Vigilene"]):::b2
+  c_vitacline(["Vitacline"]):::b1
+  c_vitae_glycoside(["Vitae Glycoside"]):::b1
+  c_vitaene(["Vitaene"]):::b1
+  c_viteryl_ester(["Viteryl Ester"]):::b1
+  r_break_aetherveil{"Aetherveil Breakdown"}:::reaction
+  c_aetherveil --> r_break_aetherveil
+  r_break_aetherveil --> c_umbrol
+  r_break_aetherveil --> c_aetherol
+  r_caramelize_saccharum{"Saccharum Caramelization"}:::reaction
+  c_saccharum --> r_caramelize_saccharum
+  r_caramelize_saccharum --> c_caramelum
+  r_char_brume_resin{"Brume Resin Charring"}:::reaction
+  c_brume_resin --> r_char_brume_resin
+  r_char_brume_resin --> c_resin_tar
+  r_char_oleic_resin{"Oleic Resin Charring"}:::reaction
+  c_oleic_resin --> r_char_oleic_resin
+  r_char_oleic_resin --> c_resin_tar
+  r_char_pyrrhol{"Pyrrhol Charring"}:::reaction
+  c_pyrrhol --> r_char_pyrrhol
+  r_char_pyrrhol --> c_resin_tar
+  r_degrade_dolorine{"Dolorine Degradation"}:::reaction
+  c_dolorine --> r_degrade_dolorine
+  r_degrade_dolorine --> c_nocylene
+  r_degrade_frostaline{"Frostaline Scorching"}:::reaction
+  c_frostaline --> r_degrade_frostaline
+  r_degrade_frostaline --> c_azure_salt
+  r_degrade_frostaline --> c_bitter_ash
+  r_degrade_oneirite{"Oneirite Thermal Breakdown"}:::reaction
+  c_oneirite --> r_degrade_oneirite
+  r_degrade_oneirite --> c_umbrol
+  r_degrade_veiline{"Veiline Thermal Breakdown"}:::reaction
+  c_veiline --> r_degrade_veiline
+  r_degrade_veiline --> c_umbrol
+  r_degrade_vigilate{"Vigilate Oxidative Collapse"}:::reaction
+  c_vigilate --> r_degrade_vigilate
+  r_degrade_vigilate --> c_acrylene
+  r_denature_somnine{"Somnine Denaturation"}:::reaction
+  c_somnine --> r_denature_somnine
+  r_denature_somnine --> c_somnalene
+  r_dissolve_dreamglass{"Dreamglass Dissolution"}:::reaction
+  c_dreamglass --> r_dissolve_dreamglass
+  r_dissolve_dreamglass --> c_oneirite
+  r_dissolve_dreamglass --> c_lunal_salt
+  r_form_acrylene{"Acrylene Oxidation"}:::reaction
+  c_vigilene --> r_form_acrylene
+  c_pyrrhol --> r_form_acrylene
+  r_form_acrylene --> c_acrylene
+  r_form_aetherveil{"Aetherveil Interface Synthesis"}:::reaction
+  c_veiline --> r_form_aetherveil
+  c_aetherol --> r_form_aetherveil
+  r_form_aetherveil --> c_aetherveil
+  c_argent_resin -. catalyst .-> r_form_aetherveil
+  c_brume_resin -. catalyst .-> r_form_aetherveil
+  r_form_dolorate{"Dolorate Formation"}:::reaction
+  c_dolorine --> r_form_dolorate
+  c_thornic_acid --> r_form_dolorate
+  r_form_dolorate --> c_dolorate
+  r_form_dreamglass{"Dreamglass Complexation"}:::reaction
+  c_oneirite --> r_form_dreamglass
+  c_lunal_salt --> r_form_dreamglass
+  r_form_dreamglass --> c_dreamglass
+  r_form_frostaline{"Frostaline Complexation"}:::reaction
+  c_mentharin --> r_form_frostaline
+  c_azure_salt --> r_form_frostaline
+  r_form_frostaline --> c_frostaline
+  r_form_oneirite{"Oneirite Formation"}:::reaction
+  c_veiline --> r_form_oneirite
+  c_emberic_acid --> r_form_oneirite
+  r_form_oneirite --> c_oneirite
+  c_argent_resin -. catalyst .-> r_form_oneirite
+  r_form_somnate{"Somnate Formation"}:::reaction
+  c_somnine --> r_form_somnate
+  c_emberic_acid --> r_form_somnate
+  r_form_somnate --> c_somnate
+  r_form_vigilate{"Vigilate Formation"}:::reaction
+  c_vigilene --> r_form_vigilate
+  c_emberic_acid --> r_form_vigilate
+  r_form_vigilate --> c_vigilate
+  r_form_vitacline{"Vitacline Stabilization"}:::reaction
+  c_vitaene --> r_form_vitacline
+  c_azure_salt --> r_form_vitacline
+  r_form_vitacline --> c_vitacline
+  r_form_viteryl_ester{"Viteryl Esterification"}:::reaction
+  c_vitaene --> r_form_viteryl_ester
+  c_oleic_resin --> r_form_viteryl_ester
+  r_form_viteryl_ester --> c_viteryl_ester
+  c_thornic_acid -. catalyst .-> r_form_viteryl_ester
+  c_brume_resin -. catalyst .-> r_form_viteryl_ester
+  r_hydrolyze_veiloside{"Veiloside Hydrolysis"}:::reaction
+  c_veiloside --> r_hydrolyze_veiloside
+  r_hydrolyze_veiloside --> c_veiline
+  r_hydrolyze_veiloside --> c_saccharum
+  r_hydrolyze_vitae_glycoside{"Vitae Glycoside Hydrolysis"}:::reaction
+  c_vitae_glycoside --> r_hydrolyze_vitae_glycoside
+  r_hydrolyze_vitae_glycoside --> c_vitaene
+  r_hydrolyze_vitae_glycoside --> c_saccharum
+  r_hydrolyze_viteryl_ester{"Viteryl Ester Hydrolysis"}:::reaction
+  c_viteryl_ester --> r_hydrolyze_viteryl_ester
+  r_hydrolyze_viteryl_ester --> c_vitaene
+  r_hydrolyze_viteryl_ester --> c_oleic_resin
+  c_calx -. catalyst .-> r_hydrolyze_viteryl_ester
+  r_liberate_dolorine{"Dolorine Liberation"}:::reaction
+  c_dolorate --> r_liberate_dolorine
+  c_calx --> r_liberate_dolorine
+  r_liberate_dolorine --> c_dolorine
+  r_liberate_dolorine --> c_calxate
+  r_liberate_somnine{"Somnine Liberation"}:::reaction
+  c_somnate --> r_liberate_somnine
+  c_calx --> r_liberate_somnine
+  r_liberate_somnine --> c_somnine
+  r_liberate_somnine --> c_calxate
+  r_liberate_vigilene{"Vigilene Liberation"}:::reaction
+  c_vigilate --> r_liberate_vigilene
+  c_calx --> r_liberate_vigilene
+  r_liberate_vigilene --> c_vigilene
+  r_liberate_vigilene --> c_calxate
+  r_neutralize_emberic_acid{"Emberic Acid Neutralization"}:::reaction
+  c_emberic_acid --> r_neutralize_emberic_acid
+  c_calx --> r_neutralize_emberic_acid
+  r_neutralize_emberic_acid --> c_calxate
+  r_neutralize_thornic_acid{"Thornic Acid Neutralization"}:::reaction
+  c_thornic_acid --> r_neutralize_thornic_acid
+  c_calx --> r_neutralize_thornic_acid
+  r_neutralize_thornic_acid --> c_calxate
+  r_oxidize_argent_resin{"Argent Resin Exhaustion"}:::reaction
+  c_argent_resin --> r_oxidize_argent_resin
+  r_oxidize_argent_resin --> c_grey_resin
+  r_precipitate_mordate{"Mordate Precipitation"}:::reaction
+  c_mordrine --> r_precipitate_mordate
+  c_verdant_salt --> r_precipitate_mordate
+  r_precipitate_mordate --> c_mordate
+  r_release_mentharin_from_frostaline{"Frostaline Release"}:::reaction
+  c_frostaline --> r_release_mentharin_from_frostaline
+  r_release_mentharin_from_frostaline --> c_mentharin
+  r_release_mentharin_from_frostaline --> c_azure_salt
+  r_release_vitaene_from_vitacline{"Vitacline Release"}:::reaction
+  c_vitacline --> r_release_vitaene_from_vitacline
+  r_release_vitaene_from_vitacline --> c_vitaene
+  r_release_vitaene_from_vitacline --> c_azure_salt
+  r_remobilize_mordate{"Mordate Acid Remobilization"}:::reaction
+  c_mordate --> r_remobilize_mordate
+  r_remobilize_mordate --> c_mordrine
+  r_remobilize_mordate --> c_verdant_salt
+  c_emberic_acid -. catalyst .-> r_remobilize_mordate
+  r_scorch_vitaene{"Vitaene Scorching"}:::reaction
+  c_vitaene --> r_scorch_vitaene
+  r_scorch_vitaene --> c_bitter_ash
+  classDef b0 fill:#7D5CCB,stroke:#222,color:#fff
+  classDef b1 fill:#4E9D72,stroke:#222,color:#fff
+  classDef b2 fill:#C88939,stroke:#222,color:#fff
+  classDef b3 fill:#B65C76,stroke:#222,color:#fff
+  classDef b4 fill:#70808A,stroke:#222,color:#fff
+  classDef reaction fill:#151922,stroke:#a9b2c3,color:#fff

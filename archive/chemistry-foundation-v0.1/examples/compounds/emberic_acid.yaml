@@ -1,0 +1,19 @@
+schema_version: 0.1.0
+id: emberic_acid
+name: Emberic Acid
+family_id: organic_acid
+role: reagent
+maturity: concept
+description: Starter cross-reference record for the contract examples.
+phase_affinity:
+  water: 0.7
+  ethanol: 0.7
+  oil: 0.2
+physical:
+  color: "#EC6F3C"
+  color_strength: 0.3
+  opacity: 0.02
+  volatility: 0.05
+effects: {}
+progression:
+  minimum_tier: 1

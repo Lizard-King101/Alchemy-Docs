@@ -1,0 +1,16 @@
+{
+  "name": "alchemy-shop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Consolidated design, Codex, and web laboratory repository for a systemic alchemy shop game.",
+  "scripts": {
+    "build": "python scripts/build_all.py",
+    "test": "python scripts/test_all.py",
+    "test:ui": "python scripts/test_all.py --ui",
+    "serve": "python apps/alchemy-lab/serve.py",
+    "codex:build": "python packages/alchemy-codex/tools/build_codex.py",
+    "codex:test": "python -m unittest discover -s packages/alchemy-codex/tests -v",
+    "lab:test": "node apps/alchemy-lab/tests/simulation.test.js",
+    "lab:standalone": "python apps/alchemy-lab/tools/build_standalone.py"
+  }
+}

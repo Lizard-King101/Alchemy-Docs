@@ -1,0 +1,101 @@
+schema_version: 0.2.0
+apparatus:
+- schema_version: 0.2.0
+  id: basic_flask
+  name: Basic Flask
+  minimum_tier: 0
+  description: A general-purpose vessel for mixing, settling, and ambient infusion.
+  capacity_ml: 250
+  temperature_range_c:
+    minimum: 0
+    maximum: 110
+  capabilities:
+  - hold_liquid
+  - mix
+- schema_version: 0.2.0
+  id: mortar_and_pestle
+  name: Mortar & Pestle
+  minimum_tier: 0
+  description: Controls ingredient particle size before extraction.
+  capabilities:
+  - grind
+- schema_version: 0.2.0
+  id: precision_burner
+  name: Precision Burner
+  minimum_tier: 1
+  description: Provides controlled open or covered heating.
+  temperature_range_c:
+    minimum: 20
+    maximum: 140
+  capabilities:
+  - open_heat
+  - covered_heat
+  precision:
+    temperature_error_c: 1.5
+- schema_version: 0.2.0
+  id: filter_stand
+  name: Filter Stand
+  minimum_tier: 1
+  description: Separates suspended crystals, precipitates, resins, and debris.
+  capabilities:
+  - filter
+  precision:
+    filter_grade: 0.65
+- schema_version: 0.2.0
+  id: ice_bath
+  name: Ice Bath
+  minimum_tier: 1
+  description: Rapidly arrests reactions and lowers solubility.
+  temperature_range_c:
+    minimum: -5
+    maximum: 25
+  capabilities:
+  - controlled_cooling
+  precision:
+    temperature_error_c: 3.0
+- schema_version: 0.2.0
+  id: crystallization_dish
+  name: Crystallization Dish
+  minimum_tier: 2
+  description: Supports slow cooling, evaporation concentration, and crystal seeding.
+  capacity_ml: 150
+  capabilities:
+  - controlled_cooling
+  - crystal_seeding
+- schema_version: 0.2.0
+  id: field_analyzer
+  name: Field Analyzer
+  minimum_tier: 2
+  description: Reveals otherwise subtle compound changes and phase composition.
+  capabilities:
+  - analysis
+- schema_version: 0.2.0
+  id: separatory_funnel
+  name: Separatory Funnel
+  minimum_tier: 3
+  description: Separates oil and hydroalcoholic phases after settling.
+  capacity_ml: 300
+  capabilities:
+  - separatory_funnel
+  precision:
+    transfer_error_fraction: 0.06
+- schema_version: 0.2.0
+  id: reflux_condenser
+  name: Reflux Condenser
+  minimum_tier: 4
+  description: Returns vapor to the source vessel during sustained heating.
+  capabilities:
+  - reflux
+  precision:
+    condenser_capture_fraction: 0.98
+- schema_version: 0.2.0
+  id: simple_still
+  name: Simple Still
+  minimum_tier: 4
+  description: Collects vapor into a receiver and permits coarse fraction switching.
+  capabilities:
+  - distillation
+  - fraction_switching
+  precision:
+    condenser_capture_fraction: 0.92
+    transfer_error_fraction: 0.08

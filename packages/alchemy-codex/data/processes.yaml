@@ -1,0 +1,72 @@
+schema_version: 0.2.0
+processes:
+- id: crush
+  name: Crush
+  minimum_tier: 0
+  required_capability: grind
+  description: Reduces ingredient particle size, increasing extraction and oxidation exposure.
+- id: ambient_infuse
+  name: Ambient Infusion
+  minimum_tier: 0
+  required_capability: hold_liquid
+  description: Allows slow extraction without deliberate heating.
+- id: heat_open
+  name: Open Heating
+  minimum_tier: 1
+  required_capability: open_heat
+  description: Raises temperature while allowing solvent and volatile compounds to escape.
+- id: covered_infuse
+  name: Covered Infusion
+  minimum_tier: 1
+  required_capability: covered_heat
+  description: Raises temperature while returning most condensed vapor to the vessel.
+- id: controlled_cool
+  name: Controlled Cooling
+  minimum_tier: 1
+  required_capability: controlled_cooling
+  description: Reduces reaction rates and can create supersaturation or protect fragile products.
+- id: filter
+  name: Filter
+  minimum_tier: 1
+  required_capability: filter
+  description: Transfers suspended solids to filter cake according to filterability and grade.
+- id: seed_crystals
+  name: Seed Crystals
+  minimum_tier: 2
+  required_capability: crystal_seeding
+  description: Starts controlled crystal growth inside the metastable supersaturation region.
+- id: stir_gently
+  name: Gentle Stirring
+  minimum_tier: 0
+  required_capability: mix
+  description: Improves extraction and heat uniformity with modest emulsion and oxygen exposure.
+- id: stir_vigorously
+  name: Vigorous Stirring
+  minimum_tier: 1
+  required_capability: mix
+  description: Maximizes interface contact and extraction while increasing emulsions and oxidation.
+- id: settle
+  name: Settle
+  minimum_tier: 0
+  required_capability: hold_liquid
+  description: Reduces emulsions and lets suspended solids or phases separate over time.
+- id: separate_layers
+  name: Separatory Funnel
+  minimum_tier: 3
+  required_capability: separatory_funnel
+  description: Transfers polar and oil layers with carryover determined by emulsion state.
+- id: reflux
+  name: Reflux
+  minimum_tier: 4
+  required_capability: reflux
+  description: Allows sustained heating while returning nearly all condensed solvent.
+- id: distill
+  name: Distill
+  minimum_tier: 4
+  required_capability: distillation
+  description: Transfers vapor into receivers, altering pot composition and collecting volatile fractions.
+- id: analyze_sample
+  name: Analyze Sample
+  minimum_tier: 2
+  required_capability: analysis
+  description: Reveals compound families, concentration bands, or exact values as knowledge improves.

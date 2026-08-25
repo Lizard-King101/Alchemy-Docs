@@ -1,0 +1,33 @@
+{
+  "project": "Alchemy Shop",
+  "working_title": true,
+  "repository_version": "0.1.0",
+  "generated_at": "2026-08-25",
+  "active_milestone": "Alchemy Lab V2.1a: Ingredients, Processing, and Persistent Storage",
+  "counts": {
+    "files": 187,
+    "documentation_files": 29,
+    "documentation_words": 28258,
+    "codex_compounds": 40,
+    "codex_reactions": 36,
+    "codex_ingredients": 4,
+    "codex_tests": 18,
+    "lab_engine_tests": 40
+  },
+  "important_paths": {
+    "start": "README.md",
+    "documentation_index": "docs/INDEX.md",
+    "agent_guide": "AGENTS.md",
+    "current_milestone": "planning/CURRENT_MILESTONE_V2_1A.md",
+    "first_codex_task": "planning/CODEX_FIRST_TASK.md",
+    "codex": "packages/alchemy-codex",
+    "lab": "apps/alchemy-lab",
+    "standalone_lab": "apps/alchemy-lab/alchemy-lab-v2-standalone.html"
+  },
+  "verification": {
+    "build": "passed",
+    "codex_tests": "18/18 passed",
+    "lab_tests": "40/40 passed",
+    "markdown_links": "all local links resolved"
+  }
+}

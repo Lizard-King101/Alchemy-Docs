@@ -1,0 +1,68 @@
+schema_version: 0.2.0
+branches:
+- id: dream_sleep
+  name: Dream & Sleep
+  color: '#7D5CCB'
+  description: Sedation, dreaming, veil chemistry, lucid products, and silent thermal failures.
+- id: healing_preservation
+  name: Healing & Preservation
+  color: '#4E9D72'
+  description: Water activation, restorative actives, stabilizing salts, and oil-bound delivery.
+- id: stimulation_volatiles
+  name: Stimulation & Volatiles
+  color: '#C88939'
+  description: Stimulants, warming essences, cooling volatiles, oxidation, and fraction-sensitive products.
+- id: analgesia_toxins
+  name: Analgesia & Toxins
+  color: '#B65C76'
+  description: Pain relief, acid/base form swapping, toxin precipitation, and hidden hazardous breakdown.
+- id: shared_reagents_wastes
+  name: Shared Reagents & Wastes
+  color: '#70808A'
+  description: Catalysts, acids, bases, mineral salts, common byproducts, and terminal waste streams.
+maturity_statuses:
+- concept
+- connected
+- simulated
+- tuned
+- validated
+roles:
+- source
+- intermediate
+- active
+- reagent
+- catalyst
+- product
+- waste
+- precipitate
+- solvent_component
+reaction_kinds:
+- synthesis
+- decomposition
+- hydrolysis
+- oxidation
+- complexation
+- salt_formation
+- esterification
+- reactive_precipitation
+- neutralization
+reaction_loci:
+- polar
+- oil
+- interface
+- solid_liquid
+- vapor
+- any_liquid
+progression_tiers:
+- tier: 0
+  name: Observation & Extraction
+- tier: 1
+  name: Controlled Heat
+- tier: 2
+  name: Solvent Composition & Purification
+- tier: 3
+  name: Liquid-Phase Separation
+- tier: 4
+  name: Vapor & Crystal Control
+- tier: 5
+  name: Multistep Synthesis

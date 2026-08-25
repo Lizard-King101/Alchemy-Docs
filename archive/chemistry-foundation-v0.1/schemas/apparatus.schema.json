@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lanternandlace.local/schemas/apparatus.schema.json",
+  "title": "Alchemy Apparatus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "minimum_tier",
+    "capabilities"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "minimum_tier": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "capacity_ml": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "temperature_range_c": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "open_heat",
+          "covered_heat",
+          "reflux",
+          "distillation",
+          "fraction_switching",
+          "filter",
+          "separatory_funnel",
+          "controlled_cooling",
+          "crystal_seeding",
+          "analysis"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "precision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temperature_error_c": {
+          "type": "number",
+          "minimum": 0
+        },
+        "transfer_error_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "condenser_capture_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "filter_grade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

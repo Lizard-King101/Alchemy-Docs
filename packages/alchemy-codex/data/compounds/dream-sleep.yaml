@@ -1,0 +1,470 @@
+schema_version: 0.2.0
+compounds:
+- schema_version: 0.2.0
+  id: somnine
+  name: Somnine
+  family_id: alkaloid
+  role: source
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  description: A pale sedative alkaloid that works well at gentle temperatures but quietly denatures when overheated.
+  tags:
+  - active
+  - delicate
+  - silent_failure
+  phase_affinity:
+    water: 0.78
+    ethanol: 0.62
+    oil: 0.24
+  physical:
+    color: '#B9DCFF'
+    color_strength: 0.24
+    opacity: 0.02
+    volatility: 0.03
+  effects:
+    sedation: 0.85
+    duration: 0.18
+  progression:
+    minimum_tier: 0
+    required_apparatus_ids: []
+    design_role: Early useful active and canonical silent-overheat trap.
+  stability:
+    oxygen_sensitivity: 0.08
+    light_sensitivity: 0.12
+    storage_note: Stable when cool; thermal failure is visually subtle.
+  knowledge:
+    initial_label: Pale Blue Alkaloid
+    observable_traits:
+    - induces drowsiness
+    - pale blue tint
+    instrument_traits:
+    - begins thermal decline above the controlled-heat window
+- schema_version: 0.2.0
+  id: somnalene
+  name: Somnalene
+  family_id: degradation_product
+  role: waste
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  description: A weak, nauseating denaturation product whose color remains dangerously similar to Somnine.
+  tags:
+  - hazard
+  - subtle
+  phase_affinity:
+    water: 0.72
+    ethanol: 0.55
+    oil: 0.18
+  physical:
+    color: '#B4C7D4'
+    color_strength: 0.16
+    opacity: 0.02
+    volatility: 0.02
+  effects:
+    sedation: 0.12
+    nausea: 0.35
+    toxicity: 0.12
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Dulled Blue Compound
+    observable_traits:
+    - little visible difference from Somnine
+    instrument_traits:
+    - reduced sedative response
+    - nauseating breakdown signature
+- schema_version: 0.2.0
+  id: somnate
+  name: Somnate
+  family_id: complex
+  role: product
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  description: The water-favoring Emberic salt of Somnine, with faster onset and shorter duration than the free
+    alkaloid.
+  tags:
+  - salt_form
+  - crystallizable
+  phase_affinity:
+    water: 1.2
+    ethanol: 0.36
+    oil: 0.05
+  physical:
+    color: '#D9C7C0'
+    color_strength: 0.22
+    opacity: 0.02
+    volatility: 0.01
+  effects:
+    sedation: 0.82
+    onset: 0.48
+    duration: 0.1
+    nausea: 0.05
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Introduces acid salt formation and reversible phase manipulation.
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.03
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.075
+      - temperature_c: 60
+        capacity_eu_per_ml: 0.16
+      - temperature_c: 90
+        capacity_eu_per_ml: 0.245
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 1.0
+      - fraction: 0.5
+        multiplier: 0.65
+      - fraction: 0.9
+        multiplier: 0.25
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.1
+        growth_rate: 0.08
+        redissolution_rate: 0.12
+        crystal_color: '#D9C7C0'
+        filterability: 0.82
+  knowledge:
+    initial_label: Warm-Toned Sedative Salt
+    observable_traits:
+    - pale peach crystallization in strong spirit
+- schema_version: 0.2.0
+  id: veiloside
+  name: Veiloside
+  family_id: glycoside
+  role: source
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  description: A yellow, mostly inactive veil precursor that releases Veiline only in a sufficiently water-rich
+    heated phase.
+  tags:
+  - precursor
+  - spirit_favoring
+  phase_affinity:
+    water: 0.28
+    ethanol: 0.9
+    oil: 0.12
+  physical:
+    color: '#D9B94A'
+    color_strength: 0.58
+    opacity: 0.03
+    volatility: 0.02
+  effects: {}
+  progression:
+    minimum_tier: 0
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Golden Veil Glycoside
+    observable_traits:
+    - yellow extraction
+    - little effect while intact
+    instrument_traits:
+    - hydrolyzes only when enough water is present
+- schema_version: 0.2.0
+  id: veiline
+  name: Veiline
+  family_id: veil_compound
+  role: intermediate
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  description: A violet dream-active intermediate released from Veiloside and redirected by acids, catalysts, oil
+    contact, or heat.
+  tags:
+  - active
+  - colored
+  - heat_sensitive
+  phase_affinity:
+    water: 0.35
+    ethanol: 0.82
+    oil: 0.28
+  physical:
+    color: '#7651D8'
+    color_strength: 0.9
+    opacity: 0.04
+    volatility: 0.08
+  effects:
+    dreaming: 0.8
+    lucidity: 0.2
+    confusion: 0.12
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.3
+    light_sensitivity: 0.2
+    storage_note: Degrades under excessive heat and prolonged exposure.
+  knowledge:
+    initial_label: Unknown Violet Compound
+    observable_traits:
+    - violet coloration
+    - dream-active response
+    instrument_traits:
+    - spirit-favoring polar affinity
+    - low volatility
+- schema_version: 0.2.0
+  id: oneirite
+  name: Oneirite
+  family_id: veil_compound
+  role: active
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  description: A vivid lucid-dream compound produced when Veiline captures Emberic Acid inside the polar phase.
+  tags:
+  - active
+  - lucid
+  - colored
+  - heat_sensitive
+  phase_affinity:
+    water: 0.72
+    ethanol: 0.85
+    oil: 0.2
+  physical:
+    color: '#7C3DCC'
+    color_strength: 1.0
+    opacity: 0.04
+    volatility: 0.05
+  effects:
+    dreaming: 0.75
+    lucidity: 0.85
+    sedation: 0.18
+    confusion: 0.08
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.22
+    light_sensitivity: 0.3
+    storage_note: Stable when cool but darkens into Umbrol under excessive heat.
+  knowledge:
+    initial_label: Brilliant Violet Compound
+    observable_traits:
+    - saturated violet hue
+    - lucid dreaming
+    instrument_traits:
+    - reactive with Lunal Salt
+    - degrades above its synthesis window
+- schema_version: 0.2.0
+  id: lunal_salt
+  name: Lunal Salt
+  family_id: mineral_salt
+  role: reagent
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  - shared_reagents_wastes
+  description: A pale mineral salt whose hot-water solubility collapses during cooling or strong-spirit addition.
+  tags:
+  - crystallizable
+  - antisolvent_sensitive
+  - duration
+  phase_affinity:
+    water: 1.0
+    ethanol: 0.12
+    oil: 0.0
+  physical:
+    color: '#C9B9FF'
+    color_strength: 0.16
+    opacity: 0.02
+    volatility: 0.0
+  effects:
+    duration: 0.2
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - crystallization_dish
+    design_role: Canonical supersaturation, antisolvent, and seeding reagent.
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.045
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.08
+      - temperature_c: 50
+        capacity_eu_per_ml: 0.15
+      - temperature_c: 80
+        capacity_eu_per_ml: 0.245
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 1.0
+      - fraction: 0.4
+        multiplier: 0.62
+      - fraction: 0.8
+        multiplier: 0.18
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.1
+        growth_rate: 0.08
+        redissolution_rate: 0.12
+        crystal_color: '#C9B9FF'
+        filterability: 0.8
+  knowledge:
+    initial_label: Pale Violet Mineral Salt
+    observable_traits:
+    - pale-violet crystals during cooling or spirit addition
+- schema_version: 0.2.0
+  id: dreamglass
+  name: Dreamglass
+  family_id: crystalline_product
+  role: product
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  description: A stable violet crystalline complex of Oneirite and Lunal Salt, suited to long-duration dream preparations.
+  tags:
+  - crystal
+  - valuable
+  - slow_release
+  phase_affinity:
+    water: 0.18
+    ethanol: 0.58
+    oil: 0.0
+  physical:
+    color: '#6337B8'
+    color_strength: 0.92
+    opacity: 0.08
+    volatility: 0.0
+  effects:
+    dreaming: 0.65
+    lucidity: 0.7
+    duration: 0.68
+    stability: 0.62
+    onset: 0.08
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - crystallization_dish
+    - filter_stand
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.006
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.012
+      - temperature_c: 45
+        capacity_eu_per_ml: 0.055
+      - temperature_c: 70
+        capacity_eu_per_ml: 0.125
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 0.4
+      - fraction: 0.5
+        multiplier: 1.0
+      - fraction: 0.9
+        multiplier: 1.65
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.08
+        growth_rate: 0.12
+        redissolution_rate: 0.12
+        crystal_color: '#6337B8'
+        filterability: 0.92
+  knowledge:
+    initial_label: Violet Dream Crystal
+    observable_traits:
+    - dark violet crystals
+    - liquid loses color as crystals grow
+- schema_version: 0.2.0
+  id: aetherveil
+  name: Aetherveil
+  family_id: veil_compound
+  role: active
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  description: An oil-favoring, volatile veil product with rapid dream onset and a narrow stability window.
+  tags:
+  - active
+  - oil_favoring
+  - volatile
+  phase_affinity:
+    water: 0.1
+    ethanol: 0.75
+    oil: 1.25
+  physical:
+    color: '#8E68D9'
+    color_strength: 0.72
+    opacity: 0.02
+    volatility: 0.65
+  effects:
+    dreaming: 0.9
+    lucidity: 0.55
+    confusion: 0.28
+    onset: 0.82
+    duration: 0.08
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - separatory_funnel
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.52
+    light_sensitivity: 0.45
+    storage_note: Best kept cool and sealed; decomposes while shedding Aetherol.
+  knowledge:
+    initial_label: Iridescent Veil Oil
+    observable_traits:
+    - violet-cyan iridescence at the oil layer
+    - short intense dream response
+- schema_version: 0.2.0
+  id: umbrol
+  name: Umbrol
+  family_id: degradation_product
+  role: waste
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  description: A dark indigo veil breakdown product that preserves vivid visions while replacing control with confusion
+    and toxicity.
+  tags:
+  - hazard
+  - colored
+  - degradation
+  phase_affinity:
+    water: 0.25
+    ethanol: 0.8
+    oil: 0.6
+  physical:
+    color: '#2D235B'
+    color_strength: 1.0
+    opacity: 0.1
+    volatility: 0.08
+  effects:
+    dreaming: 0.4
+    confusion: 0.85
+    toxicity: 0.55
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Dark Indigo Residue
+    observable_traits:
+    - darkening toward indigo
+    - uncontrolled visions
+    instrument_traits:
+    - common endpoint of overheated veil chemistry

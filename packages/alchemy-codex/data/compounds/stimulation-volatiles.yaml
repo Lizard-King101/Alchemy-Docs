@@ -1,0 +1,286 @@
+schema_version: 0.2.0
+compounds:
+- schema_version: 0.2.0
+  id: vigilene
+  name: Vigilene
+  family_id: alkaloid
+  role: source
+  maturity: connected
+  branch_ids:
+  - stimulation_volatiles
+  description: A robust yellow stimulant that can remain free, form a fast salt, or oxidize with warming essence
+    into Acrylene.
+  tags:
+  - active
+  - stimulant
+  - shared_acid_competition
+  phase_affinity:
+    water: 0.45
+    ethanol: 0.95
+    oil: 0.38
+  physical:
+    color: '#E5C647'
+    color_strength: 0.58
+    opacity: 0.02
+    volatility: 0.08
+  effects:
+    stimulation: 0.85
+    warmth: 0.1
+  progression:
+    minimum_tier: 0
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.35
+    light_sensitivity: 0.08
+    storage_note: Hot aerated mixtures containing Pyrrhol create harsh oxidation products.
+  knowledge:
+    initial_label: Yellow Stimulant Alkaloid
+    observable_traits:
+    - yellow tint
+    - alertness
+- schema_version: 0.2.0
+  id: vigilate
+  name: Vigilate
+  family_id: complex
+  role: product
+  maturity: connected
+  branch_ids:
+  - stimulation_volatiles
+  description: The water-favoring Emberic salt of Vigilene, prized for fast onset but prone to jitters and oxidative
+    failure.
+  tags:
+  - salt_form
+  - crystallizable
+  - fast_onset
+  phase_affinity:
+    water: 1.15
+    ethanol: 0.4
+    oil: 0.05
+  physical:
+    color: '#DC9A38'
+    color_strength: 0.62
+    opacity: 0.02
+    volatility: 0.03
+  effects:
+    stimulation: 0.88
+    onset: 0.68
+    warmth: 0.25
+    nausea: 0.12
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.025
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.06
+      - temperature_c: 60
+        capacity_eu_per_ml: 0.135
+      - temperature_c: 95
+        capacity_eu_per_ml: 0.205
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 1.0
+      - fraction: 0.5
+        multiplier: 0.6
+      - fraction: 0.9
+        multiplier: 0.22
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.1
+        growth_rate: 0.08
+        redissolution_rate: 0.12
+        crystal_color: '#DC9A38'
+        filterability: 0.82
+  knowledge:
+    initial_label: Amber Stimulant Salt
+    observable_traits:
+    - amber crystallization
+    - rapid stimulant onset
+- schema_version: 0.2.0
+  id: pyrrhol
+  name: Pyrrhol
+  family_id: volatile_essence
+  role: source
+  maturity: connected
+  branch_ids:
+  - stimulation_volatiles
+  description: A warm orange volatile essence that aids circulation but forms Acrylene under hot oxygen-rich mixing.
+  tags:
+  - volatile
+  - warming
+  - oxidation_partner
+  phase_affinity:
+    water: 0.05
+    ethanol: 0.95
+    oil: 1.25
+  physical:
+    color: '#F0823A'
+    color_strength: 0.66
+    opacity: 0.02
+    volatility: 0.62
+  effects:
+    warmth: 0.65
+    stimulation: 0.18
+  progression:
+    minimum_tier: 0
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.6
+    light_sensitivity: 0.1
+    storage_note: Charring and oxidation accelerate in hot open vessels.
+  knowledge:
+    initial_label: Orange Warming Essence
+    observable_traits:
+    - warm orange sheen
+    - peppery vapor
+- schema_version: 0.2.0
+  id: acrylene
+  name: Acrylene
+  family_id: degradation_product
+  role: waste
+  maturity: connected
+  branch_ids:
+  - stimulation_volatiles
+  description: A harsh amber oxidation product that overstimulates without providing useful endurance.
+  tags:
+  - hazard
+  - oxidation
+  - distillable_trace
+  phase_affinity:
+    water: 0.25
+    ethanol: 0.85
+    oil: 0.72
+  physical:
+    color: '#A96728'
+    color_strength: 0.78
+    opacity: 0.04
+    volatility: 0.3
+  effects:
+    stimulation: 0.35
+    nausea: 0.4
+    toxicity: 0.45
+    confusion: 0.2
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Harsh Amber Compound
+    observable_traits:
+    - amber darkening
+    - trembling overstimulation
+    instrument_traits:
+    - oxidation product of Vigilene and Pyrrhol
+- schema_version: 0.2.0
+  id: mentharin
+  name: Mentharin
+  family_id: volatile_essence
+  role: source
+  maturity: connected
+  branch_ids:
+  - stimulation_volatiles
+  description: A cyan cooling essence with strong anti-nausea activity and high volatility.
+  tags:
+  - volatile
+  - cooling
+  - distillable
+  phase_affinity:
+    water: 0.12
+    ethanol: 1.0
+    oil: 1.1
+  physical:
+    color: '#78DCE8'
+    color_strength: 0.7
+    opacity: 0.01
+    volatility: 0.78
+  effects:
+    cooling: 0.75
+    nausea_relief: 0.65
+  progression:
+    minimum_tier: 0
+    required_apparatus_ids:
+    - simple_still
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.15
+    light_sensitivity: 0.18
+    storage_note: Escapes rapidly from warm open mixtures.
+  knowledge:
+    initial_label: Cyan Cooling Essence
+    observable_traits:
+    - cool vapor
+    - nausea relief
+- schema_version: 0.2.0
+  id: frostaline
+  name: Frostaline
+  family_id: crystalline_product
+  role: product
+  maturity: connected
+  branch_ids:
+  - stimulation_volatiles
+  description: A pale crystalline complex of Mentharin and Azure Salt that trades rapid cooling for stability and
+    duration.
+  tags:
+  - crystal
+  - volatile_storage
+  - slow_release
+  phase_affinity:
+    water: 0.4
+    ethanol: 0.6
+    oil: 0.02
+  physical:
+    color: '#B9F1FA'
+    color_strength: 0.68
+    opacity: 0.06
+    volatility: 0.02
+  effects:
+    cooling: 0.62
+    nausea_relief: 0.55
+    duration: 0.55
+    stability: 0.62
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - crystallization_dish
+    - filter_stand
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.006
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.014
+      - temperature_c: 45
+        capacity_eu_per_ml: 0.06
+      - temperature_c: 70
+        capacity_eu_per_ml: 0.13
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 0.55
+      - fraction: 0.5
+        multiplier: 1.0
+      - fraction: 0.9
+        multiplier: 1.45
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.07
+        growth_rate: 0.11
+        redissolution_rate: 0.12
+        crystal_color: '#B9F1FA'
+        filterability: 0.9
+  knowledge:
+    initial_label: Frost-Blue Crystal
+    observable_traits:
+    - pale blue crystal bloom
+    - cooling remains after aroma fades

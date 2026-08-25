@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A minimal browser prototype for a continuous pseudo-chemistry alchemy simulation.">
+  <title>Alchemy Reaction Sandbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Proof of concept · developer chemistry visible</p>
+      <h1>Alchemy Reaction Sandbox</h1>
+      <p class="intro">
+        Add ingredients, manipulate heat and time, then watch compounds extract, react, and break down continuously.
+        The goal is to produce meaningfully different brews from the same ingredients by changing the process.
+      </p>
+    </div>
+    <button id="resetButton" class="danger-button" type="button">Reset flask</button>
+  </header>
+
+  <details class="experiment-guide">
+    <summary>Four useful experiments to try</summary>
+    <ol>
+      <li><strong>Gentle Moonflower:</strong> add it crushed, stir in water, and hold near 60–65°C. Watch yellow Veiloside become violet Veiline while Somnine survives.</li>
+      <li><strong>Overheated Moonflower:</strong> repeat near 100°C. Somnine quietly becomes weak Somnalene while veil compounds darken into Umbrol.</li>
+      <li><strong>Catalyzed dream tonic:</strong> combine Moonflower, Emberroot, and Silver Moss near 65°C. Argent Resin should accelerate Oneirite formation before the sedative is destroyed.</li>
+      <li><strong>Detoxified Bloodroot:</strong> warm Bloodroot with Silver Moss near 50–60°C, then filter the pale Mordate precipitate.</li>
+    </ol>
+  </details>
+
+  <main class="workspace">
+    <section class="panel ingredients-panel" aria-labelledby="ingredientsHeading">
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker">1 · Choose matter</p>
+          <h2 id="ingredientsHeading">Ingredients</h2>
+        </div>
+      </div>
+
+      <label class="field-label" for="solventSelect">
+        Base solvent
+        <select id="solventSelect">
+          <option value="water">Water</option>
+          <option value="spirit">Grain spirit</option>
+        </select>
+      </label>
+      <p class="field-help">Locks after the first ingredient. Water favors salts and medicines; spirit favors resins and veil precursors.</p>
+
+      <div id="ingredientList" class="ingredient-list"></div>
+    </section>
+
+    <section class="panel vessel-panel" aria-labelledby="vesselHeading">
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker">2 · Control conditions</p>
+          <h2 id="vesselHeading">Reaction vessel</h2>
+        </div>
+        <span id="runState" class="status-pill">Paused</span>
+      </div>
+
+      <div class="readout-grid" aria-label="Current vessel readings">
+        <div><span>Time</span><strong id="timeReadout">0.0 s</strong></div>
+        <div><span>Actual</span><strong id="temperatureReadout">20.0°C</strong></div>
+        <div><span>Target</span><strong id="targetReadout">20°C</strong></div>
+        <div><span>pH-ish</span><strong id="phReadout">7.00</strong></div>
+      </div>
+
+      <div class="flask-area">
+        <div class="flask" aria-label="Potion flask visualization">
+          <div class="flask-neck"></div>
+          <div class="flask-body">
+            <div id="liquid" class="liquid">
+              <div id="liquidShine" class="liquid-shine"></div>
+              <div id="sediment" class="sediment"></div>
+            </div>
+          </div>
+        </div>
+        <div class="visual-readout">
+          <strong id="profileReadout">Weak extract</strong>
+          <span><span id="colorSwatch" class="inline-swatch"></span><code id="colorReadout">#deedf3</code></span>
+          <span id="clarityReadout">Clarity 100%</span>
+        </div>
+      </div>
+
+      <div id="activeReactions" class="active-reactions" aria-live="polite"></div>
+      <div id="solidContents" class="solid-contents"></div>
+
+      <div class="control-group">
+        <div class="control-heading">
+          <label for="temperatureSlider">Burner target</label>
+          <output id="temperatureOutput" for="temperatureSlider">20°C</output>
+        </div>
+        <input id="temperatureSlider" type="range" min="5" max="110" value="20" step="1">
+        <div class="button-row compact">
+          <button type="button" data-temperature="20">Room</button>
+          <button type="button" data-temperature="60">Gentle 60°</button>
+          <button type="button" data-temperature="75">Hot 75°</button>
+          <button type="button" data-temperature="100">Boil 100°</button>
+          <button id="iceBathButton" type="button">Ice bath</button>
+        </div>
+      </div>
+
+      <div class="control-group two-column-controls">
+        <div>
+          <span class="control-label">Agitation</span>
+          <button id="stirButton" class="wide-button" type="button" aria-pressed="false">Start stirring</button>
+        </div>
+        <div>
+          <span class="control-label">Separation</span>
+          <button id="filterButton" class="wide-button" type="button">Filter solids</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-heading">
+          <span class="control-label">Simulation time</span>
+          <label class="inline-field" for="speedSelect">Speed
+            <select id="speedSelect">
+              <option value="1">1×</option>
+              <option value="5">5×</option>
+              <option value="20">20×</option>
+            </select>
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="runButton" class="primary-button" type="button">Run</button>
+          <button type="button" data-step="1">Advance 1 s</button>
+          <button type="button" data-step="10">Advance 10 s</button>
+          <button type="button" data-step="30">Advance 30 s</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel analysis-panel" aria-labelledby="analysisHeading">
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker">3 · Inspect results</p>
+          <h2 id="analysisHeading">Chemistry inspector</h2>
+        </div>
+      </div>
+
+      <p class="debug-note">Everything is exposed here for tuning. A player-facing version would reveal this information gradually.</p>
+
+      <div id="effectsGrid" class="effects-grid"></div>
+
+      <div class="tab-list" role="tablist" aria-label="Inspector views">
+        <button id="compositionTab" class="tab-button active" type="button" role="tab" aria-selected="true">Composition</button>
+        <button id="logTab" class="tab-button" type="button" role="tab" aria-selected="false">Reaction log</button>
+      </div>
+
+      <div id="compositionView" class="tab-view">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Compound</th>
+                <th title="Extracted into the liquid">Liquid</th>
+                <th title="Suspended material removable by filtering">Susp.</th>
+                <th title="Material still trapped in ingredient solids">Solid</th>
+              </tr>
+            </thead>
+            <tbody id="compoundTableBody">
+              <tr><td colspan="4" class="empty-cell">Add an ingredient to begin.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <article id="compoundDetail" class="compound-detail">
+          <p>Select an active compound to inspect its behavior.</p>
+        </article>
+      </div>
+
+      <div id="logView" class="tab-view hidden" role="tabpanel">
+        <ol id="reactionLog" class="reaction-log"></ol>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel samples-panel" aria-labelledby="samplesHeading">
+    <div class="panel-heading samples-heading">
+      <div>
+        <p class="section-kicker">Compare outcomes</p>
+        <h2 id="samplesHeading">Recorded samples</h2>
+      </div>
+      <button id="recordSampleButton" type="button">Record current sample</button>
+    </div>
+    <p class="field-help">Capture a result, reset, then repeat with a different order, temperature, solvent, or timing.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sample</th>
+            <th>Appearance</th>
+            <th>Profile</th>
+            <th>Strongest effects</th>
+            <th>Risk</th>
+          </tr>
+        </thead>
+        <tbody id="sampleTableBody">
+          <tr><td colspan="5" class="empty-cell">No samples recorded yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Static prototype. No build step, external packages, or saved data.
+  </footer>
+
+  <script src="simulation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

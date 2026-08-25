@@ -1,0 +1,19 @@
+schema_version: 0.1.0
+id: argent_resin
+name: Argent Resin
+family_id: resin
+role: catalyst
+maturity: concept
+description: Starter cross-reference record for the contract examples.
+phase_affinity:
+  water: 0.7
+  ethanol: 0.7
+  oil: 0.2
+physical:
+  color: "#C9D0D8"
+  color_strength: 0.3
+  opacity: 0.02
+  volatility: 0.05
+effects: {}
+progression:
+  minimum_tier: 1

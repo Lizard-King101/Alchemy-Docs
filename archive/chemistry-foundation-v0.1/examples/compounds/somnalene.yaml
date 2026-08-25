@@ -1,0 +1,19 @@
+schema_version: 0.1.0
+id: somnalene
+name: Somnalene
+family_id: degradation_product
+role: waste
+maturity: concept
+description: Starter cross-reference record for the contract examples.
+phase_affinity:
+  water: 0.7
+  ethanol: 0.7
+  oil: 0.2
+physical:
+  color: "#C5DBED"
+  color_strength: 0.3
+  opacity: 0.02
+  volatility: 0.05
+effects: {}
+progression:
+  minimum_tier: 1

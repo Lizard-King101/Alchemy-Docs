@@ -1,0 +1,13 @@
+{
+  "name": "alchemy-codex",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "build": "python tools/build_codex.py",
+    "validate": "python tools/validate_codex.py",
+    "compile": "python tools/compile_codex.py",
+    "audit": "python tools/audit_network.py",
+    "graph": "python tools/generate_graph.py",
+    "test": "python -m unittest discover -s tests -v"
+  }
+}

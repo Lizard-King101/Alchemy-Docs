@@ -1,0 +1,24 @@
+{
+  "codex_version": "0.2.0",
+  "schema_version": "0.2.0",
+  "snapshot_note": "Exact Codex snapshot bundled with Alchemy Lab V2. Numeric behavior is provisional unless simulated or higher.",
+  "counts": {
+    "compounds": 40,
+    "reactions": 36,
+    "experiments": 12,
+    "families": 14,
+    "effects": 16,
+    "processes": 14,
+    "apparatus": 10,
+    "solvent_components": 3
+  },
+  "files": {
+    "CODEX_STAGE_1_2_REPORT.md": "7bf4a17c94690f4e7134e45daea1894939040550069921c49aab958ac2f3cc17",
+    "chemistry-audit.md": "b753e0086c4e88b7ccfaa3ccad9d8c7abe2626664a453ce2c8bcea14b8d5b9b7",
+    "chemistry.debug.json": "4e3c2b9cf0d756630eee68e49c9c8b35826af348de1a729bbd7203a3f4cf3be8",
+    "chemistry.runtime.json": "ddd2f6f4905075228d521123d10f812aaea5af2bd7e4b7bfb784a164892286f4",
+    "reaction-map.html": "4c28b030756ad6ec46b2792111c16f90c2e7df6183ffaf27317d0dae7ad1a9a8",
+    "topology-summary.md": "3ca3ad66b64f0b1a9b27aaed5adff45727716dc9391a4fbe949064a8186048bd"
+  },
+  "validation_note": "The source Codex completed its structural and semantic Stage 1-2 validation. V2 adds separate engine regression tests."
+}

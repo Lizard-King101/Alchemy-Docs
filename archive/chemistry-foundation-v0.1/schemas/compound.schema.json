@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lanternandlace.local/schemas/compound.schema.json",
+  "title": "Alchemy Compound",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "family_id",
+    "role",
+    "maturity",
+    "description",
+    "phase_affinity",
+    "physical",
+    "effects",
+    "progression"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formula": {
+      "type": "string"
+    },
+    "family_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "role": {
+      "enum": [
+        "source",
+        "intermediate",
+        "active",
+        "reagent",
+        "catalyst",
+        "product",
+        "waste",
+        "precipitate",
+        "solvent_component"
+      ]
+    },
+    "maturity": {
+      "enum": [
+        "concept",
+        "connected",
+        "simulated",
+        "tuned",
+        "validated"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "uniqueItems": true
+    },
+    "phase_affinity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "water",
+        "ethanol",
+        "oil"
+      ],
+      "properties": {
+        "water": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "ethanol": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "oil": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    },
+    "physical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "color",
+        "color_strength",
+        "opacity",
+        "volatility"
+      ],
+      "properties": {
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "color_strength": {
+          "type": "number",
+          "minimum": 0
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "volatility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "emulsifier_strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "density_hint": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "acidity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "enum": [
+            "acid",
+            "base",
+            "neutral"
+          ]
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "buffer_capacity": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "stability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "oxygen_sensitivity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "light_sensitivity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "storage_note": {
+          "type": "string"
+        }
+      }
+    },
+    "solubility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "polar": {
+          "$ref": "#/$defs/solubilityProfile"
+        },
+        "oil": {
+          "$ref": "#/$defs/solubilityProfile"
+        }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "knowledge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initial_label": {
+          "type": "string"
+        },
+        "observable_traits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "instrument_traits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_tier"
+      ],
+      "properties": {
+        "minimum_tier": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "required_apparatus_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "uniqueItems": true
+        },
+        "design_role": {
+          "type": "string"
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "curvePoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temperature_c",
+        "capacity_eu_per_ml"
+      ],
+      "properties": {
+        "temperature_c": {
+          "type": "number",
+          "minimum": -50,
+          "maximum": 250
+        },
+        "capacity_eu_per_ml": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "modifierPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fraction",
+        "multiplier"
+      ],
+      "properties": {
+        "fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "multiplier": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "solubilityProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temperature_curve"
+      ],
+      "properties": {
+        "temperature_curve": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/curvePoint"
+          }
+        },
+        "ethanol_fraction_modifier": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/modifierPoint"
+          }
+        },
+        "crystallization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "seeded_nucleation_ratio": {
+              "type": "number",
+              "minimum": 1
+            },
+            "spontaneous_nucleation_ratio": {
+              "type": "number",
+              "minimum": 1
+            },
+            "nucleation_rate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "growth_rate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "redissolution_rate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "crystal_color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "filterability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

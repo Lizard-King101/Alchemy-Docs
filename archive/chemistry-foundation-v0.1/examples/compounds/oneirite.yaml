@@ -1,0 +1,19 @@
+schema_version: 0.1.0
+id: oneirite
+name: Oneirite
+family_id: veil_compound
+role: active
+maturity: concept
+description: Starter cross-reference record for the contract examples.
+phase_affinity:
+  water: 0.7
+  ethanol: 0.7
+  oil: 0.2
+physical:
+  color: "#7C3DCC"
+  color_strength: 0.3
+  opacity: 0.02
+  volatility: 0.05
+effects: {}
+progression:
+  minimum_tier: 1

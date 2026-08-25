@@ -1,0 +1,40 @@
+contract_version: 0.1.0
+
+liquid_phases:
+  polar:
+    components: [water, ethanol]
+    description: Water and ethanol form one miscible hydroalcoholic phase.
+  oil:
+    components: [carrier_oil]
+    description: Carrier oil forms a separate nonpolar phase.
+  interface:
+    virtual: true
+    description: Contact locus between polar and oil phases; not an inventory container.
+
+solid_states:
+  ingredient_matrix:
+    same_compound_identity: true
+    reversible_by_solubility: false
+  suspended_crystal:
+    same_compound_identity: true
+    reversible_by_solubility: true
+  settled_crystal:
+    same_compound_identity: true
+    reversible_by_solubility: true
+  suspended_precipitate:
+    same_compound_identity: true
+    reversible_by_solubility: compound_dependent
+  settled_precipitate:
+    same_compound_identity: true
+    reversible_by_solubility: compound_dependent
+  suspended_debris:
+    same_compound_identity: true
+    reversible_by_solubility: false
+
+transport_states:
+  vapor_transit:
+    description: Temporary transport between source vessel, condenser, receiver, or environment.
+  filter_cake:
+    description: Material transferred out of a vessel by filtration.
+  environmental_loss:
+    description: Vapor, spill, or other explicitly recorded loss from active apparatus.

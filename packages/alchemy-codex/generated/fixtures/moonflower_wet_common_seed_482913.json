@@ -1,0 +1,143 @@
+{
+  "lot_id": "lot_moonflower_6853069946117337",
+  "ingredient_id": "moonflower",
+  "seed": 482913,
+  "source": {
+    "region_id": "northern_marsh",
+    "season_id": "wet",
+    "supplier_id": "old_marta",
+    "grade_id": "common"
+  },
+  "mass_g": 8.1323711,
+  "moisture_fraction": 0.75211175,
+  "actual_compounds": {
+    "lunal_salt": 1.2537446,
+    "somnine": 5.09486417,
+    "veiloside": 5.357143
+  },
+  "resolved_attributes": {
+    "solvent_penetration": 0.86555122
+  },
+  "visible_traits": [
+    {
+      "id": "marsh_dark_edges",
+      "text": "The petal edges are darkened by marsh moisture."
+    },
+    {
+      "id": "mixed_bloom_sizes",
+      "text": "Large and small blooms are mixed together."
+    },
+    {
+      "id": "pale_lunar_bloom",
+      "text": "The petals have a faint pearl sheen."
+    },
+    {
+      "id": "twine_tied_bundle",
+      "text": "The stems are tied in Old Marta's blue marsh twine."
+    },
+    {
+      "id": "wet_dark_petals",
+      "text": "The petals are unusually dark and cool to the touch."
+    }
+  ],
+  "price_inputs": {
+    "base_price": 14.0,
+    "resolved_unit_price": 12.62382623
+  },
+  "generation": {
+    "generator_version": "0.1.0",
+    "modifier_order": [
+      "region",
+      "season",
+      "supplier",
+      "grade",
+      "lot_variation"
+    ],
+    "applied_modifiers": [
+      {
+        "kind": "region",
+        "profile_id": "northern_marsh",
+        "compound_multipliers": {
+          "veiloside": 1.1186898
+        },
+        "moisture_fraction_add": 0.0300959,
+        "visible_trait_ids": [
+          "marsh_dark_edges"
+        ]
+      },
+      {
+        "kind": "season",
+        "profile_id": "wet",
+        "compound_multipliers": {
+          "veiloside": 1.11899666
+        },
+        "moisture_fraction_add": 0.14905407,
+        "attribute_multipliers": {
+          "solvent_penetration": 0.86555122
+        },
+        "visible_trait_ids": [
+          "wet_dark_petals"
+        ]
+      },
+      {
+        "kind": "supplier",
+        "profile_id": "old_marta",
+        "price_multiplier": 1.00411683,
+        "visible_trait_ids": [
+          "twine_tied_bundle"
+        ]
+      },
+      {
+        "kind": "grade",
+        "profile_id": "common",
+        "compound_multipliers": {
+          "somnine": 0.95727127
+        },
+        "price_multiplier": 0.91396386,
+        "visible_trait_ids": [
+          "mixed_bloom_sizes"
+        ]
+      },
+      {
+        "kind": "lot_variation",
+        "profile_id": "lot_variation",
+        "compound_multipliers": {
+          "lunal_salt": 1.02391659,
+          "somnine": 0.97992175,
+          "veiloside": 1.02708883
+        },
+        "moisture_fraction_add": 0.01295599,
+        "mass_multiplier": 0.99695444,
+        "price_multiplier": 0.98253878
+      }
+    ],
+    "legal_bounds": {
+      "actual_compounds": {
+        "lunal_salt": {
+          "minimum": 0.76,
+          "maximum": 1.47
+        },
+        "somnine": {
+          "minimum": 4.1031,
+          "maximum": 6.3036
+        },
+        "veiloside": {
+          "minimum": 3.29994,
+          "maximum": 6.56316
+        }
+      },
+      "moisture_fraction": {
+        "minimum": 0.635,
+        "maximum": 0.925
+      },
+      "mass_g": {
+        "minimum": 7.68,
+        "maximum": 12.48
+      },
+      "unit_price": {
+        "minimum": 11.61216,
+        "maximum": 15.1424
+      }
+    }
+  }
+}

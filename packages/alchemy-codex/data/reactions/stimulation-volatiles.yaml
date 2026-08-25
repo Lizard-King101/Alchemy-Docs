@@ -1,0 +1,356 @@
+schema_version: 0.2.0
+reactions:
+- schema_version: 0.2.0
+  id: form_vigilate
+  name: Vigilate Formation
+  kind: salt_formation
+  maturity: connected
+  branch_id: stimulation_volatiles
+  description: Vigilene captures Emberic Acid to form fast-onset water-favoring Vigilate.
+  reactants:
+  - compound_id: vigilene
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: emberic_acid
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: vigilate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 20
+      optimum: 48
+      shape: bell
+      maximum: 74
+    water_fraction:
+      minimum: 0.22
+    acidity_index:
+      minimum: 3.0
+      maximum: 6.2
+      optimum: 4.7
+  kinetics:
+    base_rate: 0.012
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Yellow-orange liquid deepens toward amber.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: liberate_vigilene
+  name: Vigilene Liberation
+  kind: neutralization
+  maturity: connected
+  branch_id: stimulation_volatiles
+  description: Calx removes the acid portion of Vigilate, restoring free Vigilene and producing Calxate.
+  reactants:
+  - compound_id: vigilate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: calx
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: vigilene
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: calxate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 15
+      optimum: 38
+      shape: bell
+      maximum: 68
+    acidity_index:
+      minimum: 6.5
+      maximum: 11.5
+      optimum: 8.5
+  kinetics:
+    base_rate: 0.012
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Amber fades toward yellow while off-white salt accumulates.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: form_acrylene
+  name: Acrylene Oxidation
+  kind: oxidation
+  maturity: connected
+  branch_id: stimulation_volatiles
+  description: Hot aerated Vigilene and Pyrrhol oxidize into harsh Acrylene.
+  reactants:
+  - compound_id: vigilene
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  - compound_id: pyrrhol
+    coefficient: 0.6
+    phase: either_liquid
+    state: dissolved
+  products:
+  - compound_id: acrylene
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  locus: any_liquid
+  conditions:
+    temperature_c:
+      minimum: 64
+      optimum: 86
+      shape: bell
+      maximum: 112
+    oxygen_exposure:
+      minimum: 0.35
+    mixing_intensity:
+      minimum: 0.35
+  kinetics:
+    base_rate: 0.0065
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Clean yellow-orange tones darken into a harsh amber.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: char_pyrrhol
+  name: Pyrrhol Charring
+  kind: decomposition
+  maturity: connected
+  branch_id: stimulation_volatiles
+  description: Extreme heat destroys Pyrrhol and leaves Resin Tar.
+  reactants:
+  - compound_id: pyrrhol
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  products:
+  - compound_id: resin_tar
+    coefficient: 0.75
+    phase: solid
+    state: suspended
+  locus: any_liquid
+  conditions:
+    temperature_c:
+      minimum: 112
+      optimum: 136
+      shape: ramp
+    oxygen_exposure:
+      minimum: 0.2
+  kinetics:
+    base_rate: 0.007
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Orange essence produces black-brown tar.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: form_frostaline
+  name: Frostaline Complexation
+  kind: complexation
+  maturity: connected
+  branch_id: stimulation_volatiles
+  description: Cool Mentharin binds Azure Salt into stable frost-blue crystals.
+  reactants:
+  - compound_id: mentharin
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: azure_salt
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: frostaline
+    coefficient: 1
+    phase: solid
+    state: suspended
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: -5
+      optimum: 15
+      shape: bell
+      maximum: 32
+    ethanol_fraction:
+      minimum: 0.25
+      maximum: 0.75
+  kinetics:
+    base_rate: 0.0065
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: A frost-blue crystal bloom appears while the cooling aroma softens.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - ice_bath
+    - crystallization_dish
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: release_mentharin_from_frostaline
+  name: Frostaline Release
+  kind: decomposition
+  maturity: connected
+  branch_id: stimulation_volatiles
+  description: Warm spirit-rich liquid releases Mentharin and Azure Salt from Frostaline.
+  reactants:
+  - compound_id: frostaline
+    coefficient: 1
+    phase: solid
+    state: any
+  products:
+  - compound_id: mentharin
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: azure_salt
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: solid_liquid
+  conditions:
+    temperature_c:
+      minimum: 34
+      optimum: 52
+      shape: bell
+      maximum: 72
+    ethanol_fraction:
+      minimum: 0.45
+      optimum: 0.72
+  kinetics:
+    base_rate: 0.008
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Frost-blue crystals dissolve and the cooling aroma returns.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: degrade_vigilate
+  name: Vigilate Oxidative Collapse
+  kind: oxidation
+  maturity: connected
+  branch_id: stimulation_volatiles
+  description: High heat and oxygen collapse Vigilate into Acrylene.
+  reactants:
+  - compound_id: vigilate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: acrylene
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 98
+      optimum: 118
+      shape: ramp
+    oxygen_exposure:
+      minimum: 0.25
+  kinetics:
+    base_rate: 0.008
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Amber stimulant salt darkens without producing stronger useful stimulation.
+    intentionally_subtle: true
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: degrade_frostaline
+  name: Frostaline Scorching
+  kind: decomposition
+  maturity: connected
+  branch_id: stimulation_volatiles
+  description: Excess heat destroys the Mentharin portion of Frostaline, leaving Azure Salt and Bitter Ash.
+  reactants:
+  - compound_id: frostaline
+    coefficient: 1
+    phase: solid
+    state: any
+  products:
+  - compound_id: azure_salt
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: bitter_ash
+    coefficient: 0.55
+    phase: solid
+    state: suspended
+  locus: solid_liquid
+  conditions:
+    temperature_c:
+      minimum: 86
+      optimum: 106
+      shape: ramp
+  kinetics:
+    base_rate: 0.007
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Frost-blue crystals discolor into pale salt and brown ash.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.

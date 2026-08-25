@@ -1,0 +1,239 @@
+schema_version: 0.2.0
+compounds:
+- schema_version: 0.2.0
+  id: emberic_acid
+  name: Emberic Acid
+  family_id: organic_acid
+  role: reagent
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  - stimulation_volatiles
+  - shared_reagents_wastes
+  description: A warm orange acid that competes across sedative, dream, and stimulant pathways and can be neutralized
+    by Calx.
+  tags:
+  - acid
+  - shared_reagent
+  - competition
+  phase_affinity:
+    water: 1.2
+    ethanol: 0.65
+    oil: 0.05
+  physical:
+    color: '#EC6F3C'
+    color_strength: 0.48
+    opacity: 0.02
+    volatility: 0.03
+  effects:
+    warmth: 0.15
+    toxicity: 0.05
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  acidity:
+    direction: acid
+    strength: 0.72
+    buffer_capacity: 0.34
+  knowledge:
+    initial_label: Warm Organic Acid
+    observable_traits:
+    - orange-red tint
+    - sharp warm odor
+    instrument_traits:
+    - strong driver of salt and veil-complex formation
+- schema_version: 0.2.0
+  id: aetherol
+  name: Aetherol
+  family_id: volatile_essence
+  role: source
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  - stimulation_volatiles
+  description: A highly volatile cyan essence that favors spirit and oil and can carry veil chemistry across a liquid
+    interface.
+  tags:
+  - volatile
+  - interface_reagent
+  - distillable
+  phase_affinity:
+    water: 0.1
+    ethanol: 1.15
+    oil: 1.1
+  physical:
+    color: '#78DDE6'
+    color_strength: 0.56
+    opacity: 0.01
+    volatility: 0.9
+  effects:
+    lucidity: 0.2
+    confusion: 0.12
+    onset: 0.22
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - separatory_funnel
+    - simple_still
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.25
+    light_sensitivity: 0.2
+    storage_note: Rapidly lost from warm open vessels.
+  knowledge:
+    initial_label: Cyan Volatile Essence
+    observable_traits:
+    - cool cyan shimmer
+    - quickly fading aroma
+    instrument_traits:
+    - appears in early distillation fractions
+- schema_version: 0.2.0
+  id: argent_resin
+  name: Argent Resin
+  family_id: resin
+  role: catalyst
+  maturity: connected
+  branch_ids:
+  - dream_sleep
+  - healing_preservation
+  - shared_reagents_wastes
+  description: A silver catalytic resin that lowers the effective barrier for veil and interface reactions without
+    being consumed.
+  tags:
+  - catalyst
+  - recoverable
+  - oxidation_sensitive
+  phase_affinity:
+    water: 0.28
+    ethanol: 0.95
+    oil: 0.7
+  physical:
+    color: '#C9D0D8'
+    color_strength: 0.3
+    opacity: 0.03
+    volatility: 0.05
+  effects: {}
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.75
+    light_sensitivity: 0.1
+    storage_note: Hot aerated mixing exhausts it into Grey Resin.
+  knowledge:
+    initial_label: Silver Resin
+    observable_traits:
+    - silver flecks
+    - accelerates violet reactions
+    instrument_traits:
+    - catalyst remains chemically present until oxidized
+- schema_version: 0.2.0
+  id: calx
+  name: Calx
+  family_id: mineral_salt
+  role: reagent
+  maturity: connected
+  branch_ids:
+  - analgesia_toxins
+  - dream_sleep
+  - stimulation_volatiles
+  - shared_reagents_wastes
+  description: A basic white mineral reagent that liberates free alkaloids from acid salts and neutralizes spare
+    acids.
+  tags:
+  - base
+  - form_swap
+  - shared_reagent
+  phase_affinity:
+    water: 0.9
+    ethanol: 0.08
+    oil: 0.0
+  physical:
+    color: '#F2EFE5'
+    color_strength: 0.12
+    opacity: 0.04
+    volatility: 0.0
+  effects: {}
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  acidity:
+    direction: base
+    strength: 0.86
+    buffer_capacity: 0.4
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.03
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.06
+      - temperature_c: 60
+        capacity_eu_per_ml: 0.125
+      - temperature_c: 90
+        capacity_eu_per_ml: 0.18
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 1.0
+      - fraction: 0.5
+        multiplier: 0.42
+      - fraction: 0.9
+        multiplier: 0.08
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.1
+        growth_rate: 0.08
+        redissolution_rate: 0.12
+        crystal_color: '#F2EFE5'
+        filterability: 0.8
+  knowledge:
+    initial_label: White Basic Mineral
+    observable_traits:
+    - chalky appearance
+    - reduces acidity
+- schema_version: 0.2.0
+  id: brume_resin
+  name: Brume Resin
+  family_id: resin
+  role: catalyst
+  maturity: connected
+  branch_ids:
+  - healing_preservation
+  - dream_sleep
+  - shared_reagents_wastes
+  description: An opalescent emulsifying resin that dramatically increases oil-polar contact and makes later funnel
+    separation difficult.
+  tags:
+  - emulsifier
+  - interface_catalyst
+  - separation_trap
+  phase_affinity:
+    water: 0.08
+    ethanol: 0.7
+    oil: 1.25
+  physical:
+    color: '#D8D4E5'
+    color_strength: 0.28
+    opacity: 0.05
+    volatility: 0.03
+    emulsifier_strength: 0.86
+  effects: {}
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - separatory_funnel
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.5
+    light_sensitivity: 0.08
+    storage_note: Chars under sustained high heat.
+  knowledge:
+    initial_label: Opalescent Brume Resin
+    observable_traits:
+    - persistent milky emulsion
+    - faster interface reaction

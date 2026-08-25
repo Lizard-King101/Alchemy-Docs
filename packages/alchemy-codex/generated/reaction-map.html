@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alchemy Codex Reaction Map</title>
+  <link rel="stylesheet" href="reaction-map.css">
+</head>
+<body>
+  <header>
+    <div><strong>Alchemy Codex</strong> <span id="version"></span></div>
+    <label>Search <input id="search" placeholder="compound or reaction"></label>
+    <label>Branch <select id="branch"><option value="all">All branches</option></select></label>
+    <label>Max tier <select id="tier"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="0">0</option></select></label>
+    <button id="reset">Reset view</button>
+  </header>
+  <main>
+    <section class="graph-wrap"><canvas id="graph"></canvas><div id="legend"></div></section>
+    <aside id="details"><h1>Reaction map</h1><p>Click a compound circle or reaction diamond. Scroll to zoom, drag empty space to pan, and drag nodes to rearrange them.</p></aside>
+  </main>
+  <script src="reaction-map-data.js"></script>
+  <script src="reaction-map.js"></script>
+</body>
+</html>

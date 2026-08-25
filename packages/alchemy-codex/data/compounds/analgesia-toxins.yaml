@@ -1,0 +1,313 @@
+schema_version: 0.2.0
+compounds:
+- schema_version: 0.2.0
+  id: dolorine
+  name: Dolorine
+  family_id: alkaloid
+  role: source
+  maturity: connected
+  branch_ids:
+  - analgesia_toxins
+  description: A nearly colorless oil-favoring analgesic with slow onset and long duration.
+  tags:
+  - active
+  - oil_favoring
+  - subtle
+  phase_affinity:
+    water: 0.18
+    ethanol: 0.72
+    oil: 1.15
+  physical:
+    color: '#E6CBD3'
+    color_strength: 0.1
+    opacity: 0.01
+    volatility: 0.02
+  effects:
+    analgesia: 0.82
+    duration: 0.55
+  progression:
+    minimum_tier: 0
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  stability:
+    oxygen_sensitivity: 0.18
+    light_sensitivity: 0.1
+    storage_note: Strong acid and high heat redirect it toward Nocylene.
+  knowledge:
+    initial_label: Nearly Colorless Analgesic
+    observable_traits:
+    - slow pain relief
+    - little visible contribution
+- schema_version: 0.2.0
+  id: thornic_acid
+  name: Thornic Acid
+  family_id: organic_acid
+  role: reagent
+  maturity: connected
+  branch_ids:
+  - analgesia_toxins
+  - healing_preservation
+  - shared_reagents_wastes
+  description: A rose-tinted acid used for fast analgesic salts and as a mild esterification catalyst.
+  tags:
+  - acid
+  - catalyst
+  - shared_reagent
+  phase_affinity:
+    water: 0.95
+    ethanol: 0.55
+    oil: 0.08
+  physical:
+    color: '#C85D78'
+    color_strength: 0.4
+    opacity: 0.02
+    volatility: 0.02
+  effects:
+    analgesia: 0.1
+    toxicity: 0.05
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  acidity:
+    direction: acid
+    strength: 0.56
+    buffer_capacity: 0.28
+  knowledge:
+    initial_label: Rose Organic Acid
+    observable_traits:
+    - rose tint
+    - sharp herbal acidity
+- schema_version: 0.2.0
+  id: dolorate
+  name: Dolorate
+  family_id: complex
+  role: product
+  maturity: connected
+  branch_ids:
+  - analgesia_toxins
+  description: The polar Thornic salt of Dolorine, with rapid onset and reduced duration.
+  tags:
+  - salt_form
+  - crystallizable
+  - fast_onset
+  phase_affinity:
+    water: 1.1
+    ethanol: 0.4
+    oil: 0.08
+  physical:
+    color: '#D68196'
+    color_strength: 0.42
+    opacity: 0.02
+    volatility: 0.01
+  effects:
+    analgesia: 0.8
+    onset: 0.65
+    duration: 0.3
+    nausea: 0.05
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.022
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.055
+      - temperature_c: 60
+        capacity_eu_per_ml: 0.128
+      - temperature_c: 90
+        capacity_eu_per_ml: 0.19
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 1.0
+      - fraction: 0.5
+        multiplier: 0.62
+      - fraction: 0.9
+        multiplier: 0.2
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.1
+        growth_rate: 0.08
+        redissolution_rate: 0.12
+        crystal_color: '#D68196'
+        filterability: 0.84
+  knowledge:
+    initial_label: Rose Analgesic Salt
+    observable_traits:
+    - pale rose crystals
+    - fast pain relief
+- schema_version: 0.2.0
+  id: nocylene
+  name: Nocylene
+  family_id: degradation_product
+  role: waste
+  maturity: connected
+  branch_ids:
+  - analgesia_toxins
+  description: A visually quiet Dolorine breakdown product that reduces analgesia while increasing nausea and toxicity.
+  tags:
+  - hazard
+  - subtle
+  - degradation
+  phase_affinity:
+    water: 0.22
+    ethanol: 0.7
+    oil: 0.85
+  physical:
+    color: '#D4B27C'
+    color_strength: 0.18
+    opacity: 0.02
+    volatility: 0.04
+  effects:
+    analgesia: 0.1
+    toxicity: 0.45
+    nausea: 0.25
+    confusion: 0.25
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Pale Amber Trace
+    observable_traits:
+    - slight amber warming
+    - analgesia unexpectedly weakens
+    instrument_traits:
+    - Dolorine degradation signature
+- schema_version: 0.2.0
+  id: mordrine
+  name: Mordrine
+  family_id: alkaloid
+  role: source
+  maturity: connected
+  branch_ids:
+  - analgesia_toxins
+  description: A potent, nearly colorless toxin that follows spirit and oil unless bound into insoluble Mordate.
+  tags:
+  - toxin
+  - oil_favoring
+  - subtle
+  phase_affinity:
+    water: 0.28
+    ethanol: 0.75
+    oil: 1.15
+  physical:
+    color: '#B8B8A9'
+    color_strength: 0.08
+    opacity: 0.01
+    volatility: 0.01
+  effects:
+    toxicity: 0.9
+    nausea: 0.65
+  progression:
+    minimum_tier: 0
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Colorless Toxic Alkaloid
+    observable_traits:
+    - severe nausea with little color warning
+    instrument_traits:
+    - binds selectively with Verdant Salt
+- schema_version: 0.2.0
+  id: verdant_salt
+  name: Verdant Salt
+  family_id: mineral_salt
+  role: reagent
+  maturity: connected
+  branch_ids:
+  - analgesia_toxins
+  - shared_reagents_wastes
+  description: A water-favoring green salt that converts Mordrine into filterable Mordate.
+  tags:
+  - detox_reagent
+  - crystallizable
+  - water_favoring
+  phase_affinity:
+    water: 1.2
+    ethanol: 0.1
+    oil: 0.0
+  physical:
+    color: '#B9D6AF'
+    color_strength: 0.16
+    opacity: 0.02
+    volatility: 0.0
+  effects:
+    stability: 0.1
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids: []
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  solubility:
+    polar:
+      temperature_curve:
+      - temperature_c: 0
+        capacity_eu_per_ml: 0.04
+      - temperature_c: 20
+        capacity_eu_per_ml: 0.085
+      - temperature_c: 60
+        capacity_eu_per_ml: 0.17
+      - temperature_c: 90
+        capacity_eu_per_ml: 0.235
+      ethanol_fraction_modifier:
+      - fraction: 0
+        multiplier: 1.0
+      - fraction: 0.5
+        multiplier: 0.48
+      - fraction: 0.9
+        multiplier: 0.1
+      crystallization:
+        enabled: true
+        seeded_nucleation_ratio: 1.02
+        spontaneous_nucleation_ratio: 1.18
+        nucleation_rate: 0.1
+        growth_rate: 0.08
+        redissolution_rate: 0.12
+        crystal_color: '#B9D6AF'
+        filterability: 0.86
+  knowledge:
+    initial_label: Pale Green Binding Salt
+    observable_traits:
+    - pale green crystals
+    - forms cloudy solids around Mordrine
+- schema_version: 0.2.0
+  id: mordate
+  name: Mordate
+  family_id: precipitate
+  role: precipitate
+  maturity: connected
+  branch_ids:
+  - analgesia_toxins
+  description: A pale insoluble toxin-binding product that is mostly inert but can remobilize under strong acidity.
+  tags:
+  - precipitate
+  - filterable
+  - acid_sensitive
+  phase_affinity:
+    water: 0.01
+    ethanol: 0.01
+    oil: 0.01
+  physical:
+    color: '#AEB7A5'
+    color_strength: 0.4
+    opacity: 0.55
+    volatility: 0.0
+  effects:
+    toxicity: 0.05
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - filter_stand
+    design_role: Topology record; numeric values remain provisional until simulation tuning.
+  knowledge:
+    initial_label: Pale Detox Precipitate
+    observable_traits:
+    - cloudy pale solid
+    - toxicity falls as it forms
+    instrument_traits:
+    - can release Mordrine again in strongly acidic liquid

@@ -1,0 +1,59 @@
+schema_version: 0.1.0
+id: lunal_salt
+name: Lunal Salt
+formula: LuS
+family_id: mineral_salt
+role: reagent
+maturity: connected
+description: >-
+  A water-favoring complexing salt whose solubility rises strongly with heat
+  and collapses in spirit-rich mixtures. It can form recoverable pale-violet
+  crystals or participate in Dreamglass formation.
+tags: [dream, crystallizable, antisolvent_sensitive]
+phase_affinity:
+  water: 1.00
+  ethanol: 0.12
+  oil: 0.00
+physical:
+  color: "#C9B9FF"
+  color_strength: 0.16
+  opacity: 0.02
+  volatility: 0.00
+  density_hint: 1.6
+acidity:
+  direction: neutral
+  strength: 0.0
+  buffer_capacity: 0.1
+stability:
+  oxygen_sensitivity: 0.00
+  light_sensitivity: 0.05
+solubility:
+  polar:
+    temperature_curve:
+      - { temperature_c: 0, capacity_eu_per_ml: 0.045 }
+      - { temperature_c: 20, capacity_eu_per_ml: 0.080 }
+      - { temperature_c: 50, capacity_eu_per_ml: 0.150 }
+      - { temperature_c: 80, capacity_eu_per_ml: 0.245 }
+    ethanol_fraction_modifier:
+      - { fraction: 0.00, multiplier: 1.00 }
+      - { fraction: 0.40, multiplier: 0.62 }
+      - { fraction: 0.80, multiplier: 0.18 }
+    crystallization:
+      enabled: true
+      seeded_nucleation_ratio: 1.02
+      spontaneous_nucleation_ratio: 1.18
+      nucleation_rate: 0.12
+      growth_rate: 0.08
+      redissolution_rate: 0.14
+      crystal_color: "#C9B9FF"
+      filterability: 0.80
+effects:
+  duration: 0.20
+knowledge:
+  initial_label: Pale Mineral Salt
+  observable_traits:
+    - forms pale-violet crystals during cooling or spirit addition
+progression:
+  minimum_tier: 2
+  required_apparatus_ids: [crystallization_dish]
+  design_role: Introduces supersaturation, antisolvent crystallization, and seeding.

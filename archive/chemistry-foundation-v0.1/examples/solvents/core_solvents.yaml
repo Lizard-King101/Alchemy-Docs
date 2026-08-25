@@ -1,0 +1,59 @@
+schema_version: 0.1.0
+components:
+  - id: water
+    name: Water
+    phase_group: polar
+    density_hint: 1.00
+    volatility: 0.34
+    boiling_point_c: 100.0
+    heat_capacity_hint: 1.00
+    color: "#EAF7FF"
+
+  - id: ethanol
+    name: Spirit
+    phase_group: polar
+    density_hint: 0.79
+    volatility: 0.88
+    boiling_point_c: 78.3
+    heat_capacity_hint: 0.58
+    color: "#FFF7E3"
+
+  - id: carrier_oil
+    name: Carrier Oil
+    phase_group: oil
+    density_hint: 0.91
+    volatility: 0.015
+    boiling_point_c: 300.0
+    heat_capacity_hint: 0.48
+    color: "#F7E8A8"
+
+products:
+  - id: clean_water
+    name: Clean Water
+    components:
+      water: 1.00
+    description: Basic polar solvent.
+    minimum_tier: 0
+
+  - id: weak_grain_spirit
+    name: Weak Grain Spirit
+    components:
+      water: 0.60
+      ethanol: 0.40
+    description: Early broad solvent with substantial water content.
+    minimum_tier: 0
+
+  - id: strong_grain_spirit
+    name: Strong Grain Spirit
+    components:
+      water: 0.20
+      ethanol: 0.80
+    description: Resin-friendly solvent that can crash water-loving salts.
+    minimum_tier: 2
+
+  - id: neutral_carrier_oil
+    name: Neutral Carrier Oil
+    components:
+      carrier_oil: 1.00
+    description: Nonpolar extraction and delivery medium.
+    minimum_tier: 3

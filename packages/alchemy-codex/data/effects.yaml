@@ -1,0 +1,74 @@
+schema_version: 0.2.0
+effects:
+- id: sedation
+  name: Sedation
+  category: therapeutic
+  opposing_effect_ids:
+  - stimulation
+- id: stimulation
+  name: Stimulation
+  category: therapeutic
+  opposing_effect_ids:
+  - sedation
+- id: dreaming
+  name: Dreaming
+  category: mystical
+  opposing_effect_ids: []
+- id: lucidity
+  name: Lucidity
+  category: mystical
+  opposing_effect_ids:
+  - confusion
+- id: healing
+  name: Healing
+  category: therapeutic
+  opposing_effect_ids: []
+- id: analgesia
+  name: Analgesia
+  category: therapeutic
+  opposing_effect_ids: []
+- id: nausea_relief
+  name: Nausea Relief
+  category: therapeutic
+  opposing_effect_ids:
+  - nausea
+- id: nausea
+  name: Nausea
+  category: hazard
+  opposing_effect_ids:
+  - nausea_relief
+- id: confusion
+  name: Confusion
+  category: hazard
+  opposing_effect_ids:
+  - lucidity
+- id: toxicity
+  name: Toxicity
+  category: hazard
+  opposing_effect_ids: []
+- id: warmth
+  name: Warmth
+  category: sensory
+  opposing_effect_ids:
+  - cooling
+- id: cooling
+  name: Cooling
+  category: sensory
+  opposing_effect_ids:
+  - warmth
+- id: duration
+  name: Duration
+  category: delivery
+  opposing_effect_ids: []
+- id: onset
+  name: Fast Onset
+  category: delivery
+  opposing_effect_ids: []
+- id: topical_delivery
+  name: Topical Delivery
+  category: delivery
+  opposing_effect_ids: []
+- id: stability
+  name: Stability
+  category: quality
+  opposing_effect_ids: []

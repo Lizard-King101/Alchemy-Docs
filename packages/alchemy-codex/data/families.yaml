@@ -1,0 +1,44 @@
+schema_version: 0.2.0
+families:
+- id: alkaloid
+  name: Alkaloid
+  description: Bioactive pseudo-alkaloids whose form and phase affinity can change under acid/base chemistry.
+- id: organic_acid
+  name: Organic Acid
+  description: Reactive acids used for salt formation, catalysis, and pathway competition.
+- id: mineral_salt
+  name: Mineral Salt
+  description: Water-favoring salts used for complexation, precipitation, stability, and crystal control.
+- id: glycoside
+  name: Glycoside
+  description: Often-inactive precursors that release active compounds through water-assisted hydrolysis.
+- id: veil_compound
+  name: Veil Compound
+  description: Dream- and perception-active mystical compounds with vivid colors and fragile heat windows.
+- id: vital_compound
+  name: Vital Compound
+  description: Restorative actives associated with healing and biological repair.
+- id: resin
+  name: Resin
+  description: Spirit- and oil-favoring substances used as catalysts, carriers, emulsifiers, or reactive media.
+- id: volatile_essence
+  name: Volatile Essence
+  description: Low-boiling actives whose recovery depends on vessel mode and distillation timing.
+- id: complex
+  name: Complex
+  description: Reversible or semi-reversible products formed by binding active compounds to acids or salts.
+- id: ester
+  name: Ester
+  description: Oil-favoring delivery products formed by binding actives to reactive carrier resins.
+- id: crystalline_product
+  name: Crystalline Product
+  description: Valuable isolated products that form or dissolve under controlled solvent and temperature conditions.
+- id: precipitate
+  name: Precipitate
+  description: New insoluble chemical products created by reactive precipitation.
+- id: degradation_product
+  name: Degradation Product
+  description: Products created by heat, oxygen, light, or storage failure.
+- id: inert_byproduct
+  name: Inert Byproduct
+  description: Mostly inactive sugars, neutralization salts, chars, and other material sinks.

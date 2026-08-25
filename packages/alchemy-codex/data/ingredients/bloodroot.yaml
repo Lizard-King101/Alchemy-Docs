@@ -1,0 +1,113 @@
+ingredients:
+- schema_version: 0.1.0
+  id: bloodroot
+  name: Bloodroot
+  maturity: concept
+  progression_tier: 2
+  lore:
+    short: A fleshy crimson root containing restorative precursors beside a dangerous bitter principle.
+    source_regions:
+    - red_vale
+  matrix:
+    id: fleshy_crimson_root
+    type: fleshy_root
+    base_mass_g_range: {minimum: 14.0, maximum: 22.0}
+    solvent_accessibility: {water: 0.88, ethanol: 0.70, oil: 0.16}
+    base_extraction_rate_per_s: 0.0038
+    heat_softening_c: 48
+    heat_rupture_c: 82
+    debris_profile: fibrous
+  baseline_compounds:
+  - compound_id: vitae_glycoside
+    amount_eu_range: {minimum: 4.0, maximum: 6.4}
+  - compound_id: mordrine
+    amount_eu_range: {minimum: 1.6, maximum: 3.0}
+  - compound_id: saccharum
+    amount_eu_range: {minimum: 1.8, maximum: 3.8}
+  baseline_moisture_fraction: {minimum: 0.48, maximum: 0.64}
+  forms:
+    whole:
+      extraction_rate_multiplier: 0.52
+      oxidation_rate_multiplier: 0.62
+      debris_multiplier: 0.50
+      storage_rate_multiplier: 1.0
+      volatile_retention_multiplier: 1.0
+    dried:
+      extraction_rate_multiplier: 1.08
+      oxidation_rate_multiplier: 0.92
+      debris_multiplier: 1.05
+      storage_rate_multiplier: 0.48
+      volatile_retention_multiplier: 0.98
+    crushed:
+      extraction_rate_multiplier: 1.78
+      oxidation_rate_multiplier: 1.30
+      debris_multiplier: 1.60
+      storage_rate_multiplier: 1.18
+      volatile_retention_multiplier: 1.0
+  variation_profiles:
+    regions:
+      red_vale:
+        compound_multipliers:
+          vitae_glycoside: {minimum: 1.04, maximum: 1.14}
+          mordrine: {minimum: 1.02, maximum: 1.12}
+        visible_trait_ids: [red_vale_rings]
+    seasons:
+      autumn:
+        compound_multipliers:
+          vitae_glycoside: {minimum: 1.06, maximum: 1.16}
+          saccharum: {minimum: 1.05, maximum: 1.18}
+        visible_trait_ids: [sweet_iron_aroma]
+      spring:
+        compound_multipliers:
+          mordrine: {minimum: 1.08, maximum: 1.22}
+        moisture_fraction_add: {minimum: 0.05, maximum: 0.10}
+        visible_trait_ids: [wet_bitter_sap]
+    suppliers:
+      vale_rootwives:
+        price_multiplier: {minimum: 0.98, maximum: 1.06}
+        visible_trait_ids: [waxed_red_cord]
+    grades:
+      common:
+        compound_multipliers:
+          vitae_glycoside: {minimum: 0.94, maximum: 1.03}
+          mordrine: {minimum: 1.02, maximum: 1.14}
+        price_multiplier: {minimum: 0.86, maximum: 0.98}
+        visible_trait_ids: [dark_bitter_core]
+      selected:
+        compound_multipliers:
+          vitae_glycoside: {minimum: 1.08, maximum: 1.18}
+          mordrine: {minimum: 0.82, maximum: 0.94}
+        price_multiplier: {minimum: 1.34, maximum: 1.54}
+        visible_trait_ids: [even_crimson_flesh]
+    lot_variation:
+      compound_multipliers:
+        vitae_glycoside: {minimum: 0.96, maximum: 1.04}
+        mordrine: {minimum: 0.95, maximum: 1.05}
+        saccharum: {minimum: 0.96, maximum: 1.04}
+      moisture_fraction_add: {minimum: -0.015, maximum: 0.015}
+      mass_multiplier: {minimum: 0.95, maximum: 1.05}
+      price_multiplier: {minimum: 0.96, maximum: 1.04}
+  baseline_visible_trait_ids: [crimson_cut_face]
+  observations:
+  - {id: crimson_cut_face, text: The cut face is crimson with a pale fibrous edge.}
+  - {id: red_vale_rings, text: Narrow red growth rings circle the root.}
+  - {id: sweet_iron_aroma, text: The fresh cut smells faintly sweet and metallic.}
+  - {id: wet_bitter_sap, text: Watery sap beads quickly and tastes sharply bitter in folklore accounts.}
+  - {id: waxed_red_cord, text: Waxed red cord marks a Vale Rootwives bundle.}
+  - {id: dark_bitter_core, text: The central core is dark and strongly bitter-smelling.}
+  - {id: even_crimson_flesh, text: The flesh is evenly crimson with little dark core.}
+  authoring_notes:
+    intended_route: Activate Vitae Glycoside in water, then use Verdant Salt and filtration to remove co-extracted Mordrine.
+    fair_trap: Broad water extraction releases both the restorative precursor and the toxin.
+    clues:
+    - A dark bitter core suggests a Mordrine-heavy lot.
+    - Verdant Salt produces a visible pale precipitate when purification succeeds.
+    alternate_products:
+    - Water-activated restorative
+    - Purified healing preparation
+    - Isolated Mordate precipitate
+    trap_solutions:
+    - Precipitate Mordrine with Verdant Salt and filter the resulting Mordate.
+    - Use staged extraction to reduce Mordrine transfer before activation.
+  commercial:
+    base_price: 18

@@ -1,0 +1,5296 @@
+{
+  "meta": {
+    "codex_version": "0.2.0",
+    "schema_version": "0.2.0",
+    "ingredient_schema_version": "0.1.0",
+    "lot_generator_version": "0.1.0",
+    "save_schema_version": "0.1.0",
+    "offline_step_policy_version": "0.1.0",
+    "deterministic": true
+  },
+  "solvents": {
+    "schema_version": "0.2.0",
+    "components": [
+      {
+        "id": "water",
+        "name": "Water",
+        "phase_group": "polar",
+        "density_hint": 1.0,
+        "volatility": 0.34,
+        "boiling_point_c": 100.0,
+        "heat_capacity_hint": 1.0,
+        "color": "#EAF7FF"
+      },
+      {
+        "id": "ethanol",
+        "name": "Spirit",
+        "phase_group": "polar",
+        "density_hint": 0.79,
+        "volatility": 0.88,
+        "boiling_point_c": 78.3,
+        "heat_capacity_hint": 0.58,
+        "color": "#FFF7E3"
+      },
+      {
+        "id": "carrier_oil",
+        "name": "Carrier Oil",
+        "phase_group": "oil",
+        "density_hint": 0.91,
+        "volatility": 0.015,
+        "boiling_point_c": 300.0,
+        "heat_capacity_hint": 0.48,
+        "color": "#F7E8A8"
+      }
+    ],
+    "products": [
+      {
+        "id": "clean_water",
+        "name": "Clean Water",
+        "components": {
+          "water": 1.0
+        },
+        "description": "Basic water-rich polar solvent.",
+        "minimum_tier": 0
+      },
+      {
+        "id": "weak_grain_spirit",
+        "name": "Weak Grain Spirit",
+        "components": {
+          "water": 0.6,
+          "ethanol": 0.4
+        },
+        "description": "Broad early solvent that supports hydrolysis while extracting some resins.",
+        "minimum_tier": 0
+      },
+      {
+        "id": "strong_grain_spirit",
+        "name": "Strong Grain Spirit",
+        "components": {
+          "water": 0.2,
+          "ethanol": 0.8
+        },
+        "description": "Resin-friendly solvent that can crash water-loving salts.",
+        "minimum_tier": 2
+      },
+      {
+        "id": "rectified_spirit",
+        "name": "Rectified Spirit",
+        "components": {
+          "water": 0.05,
+          "ethanol": 0.95
+        },
+        "description": "Late solvent for selective resin and volatile extraction.",
+        "minimum_tier": 4
+      },
+      {
+        "id": "neutral_carrier_oil",
+        "name": "Neutral Carrier Oil",
+        "components": {
+          "carrier_oil": 1.0
+        },
+        "description": "Nonpolar extraction and slow-delivery medium.",
+        "minimum_tier": 3
+      }
+    ]
+  },
+  "apparatus": [
+    {
+      "schema_version": "0.2.0",
+      "id": "basic_flask",
+      "name": "Basic Flask",
+      "minimum_tier": 0,
+      "description": "A general-purpose vessel for mixing, settling, and ambient infusion.",
+      "capacity_ml": 250,
+      "temperature_range_c": {
+        "minimum": 0,
+        "maximum": 110
+      },
+      "capabilities": [
+        "hold_liquid",
+        "mix"
+      ]
+    },
+    {
+      "schema_version": "0.2.0",
+      "id": "crystallization_dish",
+      "name": "Crystallization Dish",
+      "minimum_tier": 2,
+      "description": "Supports slow cooling, evaporation concentration, and crystal seeding.",
+      "capacity_ml": 150,
+      "capabilities": [
+        "controlled_cooling",
+        "crystal_seeding"
+      ]
+    },
+    {
+      "schema_version": "0.2.0",
+      "id": "field_analyzer",
+      "name": "Field Analyzer",
+      "minimum_tier": 2,
+      "description": "Reveals otherwise subtle compound changes and phase composition.",
+      "capabilities": [
+        "analysis"
+      ]
+    },
+    {
+      "schema_version": "0.2.0",
+      "id": "filter_stand",
+      "name": "Filter Stand",
+      "minimum_tier": 1,
+      "description": "Separates suspended crystals, precipitates, resins, and debris.",
+      "capabilities": [
+        "filter"
+      ],
+      "precision": {
+        "filter_grade": 0.65
+      }
+    },
+    {
+      "schema_version": "0.2.0",
+      "id": "ice_bath",
+      "name": "Ice Bath",
+      "minimum_tier": 1,
+      "description": "Rapidly arrests reactions and lowers solubility.",
+      "temperature_range_c": {
+        "minimum": -5,
+        "maximum": 25
+      },
+      "capabilities": [
+        "controlled_cooling"
+      ],
+      "precision": {
+        "temperature_error_c": 3.0
+      }
+    },
+    {
+      "schema_version": "0.2.0",
+      "id": "mortar_and_pestle",
+      "name": "Mortar & Pestle",
+      "minimum_tier": 0,
+      "description": "Controls ingredient particle size before extraction.",
+      "capabilities": [
+        "grind"
+      ]
+    },
+    {
+      "schema_version": "0.2.0",
+      "id": "precision_burner",
+      "name": "Precision Burner",
+      "minimum_tier": 1,
+      "description": "Provides controlled open or covered heating.",
+      "temperature_range_c": {
+        "minimum": 20,
+        "maximum": 140
+      },
+      "capabilities": [
+        "open_heat",
+        "covered_heat"
+      ],
+      "precision": {
+        "temperature_error_c": 1.5
+      }
+    },
+    {
+      "schema_version": "0.2.0",
+      "id": "reflux_condenser",
+      "name": "Reflux Condenser",
+      "minimum_tier": 4,
+      "description": "Returns vapor to the source vessel during sustained heating.",
+      "capabilities": [
+        "reflux"
+      ],
+      "precision": {
+        "condenser_capture_fraction": 0.98
+      }
+    },
+    {
+      "schema_version": "0.2.0",
+      "id": "separatory_funnel",
+      "name": "Separatory Funnel",
+      "minimum_tier": 3,
+      "description": "Separates oil and hydroalcoholic phases after settling.",
+      "capacity_ml": 300,
+      "capabilities": [
+        "separatory_funnel"
+      ],
+      "precision": {
+        "transfer_error_fraction": 0.06
+      }
+    },
+    {
+      "schema_version": "0.2.0",
+      "id": "simple_still",
+      "name": "Simple Still",
+      "minimum_tier": 4,
+      "description": "Collects vapor into a receiver and permits coarse fraction switching.",
+      "capabilities": [
+        "distillation",
+        "fraction_switching"
+      ],
+      "precision": {
+        "condenser_capture_fraction": 0.92,
+        "transfer_error_fraction": 0.08
+      }
+    }
+  ],
+  "processes": [
+    {
+      "id": "ambient_infuse",
+      "name": "Ambient Infusion",
+      "minimum_tier": 0,
+      "required_capability": "hold_liquid",
+      "description": "Allows slow extraction without deliberate heating."
+    },
+    {
+      "id": "analyze_sample",
+      "name": "Analyze Sample",
+      "minimum_tier": 2,
+      "required_capability": "analysis",
+      "description": "Reveals compound families, concentration bands, or exact values as knowledge improves."
+    },
+    {
+      "id": "controlled_cool",
+      "name": "Controlled Cooling",
+      "minimum_tier": 1,
+      "required_capability": "controlled_cooling",
+      "description": "Reduces reaction rates and can create supersaturation or protect fragile products."
+    },
+    {
+      "id": "covered_infuse",
+      "name": "Covered Infusion",
+      "minimum_tier": 1,
+      "required_capability": "covered_heat",
+      "description": "Raises temperature while returning most condensed vapor to the vessel."
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "minimum_tier": 0,
+      "required_capability": "grind",
+      "description": "Reduces ingredient particle size, increasing extraction and oxidation exposure."
+    },
+    {
+      "id": "distill",
+      "name": "Distill",
+      "minimum_tier": 4,
+      "required_capability": "distillation",
+      "description": "Transfers vapor into receivers, altering pot composition and collecting volatile fractions."
+    },
+    {
+      "id": "filter",
+      "name": "Filter",
+      "minimum_tier": 1,
+      "required_capability": "filter",
+      "description": "Transfers suspended solids to filter cake according to filterability and grade."
+    },
+    {
+      "id": "heat_open",
+      "name": "Open Heating",
+      "minimum_tier": 1,
+      "required_capability": "open_heat",
+      "description": "Raises temperature while allowing solvent and volatile compounds to escape."
+    },
+    {
+      "id": "reflux",
+      "name": "Reflux",
+      "minimum_tier": 4,
+      "required_capability": "reflux",
+      "description": "Allows sustained heating while returning nearly all condensed solvent."
+    },
+    {
+      "id": "seed_crystals",
+      "name": "Seed Crystals",
+      "minimum_tier": 2,
+      "required_capability": "crystal_seeding",
+      "description": "Starts controlled crystal growth inside the metastable supersaturation region."
+    },
+    {
+      "id": "separate_layers",
+      "name": "Separatory Funnel",
+      "minimum_tier": 3,
+      "required_capability": "separatory_funnel",
+      "description": "Transfers polar and oil layers with carryover determined by emulsion state."
+    },
+    {
+      "id": "settle",
+      "name": "Settle",
+      "minimum_tier": 0,
+      "required_capability": "hold_liquid",
+      "description": "Reduces emulsions and lets suspended solids or phases separate over time."
+    },
+    {
+      "id": "stir_gently",
+      "name": "Gentle Stirring",
+      "minimum_tier": 0,
+      "required_capability": "mix",
+      "description": "Improves extraction and heat uniformity with modest emulsion and oxygen exposure."
+    },
+    {
+      "id": "stir_vigorously",
+      "name": "Vigorous Stirring",
+      "minimum_tier": 1,
+      "required_capability": "mix",
+      "description": "Maximizes interface contact and extraction while increasing emulsions and oxidation."
+    }
+  ],
+  "compounds": [
+    {
+      "id": "acrylene",
+      "family_id": "degradation_product",
+      "role": "waste",
+      "maturity": "connected",
+      "branch_ids": [
+        "stimulation_volatiles"
+      ],
+      "tags": [
+        "hazard",
+        "oxidation",
+        "distillable_trace"
+      ],
+      "phase_affinity": {
+        "water": 0.25,
+        "ethanol": 0.85,
+        "oil": 0.72
+      },
+      "physical": {
+        "color": "#A96728",
+        "color_strength": 0.78,
+        "opacity": 0.04,
+        "volatility": 0.3
+      },
+      "effects": {
+        "stimulation": 0.35,
+        "nausea": 0.4,
+        "toxicity": 0.45,
+        "confusion": 0.2
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "aetherol",
+      "family_id": "volatile_essence",
+      "role": "source",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep",
+        "stimulation_volatiles"
+      ],
+      "tags": [
+        "volatile",
+        "interface_reagent",
+        "distillable"
+      ],
+      "phase_affinity": {
+        "water": 0.1,
+        "ethanol": 1.15,
+        "oil": 1.1
+      },
+      "physical": {
+        "color": "#78DDE6",
+        "color_strength": 0.56,
+        "opacity": 0.01,
+        "volatility": 0.9
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.25,
+        "light_sensitivity": 0.2,
+        "storage_note": "Rapidly lost from warm open vessels."
+      },
+      "effects": {
+        "lucidity": 0.2,
+        "confusion": 0.12,
+        "onset": 0.22
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "separatory_funnel",
+          "simple_still"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "aetherveil",
+      "family_id": "veil_compound",
+      "role": "active",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep"
+      ],
+      "tags": [
+        "active",
+        "oil_favoring",
+        "volatile"
+      ],
+      "phase_affinity": {
+        "water": 0.1,
+        "ethanol": 0.75,
+        "oil": 1.25
+      },
+      "physical": {
+        "color": "#8E68D9",
+        "color_strength": 0.72,
+        "opacity": 0.02,
+        "volatility": 0.65
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.52,
+        "light_sensitivity": 0.45,
+        "storage_note": "Best kept cool and sealed; decomposes while shedding Aetherol."
+      },
+      "effects": {
+        "dreaming": 0.9,
+        "lucidity": 0.55,
+        "confusion": 0.28,
+        "onset": 0.82,
+        "duration": 0.08
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "separatory_funnel"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "argent_resin",
+      "family_id": "resin",
+      "role": "catalyst",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep",
+        "healing_preservation",
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "catalyst",
+        "recoverable",
+        "oxidation_sensitive"
+      ],
+      "phase_affinity": {
+        "water": 0.28,
+        "ethanol": 0.95,
+        "oil": 0.7
+      },
+      "physical": {
+        "color": "#C9D0D8",
+        "color_strength": 0.3,
+        "opacity": 0.03,
+        "volatility": 0.05
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.75,
+        "light_sensitivity": 0.1,
+        "storage_note": "Hot aerated mixing exhausts it into Grey Resin."
+      },
+      "effects": {},
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "azure_salt",
+      "family_id": "mineral_salt",
+      "role": "reagent",
+      "maturity": "connected",
+      "branch_ids": [
+        "healing_preservation",
+        "stimulation_volatiles",
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "crystallizable",
+        "stabilizer",
+        "shared_reagent"
+      ],
+      "phase_affinity": {
+        "water": 1.1,
+        "ethanol": 0.18,
+        "oil": 0.0
+      },
+      "physical": {
+        "color": "#BFE9F5",
+        "color_strength": 0.18,
+        "opacity": 0.01,
+        "volatility": 0.0
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.035
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.07
+            },
+            {
+              "temperature_c": 60,
+              "capacity_eu_per_ml": 0.155
+            },
+            {
+              "temperature_c": 90,
+              "capacity_eu_per_ml": 0.22
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.5,
+              "multiplier": 0.55
+            },
+            {
+              "fraction": 0.9,
+              "multiplier": 0.15
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.1,
+            "growth_rate": 0.08,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#BFE9F5",
+            "filterability": 0.86
+          }
+        }
+      },
+      "effects": {
+        "stability": 0.25,
+        "cooling": 0.1
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "crystallization_dish"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "bitter_ash",
+      "family_id": "degradation_product",
+      "role": "waste",
+      "maturity": "connected",
+      "branch_ids": [
+        "healing_preservation",
+        "stimulation_volatiles"
+      ],
+      "tags": [
+        "waste",
+        "scorched",
+        "filterable"
+      ],
+      "phase_affinity": {
+        "water": 0.35,
+        "ethanol": 0.3,
+        "oil": 0.1
+      },
+      "physical": {
+        "color": "#71543C",
+        "color_strength": 0.72,
+        "opacity": 0.24,
+        "volatility": 0.0
+      },
+      "effects": {
+        "nausea": 0.5,
+        "toxicity": 0.25
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "brume_resin",
+      "family_id": "resin",
+      "role": "catalyst",
+      "maturity": "connected",
+      "branch_ids": [
+        "healing_preservation",
+        "dream_sleep",
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "emulsifier",
+        "interface_catalyst",
+        "separation_trap"
+      ],
+      "phase_affinity": {
+        "water": 0.08,
+        "ethanol": 0.7,
+        "oil": 1.25
+      },
+      "physical": {
+        "color": "#D8D4E5",
+        "color_strength": 0.28,
+        "opacity": 0.05,
+        "volatility": 0.03,
+        "emulsifier_strength": 0.86
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.5,
+        "light_sensitivity": 0.08,
+        "storage_note": "Chars under sustained high heat."
+      },
+      "effects": {},
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "separatory_funnel"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "calx",
+      "family_id": "mineral_salt",
+      "role": "reagent",
+      "maturity": "connected",
+      "branch_ids": [
+        "analgesia_toxins",
+        "dream_sleep",
+        "stimulation_volatiles",
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "base",
+        "form_swap",
+        "shared_reagent"
+      ],
+      "phase_affinity": {
+        "water": 0.9,
+        "ethanol": 0.08,
+        "oil": 0.0
+      },
+      "physical": {
+        "color": "#F2EFE5",
+        "color_strength": 0.12,
+        "opacity": 0.04,
+        "volatility": 0.0
+      },
+      "acidity": {
+        "direction": "base",
+        "strength": 0.86,
+        "buffer_capacity": 0.4
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.03
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.06
+            },
+            {
+              "temperature_c": 60,
+              "capacity_eu_per_ml": 0.125
+            },
+            {
+              "temperature_c": 90,
+              "capacity_eu_per_ml": 0.18
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.5,
+              "multiplier": 0.42
+            },
+            {
+              "fraction": 0.9,
+              "multiplier": 0.08
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.1,
+            "growth_rate": 0.08,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#F2EFE5",
+            "filterability": 0.8
+          }
+        }
+      },
+      "effects": {},
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "calxate",
+      "family_id": "inert_byproduct",
+      "role": "waste",
+      "maturity": "connected",
+      "branch_ids": [
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "neutralization_product",
+        "crystallizable"
+      ],
+      "phase_affinity": {
+        "water": 0.65,
+        "ethanol": 0.05,
+        "oil": 0.0
+      },
+      "physical": {
+        "color": "#E6E1D4",
+        "color_strength": 0.1,
+        "opacity": 0.03,
+        "volatility": 0.0
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.02
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.045
+            },
+            {
+              "temperature_c": 60,
+              "capacity_eu_per_ml": 0.1
+            },
+            {
+              "temperature_c": 90,
+              "capacity_eu_per_ml": 0.145
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.5,
+              "multiplier": 0.4
+            },
+            {
+              "fraction": 0.9,
+              "multiplier": 0.08
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.1,
+            "growth_rate": 0.08,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#E6E1D4",
+            "filterability": 0.88
+          }
+        }
+      },
+      "effects": {},
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "caramelum",
+      "family_id": "inert_byproduct",
+      "role": "waste",
+      "maturity": "connected",
+      "branch_ids": [
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "waste",
+        "visual_false_friend"
+      ],
+      "phase_affinity": {
+        "water": 0.45,
+        "ethanol": 0.1,
+        "oil": 0.05
+      },
+      "physical": {
+        "color": "#8C5528",
+        "color_strength": 0.85,
+        "opacity": 0.08,
+        "volatility": 0.0
+      },
+      "effects": {
+        "nausea": 0.05
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "dolorate",
+      "family_id": "complex",
+      "role": "product",
+      "maturity": "connected",
+      "branch_ids": [
+        "analgesia_toxins"
+      ],
+      "tags": [
+        "salt_form",
+        "crystallizable",
+        "fast_onset"
+      ],
+      "phase_affinity": {
+        "water": 1.1,
+        "ethanol": 0.4,
+        "oil": 0.08
+      },
+      "physical": {
+        "color": "#D68196",
+        "color_strength": 0.42,
+        "opacity": 0.02,
+        "volatility": 0.01
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.022
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.055
+            },
+            {
+              "temperature_c": 60,
+              "capacity_eu_per_ml": 0.128
+            },
+            {
+              "temperature_c": 90,
+              "capacity_eu_per_ml": 0.19
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.5,
+              "multiplier": 0.62
+            },
+            {
+              "fraction": 0.9,
+              "multiplier": 0.2
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.1,
+            "growth_rate": 0.08,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#D68196",
+            "filterability": 0.84
+          }
+        }
+      },
+      "effects": {
+        "analgesia": 0.8,
+        "onset": 0.65,
+        "duration": 0.3,
+        "nausea": 0.05
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "dolorine",
+      "family_id": "alkaloid",
+      "role": "source",
+      "maturity": "connected",
+      "branch_ids": [
+        "analgesia_toxins"
+      ],
+      "tags": [
+        "active",
+        "oil_favoring",
+        "subtle"
+      ],
+      "phase_affinity": {
+        "water": 0.18,
+        "ethanol": 0.72,
+        "oil": 1.15
+      },
+      "physical": {
+        "color": "#E6CBD3",
+        "color_strength": 0.1,
+        "opacity": 0.01,
+        "volatility": 0.02
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.18,
+        "light_sensitivity": 0.1,
+        "storage_note": "Strong acid and high heat redirect it toward Nocylene."
+      },
+      "effects": {
+        "analgesia": 0.82,
+        "duration": 0.55
+      },
+      "progression": {
+        "minimum_tier": 0,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "dreamglass",
+      "family_id": "crystalline_product",
+      "role": "product",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep"
+      ],
+      "tags": [
+        "crystal",
+        "valuable",
+        "slow_release"
+      ],
+      "phase_affinity": {
+        "water": 0.18,
+        "ethanol": 0.58,
+        "oil": 0.0
+      },
+      "physical": {
+        "color": "#6337B8",
+        "color_strength": 0.92,
+        "opacity": 0.08,
+        "volatility": 0.0
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.006
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.012
+            },
+            {
+              "temperature_c": 45,
+              "capacity_eu_per_ml": 0.055
+            },
+            {
+              "temperature_c": 70,
+              "capacity_eu_per_ml": 0.125
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 0.4
+            },
+            {
+              "fraction": 0.5,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.9,
+              "multiplier": 1.65
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.08,
+            "growth_rate": 0.12,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#6337B8",
+            "filterability": 0.92
+          }
+        }
+      },
+      "effects": {
+        "dreaming": 0.65,
+        "lucidity": 0.7,
+        "duration": 0.68,
+        "stability": 0.62,
+        "onset": 0.08
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "crystallization_dish",
+          "filter_stand"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "emberic_acid",
+      "family_id": "organic_acid",
+      "role": "reagent",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep",
+        "stimulation_volatiles",
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "acid",
+        "shared_reagent",
+        "competition"
+      ],
+      "phase_affinity": {
+        "water": 1.2,
+        "ethanol": 0.65,
+        "oil": 0.05
+      },
+      "physical": {
+        "color": "#EC6F3C",
+        "color_strength": 0.48,
+        "opacity": 0.02,
+        "volatility": 0.03
+      },
+      "acidity": {
+        "direction": "acid",
+        "strength": 0.72,
+        "buffer_capacity": 0.34
+      },
+      "effects": {
+        "warmth": 0.15,
+        "toxicity": 0.05
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "frostaline",
+      "family_id": "crystalline_product",
+      "role": "product",
+      "maturity": "connected",
+      "branch_ids": [
+        "stimulation_volatiles"
+      ],
+      "tags": [
+        "crystal",
+        "volatile_storage",
+        "slow_release"
+      ],
+      "phase_affinity": {
+        "water": 0.4,
+        "ethanol": 0.6,
+        "oil": 0.02
+      },
+      "physical": {
+        "color": "#B9F1FA",
+        "color_strength": 0.68,
+        "opacity": 0.06,
+        "volatility": 0.02
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.006
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.014
+            },
+            {
+              "temperature_c": 45,
+              "capacity_eu_per_ml": 0.06
+            },
+            {
+              "temperature_c": 70,
+              "capacity_eu_per_ml": 0.13
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 0.55
+            },
+            {
+              "fraction": 0.5,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.9,
+              "multiplier": 1.45
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.07,
+            "growth_rate": 0.11,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#B9F1FA",
+            "filterability": 0.9
+          }
+        }
+      },
+      "effects": {
+        "cooling": 0.62,
+        "nausea_relief": 0.55,
+        "duration": 0.55,
+        "stability": 0.62
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "crystallization_dish",
+          "filter_stand"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "grey_resin",
+      "family_id": "degradation_product",
+      "role": "waste",
+      "maturity": "connected",
+      "branch_ids": [
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "waste",
+        "filterable",
+        "spent_catalyst"
+      ],
+      "phase_affinity": {
+        "water": 0.04,
+        "ethanol": 0.08,
+        "oil": 0.12
+      },
+      "physical": {
+        "color": "#777C82",
+        "color_strength": 0.55,
+        "opacity": 0.38,
+        "volatility": 0.0
+      },
+      "effects": {},
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "lunal_salt",
+      "family_id": "mineral_salt",
+      "role": "reagent",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep",
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "crystallizable",
+        "antisolvent_sensitive",
+        "duration"
+      ],
+      "phase_affinity": {
+        "water": 1.0,
+        "ethanol": 0.12,
+        "oil": 0.0
+      },
+      "physical": {
+        "color": "#C9B9FF",
+        "color_strength": 0.16,
+        "opacity": 0.02,
+        "volatility": 0.0
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.045
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.08
+            },
+            {
+              "temperature_c": 50,
+              "capacity_eu_per_ml": 0.15
+            },
+            {
+              "temperature_c": 80,
+              "capacity_eu_per_ml": 0.245
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.4,
+              "multiplier": 0.62
+            },
+            {
+              "fraction": 0.8,
+              "multiplier": 0.18
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.1,
+            "growth_rate": 0.08,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#C9B9FF",
+            "filterability": 0.8
+          }
+        }
+      },
+      "effects": {
+        "duration": 0.2
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "crystallization_dish"
+        ],
+        "design_role": "Canonical supersaturation, antisolvent, and seeding reagent."
+      }
+    },
+    {
+      "id": "mentharin",
+      "family_id": "volatile_essence",
+      "role": "source",
+      "maturity": "connected",
+      "branch_ids": [
+        "stimulation_volatiles"
+      ],
+      "tags": [
+        "volatile",
+        "cooling",
+        "distillable"
+      ],
+      "phase_affinity": {
+        "water": 0.12,
+        "ethanol": 1.0,
+        "oil": 1.1
+      },
+      "physical": {
+        "color": "#78DCE8",
+        "color_strength": 0.7,
+        "opacity": 0.01,
+        "volatility": 0.78
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.15,
+        "light_sensitivity": 0.18,
+        "storage_note": "Escapes rapidly from warm open mixtures."
+      },
+      "effects": {
+        "cooling": 0.75,
+        "nausea_relief": 0.65
+      },
+      "progression": {
+        "minimum_tier": 0,
+        "required_apparatus_ids": [
+          "simple_still"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "mordate",
+      "family_id": "precipitate",
+      "role": "precipitate",
+      "maturity": "connected",
+      "branch_ids": [
+        "analgesia_toxins"
+      ],
+      "tags": [
+        "precipitate",
+        "filterable",
+        "acid_sensitive"
+      ],
+      "phase_affinity": {
+        "water": 0.01,
+        "ethanol": 0.01,
+        "oil": 0.01
+      },
+      "physical": {
+        "color": "#AEB7A5",
+        "color_strength": 0.4,
+        "opacity": 0.55,
+        "volatility": 0.0
+      },
+      "effects": {
+        "toxicity": 0.05
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "filter_stand"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "mordrine",
+      "family_id": "alkaloid",
+      "role": "source",
+      "maturity": "connected",
+      "branch_ids": [
+        "analgesia_toxins"
+      ],
+      "tags": [
+        "toxin",
+        "oil_favoring",
+        "subtle"
+      ],
+      "phase_affinity": {
+        "water": 0.28,
+        "ethanol": 0.75,
+        "oil": 1.15
+      },
+      "physical": {
+        "color": "#B8B8A9",
+        "color_strength": 0.08,
+        "opacity": 0.01,
+        "volatility": 0.01
+      },
+      "effects": {
+        "toxicity": 0.9,
+        "nausea": 0.65
+      },
+      "progression": {
+        "minimum_tier": 0,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "nocylene",
+      "family_id": "degradation_product",
+      "role": "waste",
+      "maturity": "connected",
+      "branch_ids": [
+        "analgesia_toxins"
+      ],
+      "tags": [
+        "hazard",
+        "subtle",
+        "degradation"
+      ],
+      "phase_affinity": {
+        "water": 0.22,
+        "ethanol": 0.7,
+        "oil": 0.85
+      },
+      "physical": {
+        "color": "#D4B27C",
+        "color_strength": 0.18,
+        "opacity": 0.02,
+        "volatility": 0.04
+      },
+      "effects": {
+        "analgesia": 0.1,
+        "toxicity": 0.45,
+        "nausea": 0.25,
+        "confusion": 0.25
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "oleic_resin",
+      "family_id": "resin",
+      "role": "reagent",
+      "maturity": "connected",
+      "branch_ids": [
+        "healing_preservation"
+      ],
+      "tags": [
+        "oil_favoring",
+        "carrier",
+        "reactive_resin"
+      ],
+      "phase_affinity": {
+        "water": 0.02,
+        "ethanol": 0.45,
+        "oil": 1.4
+      },
+      "physical": {
+        "color": "#D5A94D",
+        "color_strength": 0.42,
+        "opacity": 0.03,
+        "volatility": 0.01,
+        "emulsifier_strength": 0.12
+      },
+      "effects": {
+        "topical_delivery": 0.2
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "separatory_funnel"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "oneirite",
+      "family_id": "veil_compound",
+      "role": "active",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep"
+      ],
+      "tags": [
+        "active",
+        "lucid",
+        "colored",
+        "heat_sensitive"
+      ],
+      "phase_affinity": {
+        "water": 0.72,
+        "ethanol": 0.85,
+        "oil": 0.2
+      },
+      "physical": {
+        "color": "#7C3DCC",
+        "color_strength": 1.0,
+        "opacity": 0.04,
+        "volatility": 0.05
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.22,
+        "light_sensitivity": 0.3,
+        "storage_note": "Stable when cool but darkens into Umbrol under excessive heat."
+      },
+      "effects": {
+        "dreaming": 0.75,
+        "lucidity": 0.85,
+        "sedation": 0.18,
+        "confusion": 0.08
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "pyrrhol",
+      "family_id": "volatile_essence",
+      "role": "source",
+      "maturity": "connected",
+      "branch_ids": [
+        "stimulation_volatiles"
+      ],
+      "tags": [
+        "volatile",
+        "warming",
+        "oxidation_partner"
+      ],
+      "phase_affinity": {
+        "water": 0.05,
+        "ethanol": 0.95,
+        "oil": 1.25
+      },
+      "physical": {
+        "color": "#F0823A",
+        "color_strength": 0.66,
+        "opacity": 0.02,
+        "volatility": 0.62
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.6,
+        "light_sensitivity": 0.1,
+        "storage_note": "Charring and oxidation accelerate in hot open vessels."
+      },
+      "effects": {
+        "warmth": 0.65,
+        "stimulation": 0.18
+      },
+      "progression": {
+        "minimum_tier": 0,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "resin_tar",
+      "family_id": "inert_byproduct",
+      "role": "waste",
+      "maturity": "connected",
+      "branch_ids": [
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "waste",
+        "filterable",
+        "opaque"
+      ],
+      "phase_affinity": {
+        "water": 0.01,
+        "ethanol": 0.08,
+        "oil": 0.9
+      },
+      "physical": {
+        "color": "#2D241E",
+        "color_strength": 0.95,
+        "opacity": 0.82,
+        "volatility": 0.0
+      },
+      "effects": {
+        "nausea": 0.2,
+        "toxicity": 0.2
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "saccharum",
+      "family_id": "inert_byproduct",
+      "role": "product",
+      "maturity": "connected",
+      "branch_ids": [
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "hydrolysis_byproduct",
+        "caramelizable"
+      ],
+      "phase_affinity": {
+        "water": 1.1,
+        "ethanol": 0.2,
+        "oil": 0.0
+      },
+      "physical": {
+        "color": "#FFF5D6",
+        "color_strength": 0.03,
+        "opacity": 0.0,
+        "volatility": 0.0
+      },
+      "effects": {},
+      "progression": {
+        "minimum_tier": 0,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "somnalene",
+      "family_id": "degradation_product",
+      "role": "waste",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep"
+      ],
+      "tags": [
+        "hazard",
+        "subtle"
+      ],
+      "phase_affinity": {
+        "water": 0.72,
+        "ethanol": 0.55,
+        "oil": 0.18
+      },
+      "physical": {
+        "color": "#B4C7D4",
+        "color_strength": 0.16,
+        "opacity": 0.02,
+        "volatility": 0.02
+      },
+      "effects": {
+        "sedation": 0.12,
+        "nausea": 0.35,
+        "toxicity": 0.12
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "somnate",
+      "family_id": "complex",
+      "role": "product",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep"
+      ],
+      "tags": [
+        "salt_form",
+        "crystallizable"
+      ],
+      "phase_affinity": {
+        "water": 1.2,
+        "ethanol": 0.36,
+        "oil": 0.05
+      },
+      "physical": {
+        "color": "#D9C7C0",
+        "color_strength": 0.22,
+        "opacity": 0.02,
+        "volatility": 0.01
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.03
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.075
+            },
+            {
+              "temperature_c": 60,
+              "capacity_eu_per_ml": 0.16
+            },
+            {
+              "temperature_c": 90,
+              "capacity_eu_per_ml": 0.245
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.5,
+              "multiplier": 0.65
+            },
+            {
+              "fraction": 0.9,
+              "multiplier": 0.25
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.1,
+            "growth_rate": 0.08,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#D9C7C0",
+            "filterability": 0.82
+          }
+        }
+      },
+      "effects": {
+        "sedation": 0.82,
+        "onset": 0.48,
+        "duration": 0.1,
+        "nausea": 0.05
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Introduces acid salt formation and reversible phase manipulation."
+      }
+    },
+    {
+      "id": "somnine",
+      "family_id": "alkaloid",
+      "role": "source",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep"
+      ],
+      "tags": [
+        "active",
+        "delicate",
+        "silent_failure"
+      ],
+      "phase_affinity": {
+        "water": 0.78,
+        "ethanol": 0.62,
+        "oil": 0.24
+      },
+      "physical": {
+        "color": "#B9DCFF",
+        "color_strength": 0.24,
+        "opacity": 0.02,
+        "volatility": 0.03
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.08,
+        "light_sensitivity": 0.12,
+        "storage_note": "Stable when cool; thermal failure is visually subtle."
+      },
+      "effects": {
+        "sedation": 0.85,
+        "duration": 0.18
+      },
+      "progression": {
+        "minimum_tier": 0,
+        "required_apparatus_ids": [],
+        "design_role": "Early useful active and canonical silent-overheat trap."
+      }
+    },
+    {
+      "id": "thornic_acid",
+      "family_id": "organic_acid",
+      "role": "reagent",
+      "maturity": "connected",
+      "branch_ids": [
+        "analgesia_toxins",
+        "healing_preservation",
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "acid",
+        "catalyst",
+        "shared_reagent"
+      ],
+      "phase_affinity": {
+        "water": 0.95,
+        "ethanol": 0.55,
+        "oil": 0.08
+      },
+      "physical": {
+        "color": "#C85D78",
+        "color_strength": 0.4,
+        "opacity": 0.02,
+        "volatility": 0.02
+      },
+      "acidity": {
+        "direction": "acid",
+        "strength": 0.56,
+        "buffer_capacity": 0.28
+      },
+      "effects": {
+        "analgesia": 0.1,
+        "toxicity": 0.05
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "umbrol",
+      "family_id": "degradation_product",
+      "role": "waste",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep"
+      ],
+      "tags": [
+        "hazard",
+        "colored",
+        "degradation"
+      ],
+      "phase_affinity": {
+        "water": 0.25,
+        "ethanol": 0.8,
+        "oil": 0.6
+      },
+      "physical": {
+        "color": "#2D235B",
+        "color_strength": 1.0,
+        "opacity": 0.1,
+        "volatility": 0.08
+      },
+      "effects": {
+        "dreaming": 0.4,
+        "confusion": 0.85,
+        "toxicity": 0.55
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "veiline",
+      "family_id": "veil_compound",
+      "role": "intermediate",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep"
+      ],
+      "tags": [
+        "active",
+        "colored",
+        "heat_sensitive"
+      ],
+      "phase_affinity": {
+        "water": 0.35,
+        "ethanol": 0.82,
+        "oil": 0.28
+      },
+      "physical": {
+        "color": "#7651D8",
+        "color_strength": 0.9,
+        "opacity": 0.04,
+        "volatility": 0.08
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.3,
+        "light_sensitivity": 0.2,
+        "storage_note": "Degrades under excessive heat and prolonged exposure."
+      },
+      "effects": {
+        "dreaming": 0.8,
+        "lucidity": 0.2,
+        "confusion": 0.12
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "veiloside",
+      "family_id": "glycoside",
+      "role": "source",
+      "maturity": "connected",
+      "branch_ids": [
+        "dream_sleep"
+      ],
+      "tags": [
+        "precursor",
+        "spirit_favoring"
+      ],
+      "phase_affinity": {
+        "water": 0.28,
+        "ethanol": 0.9,
+        "oil": 0.12
+      },
+      "physical": {
+        "color": "#D9B94A",
+        "color_strength": 0.58,
+        "opacity": 0.03,
+        "volatility": 0.02
+      },
+      "effects": {},
+      "progression": {
+        "minimum_tier": 0,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "verdant_salt",
+      "family_id": "mineral_salt",
+      "role": "reagent",
+      "maturity": "connected",
+      "branch_ids": [
+        "analgesia_toxins",
+        "shared_reagents_wastes"
+      ],
+      "tags": [
+        "detox_reagent",
+        "crystallizable",
+        "water_favoring"
+      ],
+      "phase_affinity": {
+        "water": 1.2,
+        "ethanol": 0.1,
+        "oil": 0.0
+      },
+      "physical": {
+        "color": "#B9D6AF",
+        "color_strength": 0.16,
+        "opacity": 0.02,
+        "volatility": 0.0
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.04
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.085
+            },
+            {
+              "temperature_c": 60,
+              "capacity_eu_per_ml": 0.17
+            },
+            {
+              "temperature_c": 90,
+              "capacity_eu_per_ml": 0.235
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.5,
+              "multiplier": 0.48
+            },
+            {
+              "fraction": 0.9,
+              "multiplier": 0.1
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.1,
+            "growth_rate": 0.08,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#B9D6AF",
+            "filterability": 0.86
+          }
+        }
+      },
+      "effects": {
+        "stability": 0.1
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "vigilate",
+      "family_id": "complex",
+      "role": "product",
+      "maturity": "connected",
+      "branch_ids": [
+        "stimulation_volatiles"
+      ],
+      "tags": [
+        "salt_form",
+        "crystallizable",
+        "fast_onset"
+      ],
+      "phase_affinity": {
+        "water": 1.15,
+        "ethanol": 0.4,
+        "oil": 0.05
+      },
+      "physical": {
+        "color": "#DC9A38",
+        "color_strength": 0.62,
+        "opacity": 0.02,
+        "volatility": 0.03
+      },
+      "solubility": {
+        "polar": {
+          "temperature_curve": [
+            {
+              "temperature_c": 0,
+              "capacity_eu_per_ml": 0.025
+            },
+            {
+              "temperature_c": 20,
+              "capacity_eu_per_ml": 0.06
+            },
+            {
+              "temperature_c": 60,
+              "capacity_eu_per_ml": 0.135
+            },
+            {
+              "temperature_c": 95,
+              "capacity_eu_per_ml": 0.205
+            }
+          ],
+          "ethanol_fraction_modifier": [
+            {
+              "fraction": 0,
+              "multiplier": 1.0
+            },
+            {
+              "fraction": 0.5,
+              "multiplier": 0.6
+            },
+            {
+              "fraction": 0.9,
+              "multiplier": 0.22
+            }
+          ],
+          "crystallization": {
+            "enabled": true,
+            "seeded_nucleation_ratio": 1.02,
+            "spontaneous_nucleation_ratio": 1.18,
+            "nucleation_rate": 0.1,
+            "growth_rate": 0.08,
+            "redissolution_rate": 0.12,
+            "crystal_color": "#DC9A38",
+            "filterability": 0.82
+          }
+        }
+      },
+      "effects": {
+        "stimulation": 0.88,
+        "onset": 0.68,
+        "warmth": 0.25,
+        "nausea": 0.12
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "vigilene",
+      "family_id": "alkaloid",
+      "role": "source",
+      "maturity": "connected",
+      "branch_ids": [
+        "stimulation_volatiles"
+      ],
+      "tags": [
+        "active",
+        "stimulant",
+        "shared_acid_competition"
+      ],
+      "phase_affinity": {
+        "water": 0.45,
+        "ethanol": 0.95,
+        "oil": 0.38
+      },
+      "physical": {
+        "color": "#E5C647",
+        "color_strength": 0.58,
+        "opacity": 0.02,
+        "volatility": 0.08
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.35,
+        "light_sensitivity": 0.08,
+        "storage_note": "Hot aerated mixtures containing Pyrrhol create harsh oxidation products."
+      },
+      "effects": {
+        "stimulation": 0.85,
+        "warmth": 0.1
+      },
+      "progression": {
+        "minimum_tier": 0,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "vitacline",
+      "family_id": "complex",
+      "role": "product",
+      "maturity": "connected",
+      "branch_ids": [
+        "healing_preservation"
+      ],
+      "tags": [
+        "stable_complex",
+        "storage"
+      ],
+      "phase_affinity": {
+        "water": 0.75,
+        "ethanol": 0.25,
+        "oil": 0.02
+      },
+      "physical": {
+        "color": "#4FAE8E",
+        "color_strength": 0.62,
+        "opacity": 0.02,
+        "volatility": 0.0
+      },
+      "effects": {
+        "healing": 0.68,
+        "stability": 0.78,
+        "duration": 0.35
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "vitae_glycoside",
+      "family_id": "glycoside",
+      "role": "source",
+      "maturity": "connected",
+      "branch_ids": [
+        "healing_preservation"
+      ],
+      "tags": [
+        "precursor",
+        "water_favoring"
+      ],
+      "phase_affinity": {
+        "water": 0.75,
+        "ethanol": 0.35,
+        "oil": 0.05
+      },
+      "physical": {
+        "color": "#6E8E62",
+        "color_strength": 0.52,
+        "opacity": 0.03,
+        "volatility": 0.0
+      },
+      "effects": {},
+      "progression": {
+        "minimum_tier": 0,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "vitaene",
+      "family_id": "vital_compound",
+      "role": "active",
+      "maturity": "connected",
+      "branch_ids": [
+        "healing_preservation"
+      ],
+      "tags": [
+        "active",
+        "heat_sensitive",
+        "esterifiable"
+      ],
+      "phase_affinity": {
+        "water": 0.9,
+        "ethanol": 0.45,
+        "oil": 0.15
+      },
+      "physical": {
+        "color": "#35B36B",
+        "color_strength": 0.88,
+        "opacity": 0.03,
+        "volatility": 0.01
+      },
+      "stability": {
+        "oxygen_sensitivity": 0.22,
+        "light_sensitivity": 0.18,
+        "storage_note": "Scorches rapidly at high heat unless protected in a stable complex."
+      },
+      "effects": {
+        "healing": 0.85
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    },
+    {
+      "id": "viteryl_ester",
+      "family_id": "ester",
+      "role": "product",
+      "maturity": "connected",
+      "branch_ids": [
+        "healing_preservation"
+      ],
+      "tags": [
+        "oil_product",
+        "slow_release",
+        "alternate_success"
+      ],
+      "phase_affinity": {
+        "water": 0.03,
+        "ethanol": 0.55,
+        "oil": 1.5
+      },
+      "physical": {
+        "color": "#6EAE55",
+        "color_strength": 0.72,
+        "opacity": 0.02,
+        "volatility": 0.01
+      },
+      "effects": {
+        "healing": 0.62,
+        "topical_delivery": 0.92,
+        "duration": 0.72,
+        "onset": 0.08
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "separatory_funnel"
+        ],
+        "design_role": "Topology record; numeric values remain provisional until simulation tuning."
+      }
+    }
+  ],
+  "reactions": [
+    {
+      "id": "break_aetherveil",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "aetherveil",
+          "coefficient": 1,
+          "phase": "oil",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "umbrol",
+          "coefficient": 0.75,
+          "phase": "oil",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "aetherol",
+          "coefficient": 0.25,
+          "phase": "vapor",
+          "state": "any"
+        }
+      ],
+      "locus": "oil",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 68,
+          "optimum": 88,
+          "shape": "ramp"
+        },
+        "oxygen_exposure": {
+          "minimum": 0.2
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.01,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "caramelize_saccharum",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "shared_reagents_wastes",
+      "reactants": [
+        {
+          "compound_id": "saccharum",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "caramelum",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 106,
+          "optimum": 128,
+          "shape": "ramp"
+        },
+        "water_fraction": {
+          "maximum": 0.35
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.006,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "char_brume_resin",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "shared_reagents_wastes",
+      "reactants": [
+        {
+          "compound_id": "brume_resin",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "resin_tar",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "suspended"
+        }
+      ],
+      "locus": "any_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 110,
+          "optimum": 134,
+          "shape": "ramp"
+        },
+        "oxygen_exposure": {
+          "minimum": 0.15
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.006,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "char_oleic_resin",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "healing_preservation",
+      "reactants": [
+        {
+          "compound_id": "oleic_resin",
+          "coefficient": 1,
+          "phase": "oil",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "resin_tar",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "suspended"
+        }
+      ],
+      "locus": "oil",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 118,
+          "optimum": 138,
+          "shape": "ramp"
+        },
+        "oxygen_exposure": {
+          "minimum": 0.15
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.007,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "char_pyrrhol",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "stimulation_volatiles",
+      "reactants": [
+        {
+          "compound_id": "pyrrhol",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "resin_tar",
+          "coefficient": 0.75,
+          "phase": "solid",
+          "state": "suspended"
+        }
+      ],
+      "locus": "any_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 112,
+          "optimum": 136,
+          "shape": "ramp"
+        },
+        "oxygen_exposure": {
+          "minimum": 0.2
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.007,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "degrade_dolorine",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "analgesia_toxins",
+      "reactants": [
+        {
+          "compound_id": "dolorine",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "nocylene",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "any_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 84,
+          "optimum": 102,
+          "shape": "ramp"
+        },
+        "acidity_index": {
+          "maximum": 5.0
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.008,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner",
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "degrade_frostaline",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "stimulation_volatiles",
+      "reactants": [
+        {
+          "compound_id": "frostaline",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "any"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "azure_salt",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "bitter_ash",
+          "coefficient": 0.55,
+          "phase": "solid",
+          "state": "suspended"
+        }
+      ],
+      "locus": "solid_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 86,
+          "optimum": 106,
+          "shape": "ramp"
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.007,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "degrade_oneirite",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "oneirite",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "umbrol",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 82,
+          "optimum": 100,
+          "shape": "ramp"
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.01,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "degrade_veiline",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "veiline",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "umbrol",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "any_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 86,
+          "optimum": 103,
+          "shape": "ramp"
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.009,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "degrade_vigilate",
+      "kind": "oxidation",
+      "maturity": "connected",
+      "branch_id": "stimulation_volatiles",
+      "reactants": [
+        {
+          "compound_id": "vigilate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "acrylene",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 98,
+          "optimum": 118,
+          "shape": "ramp"
+        },
+        "oxygen_exposure": {
+          "minimum": 0.25
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.008,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "denature_somnine",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "somnine",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "somnalene",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "any_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 72,
+          "optimum": 95,
+          "shape": "ramp"
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.008,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner",
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "dissolve_dreamglass",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "dreamglass",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "any"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "oneirite",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "lunal_salt",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "solid_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 38,
+          "optimum": 55,
+          "shape": "bell",
+          "maximum": 78
+        },
+        "ethanol_fraction": {
+          "minimum": 0.4,
+          "optimum": 0.7
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.009,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_acrylene",
+      "kind": "oxidation",
+      "maturity": "connected",
+      "branch_id": "stimulation_volatiles",
+      "reactants": [
+        {
+          "compound_id": "vigilene",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "pyrrhol",
+          "coefficient": 0.6,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "acrylene",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "any_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 64,
+          "optimum": 86,
+          "shape": "bell",
+          "maximum": 112
+        },
+        "oxygen_exposure": {
+          "minimum": 0.35
+        },
+        "mixing_intensity": {
+          "minimum": 0.35
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.0065,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_aetherveil",
+      "kind": "synthesis",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "veiline",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "aetherol",
+          "coefficient": 1,
+          "phase": "oil",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "aetherveil",
+          "coefficient": 1,
+          "phase": "oil",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "interface",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 35,
+          "optimum": 49,
+          "shape": "bell",
+          "maximum": 65
+        },
+        "oil_fraction": {
+          "minimum": 0.1
+        },
+        "contact_factor": {
+          "minimum": 0.25,
+          "optimum": 0.85
+        },
+        "mixing_intensity": {
+          "minimum": 0.18
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.006,
+        "concentration_model": "mass_action"
+      },
+      "catalysts": [
+        {
+          "compound_id": "argent_resin",
+          "rate_multiplier": 2.8,
+          "consumed": false,
+          "required_phase": "interface",
+          "minimum_amount_eu": 0.05
+        },
+        {
+          "compound_id": "brume_resin",
+          "rate_multiplier": 3.4,
+          "consumed": false,
+          "required_phase": "interface",
+          "minimum_amount_eu": 0.05
+        }
+      ],
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "separatory_funnel"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_dolorate",
+      "kind": "salt_formation",
+      "maturity": "connected",
+      "branch_id": "analgesia_toxins",
+      "reactants": [
+        {
+          "compound_id": "dolorine",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "thornic_acid",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "dolorate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 18,
+          "optimum": 44,
+          "shape": "bell",
+          "maximum": 70
+        },
+        "water_fraction": {
+          "minimum": 0.2
+        },
+        "acidity_index": {
+          "minimum": 3.2,
+          "maximum": 6.5,
+          "optimum": 4.9
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.011,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_dreamglass",
+      "kind": "complexation",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "oneirite",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "lunal_salt",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "dreamglass",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "suspended"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": -5,
+          "optimum": 18,
+          "shape": "bell",
+          "maximum": 35
+        },
+        "water_fraction": {
+          "minimum": 0.35
+        },
+        "ethanol_fraction": {
+          "maximum": 0.7
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.007,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "ice_bath",
+          "crystallization_dish"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_frostaline",
+      "kind": "complexation",
+      "maturity": "connected",
+      "branch_id": "stimulation_volatiles",
+      "reactants": [
+        {
+          "compound_id": "mentharin",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "azure_salt",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "frostaline",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "suspended"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": -5,
+          "optimum": 15,
+          "shape": "bell",
+          "maximum": 32
+        },
+        "ethanol_fraction": {
+          "minimum": 0.25,
+          "maximum": 0.75
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.0065,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "ice_bath",
+          "crystallization_dish"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_oneirite",
+      "kind": "synthesis",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "veiline",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "emberic_acid",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "oneirite",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 48,
+          "optimum": 66,
+          "shape": "bell",
+          "maximum": 88
+        },
+        "water_fraction": {
+          "minimum": 0.1
+        },
+        "acidity_index": {
+          "minimum": 3.5,
+          "maximum": 6.5,
+          "optimum": 5.0
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.014,
+        "concentration_model": "mass_action"
+      },
+      "catalysts": [
+        {
+          "compound_id": "argent_resin",
+          "rate_multiplier": 4.5,
+          "consumed": false,
+          "required_phase": "polar",
+          "minimum_amount_eu": 0.05
+        }
+      ],
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_somnate",
+      "kind": "salt_formation",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "somnine",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "emberic_acid",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "somnate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 20,
+          "optimum": 45,
+          "shape": "bell",
+          "maximum": 72
+        },
+        "water_fraction": {
+          "minimum": 0.25
+        },
+        "acidity_index": {
+          "minimum": 3.0,
+          "maximum": 6.5,
+          "optimum": 4.8
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.011,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_vigilate",
+      "kind": "salt_formation",
+      "maturity": "connected",
+      "branch_id": "stimulation_volatiles",
+      "reactants": [
+        {
+          "compound_id": "vigilene",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "emberic_acid",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "vigilate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 20,
+          "optimum": 48,
+          "shape": "bell",
+          "maximum": 74
+        },
+        "water_fraction": {
+          "minimum": 0.22
+        },
+        "acidity_index": {
+          "minimum": 3.0,
+          "maximum": 6.2,
+          "optimum": 4.7
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.012,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_vitacline",
+      "kind": "complexation",
+      "maturity": "connected",
+      "branch_id": "healing_preservation",
+      "reactants": [
+        {
+          "compound_id": "vitaene",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "azure_salt",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "vitacline",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 5,
+          "optimum": 24,
+          "shape": "bell",
+          "maximum": 38
+        },
+        "water_fraction": {
+          "minimum": 0.4
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.007,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "ice_bath",
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "form_viteryl_ester",
+      "kind": "esterification",
+      "maturity": "connected",
+      "branch_id": "healing_preservation",
+      "reactants": [
+        {
+          "compound_id": "vitaene",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "oleic_resin",
+          "coefficient": 1,
+          "phase": "oil",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "viteryl_ester",
+          "coefficient": 1,
+          "phase": "oil",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "interface",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 50,
+          "optimum": 63,
+          "shape": "bell",
+          "maximum": 74
+        },
+        "water_fraction": {
+          "maximum": 0.55
+        },
+        "oil_fraction": {
+          "minimum": 0.15
+        },
+        "contact_factor": {
+          "minimum": 0.28
+        },
+        "mixing_intensity": {
+          "minimum": 0.2
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.0055,
+        "concentration_model": "mass_action"
+      },
+      "catalysts": [
+        {
+          "compound_id": "thornic_acid",
+          "rate_multiplier": 2.1,
+          "consumed": false,
+          "required_phase": "polar",
+          "minimum_amount_eu": 0.03
+        },
+        {
+          "compound_id": "brume_resin",
+          "rate_multiplier": 2.8,
+          "consumed": false,
+          "required_phase": "interface",
+          "minimum_amount_eu": 0.04
+        }
+      ],
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "separatory_funnel"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "hydrolyze_veiloside",
+      "kind": "hydrolysis",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "veiloside",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "veiline",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "saccharum",
+          "coefficient": 0.55,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 48,
+          "optimum": 64,
+          "shape": "bell",
+          "maximum": 78
+        },
+        "water_fraction": {
+          "minimum": 0.35,
+          "optimum": 0.7
+        },
+        "acidity_index": {
+          "minimum": 3.5,
+          "maximum": 7.5,
+          "optimum": 5.5
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.01,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "hydrolyze_vitae_glycoside",
+      "kind": "hydrolysis",
+      "maturity": "connected",
+      "branch_id": "healing_preservation",
+      "reactants": [
+        {
+          "compound_id": "vitae_glycoside",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "vitaene",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "saccharum",
+          "coefficient": 0.5,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 54,
+          "optimum": 69,
+          "shape": "bell",
+          "maximum": 82
+        },
+        "water_fraction": {
+          "minimum": 0.45,
+          "optimum": 0.78
+        },
+        "acidity_index": {
+          "minimum": 3.5,
+          "maximum": 7.0,
+          "optimum": 5.5
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.01,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "hydrolyze_viteryl_ester",
+      "kind": "hydrolysis",
+      "maturity": "connected",
+      "branch_id": "healing_preservation",
+      "reactants": [
+        {
+          "compound_id": "viteryl_ester",
+          "coefficient": 1,
+          "phase": "oil",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "vitaene",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "oleic_resin",
+          "coefficient": 1,
+          "phase": "oil",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "interface",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 35,
+          "optimum": 52,
+          "shape": "bell",
+          "maximum": 68
+        },
+        "water_fraction": {
+          "minimum": 0.45
+        },
+        "contact_factor": {
+          "minimum": 0.3
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.0045,
+        "concentration_model": "first_order"
+      },
+      "catalysts": [
+        {
+          "compound_id": "calx",
+          "rate_multiplier": 3.0,
+          "consumed": false,
+          "required_phase": "polar",
+          "minimum_amount_eu": 0.05
+        }
+      ],
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "separatory_funnel"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "liberate_dolorine",
+      "kind": "neutralization",
+      "maturity": "connected",
+      "branch_id": "analgesia_toxins",
+      "reactants": [
+        {
+          "compound_id": "dolorate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "calx",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "dolorine",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "calxate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 15,
+          "optimum": 38,
+          "shape": "bell",
+          "maximum": 66
+        },
+        "acidity_index": {
+          "minimum": 6.5,
+          "maximum": 11.5,
+          "optimum": 8.5
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.012,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "field_analyzer",
+          "separatory_funnel"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "liberate_somnine",
+      "kind": "neutralization",
+      "maturity": "connected",
+      "branch_id": "dream_sleep",
+      "reactants": [
+        {
+          "compound_id": "somnate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "calx",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "somnine",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "calxate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 15,
+          "optimum": 35,
+          "shape": "bell",
+          "maximum": 65
+        },
+        "acidity_index": {
+          "minimum": 6.5,
+          "maximum": 11.5,
+          "optimum": 8.5
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.012,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "liberate_vigilene",
+      "kind": "neutralization",
+      "maturity": "connected",
+      "branch_id": "stimulation_volatiles",
+      "reactants": [
+        {
+          "compound_id": "vigilate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "calx",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "vigilene",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "calxate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 15,
+          "optimum": 38,
+          "shape": "bell",
+          "maximum": 68
+        },
+        "acidity_index": {
+          "minimum": 6.5,
+          "maximum": 11.5,
+          "optimum": 8.5
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.012,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "neutralize_emberic_acid",
+      "kind": "neutralization",
+      "maturity": "connected",
+      "branch_id": "shared_reagents_wastes",
+      "reactants": [
+        {
+          "compound_id": "emberic_acid",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "calx",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "calxate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 10,
+          "optimum": 32,
+          "shape": "bell",
+          "maximum": 68
+        },
+        "acidity_index": {
+          "minimum": 4.0,
+          "maximum": 10.5,
+          "optimum": 7.5
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.014,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "neutralize_thornic_acid",
+      "kind": "neutralization",
+      "maturity": "connected",
+      "branch_id": "shared_reagents_wastes",
+      "reactants": [
+        {
+          "compound_id": "thornic_acid",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "calx",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "calxate",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 10,
+          "optimum": 32,
+          "shape": "bell",
+          "maximum": 68
+        },
+        "acidity_index": {
+          "minimum": 4.0,
+          "maximum": 10.5,
+          "optimum": 7.5
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.014,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "oxidize_argent_resin",
+      "kind": "oxidation",
+      "maturity": "connected",
+      "branch_id": "shared_reagents_wastes",
+      "reactants": [
+        {
+          "compound_id": "argent_resin",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "grey_resin",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "suspended"
+        }
+      ],
+      "locus": "any_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 72,
+          "optimum": 96,
+          "shape": "ramp"
+        },
+        "oxygen_exposure": {
+          "minimum": 0.35
+        },
+        "mixing_intensity": {
+          "minimum": 0.4
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.006,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "precipitate_mordate",
+      "kind": "reactive_precipitation",
+      "maturity": "connected",
+      "branch_id": "analgesia_toxins",
+      "reactants": [
+        {
+          "compound_id": "mordrine",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "verdant_salt",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "mordate",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "suspended"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "optimum": 52,
+          "shape": "bell",
+          "maximum": 82
+        },
+        "water_fraction": {
+          "minimum": 0.55
+        },
+        "ethanol_fraction": {
+          "maximum": 0.55
+        },
+        "acidity_index": {
+          "minimum": 5.0,
+          "maximum": 9.0,
+          "optimum": 7.0
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.013,
+        "concentration_model": "mass_action"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "filter_stand"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "release_mentharin_from_frostaline",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "stimulation_volatiles",
+      "reactants": [
+        {
+          "compound_id": "frostaline",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "any"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "mentharin",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "azure_salt",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "solid_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 34,
+          "optimum": 52,
+          "shape": "bell",
+          "maximum": 72
+        },
+        "ethanol_fraction": {
+          "minimum": 0.45,
+          "optimum": 0.72
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.008,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "release_vitaene_from_vitacline",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "healing_preservation",
+      "reactants": [
+        {
+          "compound_id": "vitacline",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "vitaene",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "azure_salt",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "polar",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 42,
+          "optimum": 60,
+          "shape": "bell",
+          "maximum": 78
+        },
+        "acidity_index": {
+          "minimum": 3.0,
+          "maximum": 6.0,
+          "optimum": 4.5
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.006,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 2,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "remobilize_mordate",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "analgesia_toxins",
+      "reactants": [
+        {
+          "compound_id": "mordate",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "any"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "mordrine",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        },
+        {
+          "compound_id": "verdant_salt",
+          "coefficient": 1,
+          "phase": "polar",
+          "state": "dissolved"
+        }
+      ],
+      "locus": "solid_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 20,
+          "optimum": 48,
+          "shape": "bell",
+          "maximum": 76
+        },
+        "acidity_index": {
+          "minimum": 0.5,
+          "maximum": 4.2,
+          "optimum": 2.8
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.006,
+        "concentration_model": "first_order"
+      },
+      "catalysts": [
+        {
+          "compound_id": "emberic_acid",
+          "rate_multiplier": 2.0,
+          "consumed": false,
+          "required_phase": "polar",
+          "minimum_amount_eu": 0.04
+        }
+      ],
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 3,
+        "required_apparatus_ids": [
+          "field_analyzer"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    },
+    {
+      "id": "scorch_vitaene",
+      "kind": "decomposition",
+      "maturity": "connected",
+      "branch_id": "healing_preservation",
+      "reactants": [
+        {
+          "compound_id": "vitaene",
+          "coefficient": 1,
+          "phase": "either_liquid",
+          "state": "dissolved"
+        }
+      ],
+      "products": [
+        {
+          "compound_id": "bitter_ash",
+          "coefficient": 1,
+          "phase": "solid",
+          "state": "suspended"
+        }
+      ],
+      "locus": "any_liquid",
+      "conditions": {
+        "temperature_c": {
+          "minimum": 90,
+          "optimum": 108,
+          "shape": "ramp"
+        }
+      },
+      "kinetics": {
+        "base_rate": 0.01,
+        "concentration_model": "first_order"
+      },
+      "reversible": {
+        "enabled": false
+      },
+      "progression": {
+        "minimum_tier": 1,
+        "required_apparatus_ids": [
+          "precision_burner"
+        ],
+        "design_role": "Connected topology value; kinetics remain provisional until branch simulation."
+      }
+    }
+  ],
+  "ingredients": [
+    {
+      "schema_version": "0.1.0",
+      "id": "bloodroot",
+      "name": "Bloodroot",
+      "maturity": "concept",
+      "progression_tier": 2,
+      "lore": {
+        "short": "A fleshy crimson root containing restorative precursors beside a dangerous bitter principle.",
+        "source_regions": [
+          "red_vale"
+        ]
+      },
+      "matrix": {
+        "id": "fleshy_crimson_root",
+        "type": "fleshy_root",
+        "base_mass_g_range": {
+          "minimum": 14.0,
+          "maximum": 22.0
+        },
+        "solvent_accessibility": {
+          "water": 0.88,
+          "ethanol": 0.7,
+          "oil": 0.16
+        },
+        "base_extraction_rate_per_s": 0.0038,
+        "heat_softening_c": 48,
+        "heat_rupture_c": 82,
+        "debris_profile": "fibrous"
+      },
+      "baseline_compounds": [
+        {
+          "compound_id": "mordrine",
+          "amount_eu_range": {
+            "minimum": 1.6,
+            "maximum": 3.0
+          }
+        },
+        {
+          "compound_id": "saccharum",
+          "amount_eu_range": {
+            "minimum": 1.8,
+            "maximum": 3.8
+          }
+        },
+        {
+          "compound_id": "vitae_glycoside",
+          "amount_eu_range": {
+            "minimum": 4.0,
+            "maximum": 6.4
+          }
+        }
+      ],
+      "baseline_moisture_fraction": {
+        "minimum": 0.48,
+        "maximum": 0.64
+      },
+      "forms": {
+        "whole": {
+          "extraction_rate_multiplier": 0.52,
+          "oxidation_rate_multiplier": 0.62,
+          "debris_multiplier": 0.5,
+          "storage_rate_multiplier": 1.0,
+          "volatile_retention_multiplier": 1.0
+        },
+        "dried": {
+          "extraction_rate_multiplier": 1.08,
+          "oxidation_rate_multiplier": 0.92,
+          "debris_multiplier": 1.05,
+          "storage_rate_multiplier": 0.48,
+          "volatile_retention_multiplier": 0.98
+        },
+        "crushed": {
+          "extraction_rate_multiplier": 1.78,
+          "oxidation_rate_multiplier": 1.3,
+          "debris_multiplier": 1.6,
+          "storage_rate_multiplier": 1.18,
+          "volatile_retention_multiplier": 1.0
+        }
+      },
+      "variation_profiles": {
+        "regions": {
+          "red_vale": {
+            "compound_multipliers": {
+              "vitae_glycoside": {
+                "minimum": 1.04,
+                "maximum": 1.14
+              },
+              "mordrine": {
+                "minimum": 1.02,
+                "maximum": 1.12
+              }
+            },
+            "visible_trait_ids": [
+              "red_vale_rings"
+            ]
+          }
+        },
+        "seasons": {
+          "autumn": {
+            "compound_multipliers": {
+              "vitae_glycoside": {
+                "minimum": 1.06,
+                "maximum": 1.16
+              },
+              "saccharum": {
+                "minimum": 1.05,
+                "maximum": 1.18
+              }
+            },
+            "visible_trait_ids": [
+              "sweet_iron_aroma"
+            ]
+          },
+          "spring": {
+            "compound_multipliers": {
+              "mordrine": {
+                "minimum": 1.08,
+                "maximum": 1.22
+              }
+            },
+            "moisture_fraction_add": {
+              "minimum": 0.05,
+              "maximum": 0.1
+            },
+            "visible_trait_ids": [
+              "wet_bitter_sap"
+            ]
+          }
+        },
+        "suppliers": {
+          "vale_rootwives": {
+            "price_multiplier": {
+              "minimum": 0.98,
+              "maximum": 1.06
+            },
+            "visible_trait_ids": [
+              "waxed_red_cord"
+            ]
+          }
+        },
+        "grades": {
+          "common": {
+            "compound_multipliers": {
+              "vitae_glycoside": {
+                "minimum": 0.94,
+                "maximum": 1.03
+              },
+              "mordrine": {
+                "minimum": 1.02,
+                "maximum": 1.14
+              }
+            },
+            "price_multiplier": {
+              "minimum": 0.86,
+              "maximum": 0.98
+            },
+            "visible_trait_ids": [
+              "dark_bitter_core"
+            ]
+          },
+          "selected": {
+            "compound_multipliers": {
+              "vitae_glycoside": {
+                "minimum": 1.08,
+                "maximum": 1.18
+              },
+              "mordrine": {
+                "minimum": 0.82,
+                "maximum": 0.94
+              }
+            },
+            "price_multiplier": {
+              "minimum": 1.34,
+              "maximum": 1.54
+            },
+            "visible_trait_ids": [
+              "even_crimson_flesh"
+            ]
+          }
+        },
+        "lot_variation": {
+          "compound_multipliers": {
+            "vitae_glycoside": {
+              "minimum": 0.96,
+              "maximum": 1.04
+            },
+            "mordrine": {
+              "minimum": 0.95,
+              "maximum": 1.05
+            },
+            "saccharum": {
+              "minimum": 0.96,
+              "maximum": 1.04
+            }
+          },
+          "moisture_fraction_add": {
+            "minimum": -0.015,
+            "maximum": 0.015
+          },
+          "mass_multiplier": {
+            "minimum": 0.95,
+            "maximum": 1.05
+          },
+          "price_multiplier": {
+            "minimum": 0.96,
+            "maximum": 1.04
+          }
+        }
+      },
+      "baseline_visible_trait_ids": [
+        "crimson_cut_face"
+      ],
+      "observations": [
+        {
+          "id": "crimson_cut_face",
+          "text": "The cut face is crimson with a pale fibrous edge."
+        },
+        {
+          "id": "dark_bitter_core",
+          "text": "The central core is dark and strongly bitter-smelling."
+        },
+        {
+          "id": "even_crimson_flesh",
+          "text": "The flesh is evenly crimson with little dark core."
+        },
+        {
+          "id": "red_vale_rings",
+          "text": "Narrow red growth rings circle the root."
+        },
+        {
+          "id": "sweet_iron_aroma",
+          "text": "The fresh cut smells faintly sweet and metallic."
+        },
+        {
+          "id": "waxed_red_cord",
+          "text": "Waxed red cord marks a Vale Rootwives bundle."
+        },
+        {
+          "id": "wet_bitter_sap",
+          "text": "Watery sap beads quickly and tastes sharply bitter in folklore accounts."
+        }
+      ],
+      "commercial": {
+        "base_price": 18
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "id": "emberroot",
+      "name": "Emberroot",
+      "maturity": "concept",
+      "progression_tier": 1,
+      "lore": {
+        "short": "A rust-red woody root prized for warming acids and quick bright stimulation.",
+        "source_regions": [
+          "ashvale"
+        ]
+      },
+      "matrix": {
+        "id": "resinous_wood",
+        "type": "woody_root",
+        "base_mass_g_range": {
+          "minimum": 12.0,
+          "maximum": 18.0
+        },
+        "solvent_accessibility": {
+          "water": 0.56,
+          "ethanol": 0.94,
+          "oil": 0.38
+        },
+        "base_extraction_rate_per_s": 0.0025,
+        "heat_softening_c": 58,
+        "heat_rupture_c": 88,
+        "debris_profile": "fibrous"
+      },
+      "baseline_compounds": [
+        {
+          "compound_id": "emberic_acid",
+          "amount_eu_range": {
+            "minimum": 4.2,
+            "maximum": 6.2
+          }
+        },
+        {
+          "compound_id": "pyrrhol",
+          "amount_eu_range": {
+            "minimum": 0.7,
+            "maximum": 1.5
+          }
+        },
+        {
+          "compound_id": "vigilene",
+          "amount_eu_range": {
+            "minimum": 1.8,
+            "maximum": 3.2
+          }
+        }
+      ],
+      "baseline_moisture_fraction": {
+        "minimum": 0.28,
+        "maximum": 0.44
+      },
+      "forms": {
+        "whole": {
+          "extraction_rate_multiplier": 0.48,
+          "oxidation_rate_multiplier": 0.6,
+          "debris_multiplier": 0.45,
+          "storage_rate_multiplier": 0.75,
+          "volatile_retention_multiplier": 1.0
+        },
+        "dried": {
+          "extraction_rate_multiplier": 0.92,
+          "oxidation_rate_multiplier": 0.82,
+          "debris_multiplier": 0.8,
+          "storage_rate_multiplier": 0.42,
+          "volatile_retention_multiplier": 0.84
+        },
+        "crushed": {
+          "extraction_rate_multiplier": 1.85,
+          "oxidation_rate_multiplier": 1.35,
+          "debris_multiplier": 1.55,
+          "storage_rate_multiplier": 1.1,
+          "volatile_retention_multiplier": 0.91
+        }
+      },
+      "variation_profiles": {
+        "regions": {
+          "ashvale": {
+            "compound_multipliers": {
+              "emberic_acid": {
+                "minimum": 1.04,
+                "maximum": 1.14
+              }
+            },
+            "visible_trait_ids": [
+              "ash_streaked_skin"
+            ]
+          }
+        },
+        "seasons": {
+          "dormant": {
+            "compound_multipliers": {
+              "emberic_acid": {
+                "minimum": 1.05,
+                "maximum": 1.12
+              },
+              "pyrrhol": {
+                "minimum": 0.82,
+                "maximum": 0.94
+              }
+            },
+            "moisture_fraction_add": {
+              "minimum": -0.08,
+              "maximum": -0.03
+            },
+            "visible_trait_ids": [
+              "dense_dull_root"
+            ]
+          },
+          "harvest": {
+            "compound_multipliers": {
+              "vigilene": {
+                "minimum": 1.04,
+                "maximum": 1.12
+              },
+              "pyrrhol": {
+                "minimum": 1.06,
+                "maximum": 1.18
+              }
+            },
+            "moisture_fraction_add": {
+              "minimum": 0.02,
+              "maximum": 0.06
+            },
+            "visible_trait_ids": [
+              "sharp_warm_aroma"
+            ]
+          }
+        },
+        "suppliers": {
+          "redbank_cooperative": {
+            "price_multiplier": {
+              "minimum": 0.94,
+              "maximum": 1.02
+            },
+            "visible_trait_ids": [
+              "redbank_stamp"
+            ]
+          }
+        },
+        "grades": {
+          "common": {
+            "compound_multipliers": {
+              "emberic_acid": {
+                "minimum": 0.95,
+                "maximum": 1.03
+              }
+            },
+            "price_multiplier": {
+              "minimum": 0.88,
+              "maximum": 1.0
+            },
+            "visible_trait_ids": [
+              "rough_cut_ends"
+            ]
+          },
+          "resin_rich": {
+            "compound_multipliers": {
+              "vigilene": {
+                "minimum": 1.1,
+                "maximum": 1.22
+              },
+              "pyrrhol": {
+                "minimum": 1.12,
+                "maximum": 1.28
+              }
+            },
+            "price_multiplier": {
+              "minimum": 1.28,
+              "maximum": 1.48
+            },
+            "visible_trait_ids": [
+              "glossy_resin_veins"
+            ]
+          }
+        },
+        "lot_variation": {
+          "compound_multipliers": {
+            "emberic_acid": {
+              "minimum": 0.96,
+              "maximum": 1.04
+            },
+            "vigilene": {
+              "minimum": 0.95,
+              "maximum": 1.05
+            },
+            "pyrrhol": {
+              "minimum": 0.94,
+              "maximum": 1.06
+            }
+          },
+          "moisture_fraction_add": {
+            "minimum": -0.015,
+            "maximum": 0.015
+          },
+          "mass_multiplier": {
+            "minimum": 0.95,
+            "maximum": 1.05
+          },
+          "price_multiplier": {
+            "minimum": 0.96,
+            "maximum": 1.04
+          }
+        }
+      },
+      "baseline_visible_trait_ids": [
+        "rust_red_root"
+      ],
+      "observations": [
+        {
+          "id": "ash_streaked_skin",
+          "text": "Pale ash streaks run along the outer skin."
+        },
+        {
+          "id": "dense_dull_root",
+          "text": "The root feels dense and gives off little aroma."
+        },
+        {
+          "id": "glossy_resin_veins",
+          "text": "Glossy amber veins show through the cut surface."
+        },
+        {
+          "id": "redbank_stamp",
+          "text": "The wrapping carries the Redbank cooperative stamp."
+        },
+        {
+          "id": "rough_cut_ends",
+          "text": "The cut ends are rough and uneven."
+        },
+        {
+          "id": "rust_red_root",
+          "text": "The cut root is a deep rust red."
+        },
+        {
+          "id": "sharp_warm_aroma",
+          "text": "A sharp warming aroma escapes from a fresh cut."
+        }
+      ],
+      "commercial": {
+        "base_price": 16
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "id": "moonflower",
+      "name": "Moonflower",
+      "maturity": "concept",
+      "progression_tier": 0,
+      "lore": {
+        "short": "A pale marsh flower associated with sleep and vivid dreams.",
+        "source_regions": [
+          "northern_marsh"
+        ]
+      },
+      "matrix": {
+        "id": "delicate_petal",
+        "type": "fibrous_petal",
+        "base_mass_g_range": {
+          "minimum": 8.0,
+          "maximum": 12.0
+        },
+        "solvent_accessibility": {
+          "water": 0.86,
+          "ethanol": 0.72,
+          "oil": 0.12
+        },
+        "base_extraction_rate_per_s": 0.0042,
+        "heat_softening_c": 44,
+        "heat_rupture_c": 72,
+        "debris_profile": "fine"
+      },
+      "baseline_compounds": [
+        {
+          "compound_id": "lunal_salt",
+          "amount_eu_range": {
+            "minimum": 0.8,
+            "maximum": 1.4
+          }
+        },
+        {
+          "compound_id": "somnine",
+          "amount_eu_range": {
+            "minimum": 4.5,
+            "maximum": 6.0
+          }
+        },
+        {
+          "compound_id": "veiloside",
+          "amount_eu_range": {
+            "minimum": 3.0,
+            "maximum": 4.5
+          }
+        }
+      ],
+      "baseline_moisture_fraction": {
+        "minimum": 0.55,
+        "maximum": 0.7
+      },
+      "forms": {
+        "whole": {
+          "extraction_rate_multiplier": 0.65,
+          "oxidation_rate_multiplier": 0.7,
+          "debris_multiplier": 0.55,
+          "storage_rate_multiplier": 1.0,
+          "volatile_retention_multiplier": 1.0
+        },
+        "dried": {
+          "extraction_rate_multiplier": 1.15,
+          "oxidation_rate_multiplier": 0.9,
+          "debris_multiplier": 0.9,
+          "storage_rate_multiplier": 0.45,
+          "volatile_retention_multiplier": 0.92
+        },
+        "crushed": {
+          "extraction_rate_multiplier": 1.7,
+          "oxidation_rate_multiplier": 1.2,
+          "debris_multiplier": 1.4,
+          "storage_rate_multiplier": 1.15,
+          "volatile_retention_multiplier": 0.96
+        }
+      },
+      "variation_profiles": {
+        "regions": {
+          "northern_marsh": {
+            "compound_multipliers": {
+              "veiloside": {
+                "minimum": 1.05,
+                "maximum": 1.2
+              }
+            },
+            "moisture_fraction_add": {
+              "minimum": 0.02,
+              "maximum": 0.06
+            },
+            "visible_trait_ids": [
+              "marsh_dark_edges"
+            ]
+          }
+        },
+        "seasons": {
+          "dry": {
+            "compound_multipliers": {
+              "somnine": {
+                "minimum": 1.05,
+                "maximum": 1.12
+              },
+              "veiloside": {
+                "minimum": 0.95,
+                "maximum": 1.02
+              }
+            },
+            "moisture_fraction_add": {
+              "minimum": -0.16,
+              "maximum": -0.1
+            },
+            "mass_multiplier": {
+              "minimum": 0.82,
+              "maximum": 0.92
+            },
+            "attribute_multipliers": {
+              "thermal_fragility": {
+                "minimum": 1.05,
+                "maximum": 1.15
+              }
+            },
+            "visible_trait_ids": [
+              "dry_brittle_petals"
+            ]
+          },
+          "wet": {
+            "compound_multipliers": {
+              "veiloside": {
+                "minimum": 1.08,
+                "maximum": 1.18
+              }
+            },
+            "moisture_fraction_add": {
+              "minimum": 0.08,
+              "maximum": 0.15
+            },
+            "attribute_multipliers": {
+              "solvent_penetration": {
+                "minimum": 0.82,
+                "maximum": 0.92
+              }
+            },
+            "visible_trait_ids": [
+              "wet_dark_petals"
+            ]
+          }
+        },
+        "suppliers": {
+          "old_marta": {
+            "price_multiplier": {
+              "minimum": 0.96,
+              "maximum": 1.04
+            },
+            "visible_trait_ids": [
+              "twine_tied_bundle"
+            ]
+          }
+        },
+        "grades": {
+          "common": {
+            "compound_multipliers": {
+              "somnine": {
+                "minimum": 0.94,
+                "maximum": 1.02
+              }
+            },
+            "price_multiplier": {
+              "minimum": 0.9,
+              "maximum": 1.0
+            },
+            "visible_trait_ids": [
+              "mixed_bloom_sizes"
+            ]
+          },
+          "premium": {
+            "compound_multipliers": {
+              "somnine": {
+                "minimum": 1.08,
+                "maximum": 1.18
+              },
+              "veiloside": {
+                "minimum": 1.04,
+                "maximum": 1.1
+              }
+            },
+            "mass_multiplier": {
+              "minimum": 0.96,
+              "maximum": 1.04
+            },
+            "price_multiplier": {
+              "minimum": 1.35,
+              "maximum": 1.55
+            },
+            "visible_trait_ids": [
+              "even_pale_blooms"
+            ]
+          }
+        },
+        "lot_variation": {
+          "compound_multipliers": {
+            "somnine": {
+              "minimum": 0.97,
+              "maximum": 1.03
+            },
+            "veiloside": {
+              "minimum": 0.97,
+              "maximum": 1.03
+            },
+            "lunal_salt": {
+              "minimum": 0.95,
+              "maximum": 1.05
+            }
+          },
+          "moisture_fraction_add": {
+            "minimum": -0.015,
+            "maximum": 0.015
+          },
+          "mass_multiplier": {
+            "minimum": 0.96,
+            "maximum": 1.04
+          },
+          "price_multiplier": {
+            "minimum": 0.96,
+            "maximum": 1.04
+          }
+        }
+      },
+      "baseline_visible_trait_ids": [
+        "pale_lunar_bloom"
+      ],
+      "observations": [
+        {
+          "id": "dry_brittle_petals",
+          "text": "The pale petals feel light and brittle."
+        },
+        {
+          "id": "even_pale_blooms",
+          "text": "The blooms are evenly sized and carefully sorted."
+        },
+        {
+          "id": "marsh_dark_edges",
+          "text": "The petal edges are darkened by marsh moisture."
+        },
+        {
+          "id": "mixed_bloom_sizes",
+          "text": "Large and small blooms are mixed together."
+        },
+        {
+          "id": "pale_lunar_bloom",
+          "text": "The petals have a faint pearl sheen."
+        },
+        {
+          "id": "twine_tied_bundle",
+          "text": "The stems are tied in Old Marta's blue marsh twine."
+        },
+        {
+          "id": "wet_dark_petals",
+          "text": "The petals are unusually dark and cool to the touch."
+        }
+      ],
+      "commercial": {
+        "base_price": 14
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "id": "silver_moss",
+      "name": "Silver Moss",
+      "maturity": "concept",
+      "progression_tier": 1,
+      "lore": {
+        "short": "A metallic lichen whose silver threads carry catalytic resin and green mineral salts.",
+        "source_regions": [
+          "chalk_fens"
+        ]
+      },
+      "matrix": {
+        "id": "mineral_lichen_mesh",
+        "type": "mineral_moss",
+        "base_mass_g_range": {
+          "minimum": 7.0,
+          "maximum": 11.0
+        },
+        "solvent_accessibility": {
+          "water": 0.68,
+          "ethanol": 0.82,
+          "oil": 0.42
+        },
+        "base_extraction_rate_per_s": 0.0031,
+        "heat_softening_c": 52,
+        "heat_rupture_c": 96,
+        "debris_profile": "mineral"
+      },
+      "baseline_compounds": [
+        {
+          "compound_id": "argent_resin",
+          "amount_eu_range": {
+            "minimum": 0.7,
+            "maximum": 1.5
+          }
+        },
+        {
+          "compound_id": "verdant_salt",
+          "amount_eu_range": {
+            "minimum": 1.8,
+            "maximum": 3.4
+          }
+        }
+      ],
+      "baseline_moisture_fraction": {
+        "minimum": 0.18,
+        "maximum": 0.34
+      },
+      "forms": {
+        "whole": {
+          "extraction_rate_multiplier": 0.58,
+          "oxidation_rate_multiplier": 0.55,
+          "debris_multiplier": 0.65,
+          "storage_rate_multiplier": 0.7,
+          "volatile_retention_multiplier": 1.0
+        },
+        "dried": {
+          "extraction_rate_multiplier": 1.02,
+          "oxidation_rate_multiplier": 0.78,
+          "debris_multiplier": 1.0,
+          "storage_rate_multiplier": 0.4,
+          "volatile_retention_multiplier": 1.0
+        },
+        "crushed": {
+          "extraction_rate_multiplier": 1.62,
+          "oxidation_rate_multiplier": 1.42,
+          "debris_multiplier": 1.75,
+          "storage_rate_multiplier": 1.08,
+          "volatile_retention_multiplier": 1.0
+        }
+      },
+      "variation_profiles": {
+        "regions": {
+          "chalk_fens": {
+            "compound_multipliers": {
+              "verdant_salt": {
+                "minimum": 1.05,
+                "maximum": 1.18
+              }
+            },
+            "attribute_multipliers": {
+              "mineral_debris": {
+                "minimum": 1.08,
+                "maximum": 1.22
+              }
+            },
+            "visible_trait_ids": [
+              "chalk_dusted_threads"
+            ]
+          }
+        },
+        "seasons": {
+          "dry": {
+            "moisture_fraction_add": {
+              "minimum": -0.09,
+              "maximum": -0.04
+            },
+            "attribute_multipliers": {
+              "mineral_debris": {
+                "minimum": 1.1,
+                "maximum": 1.28
+              }
+            },
+            "visible_trait_ids": [
+              "powdery_mineral_crust"
+            ]
+          },
+          "rain": {
+            "moisture_fraction_add": {
+              "minimum": 0.07,
+              "maximum": 0.13
+            },
+            "compound_multipliers": {
+              "argent_resin": {
+                "minimum": 1.03,
+                "maximum": 1.1
+              }
+            },
+            "visible_trait_ids": [
+              "supple_silver_threads"
+            ]
+          }
+        },
+        "suppliers": {
+          "fen_collectors": {
+            "price_multiplier": {
+              "minimum": 0.95,
+              "maximum": 1.05
+            },
+            "visible_trait_ids": [
+              "reed_paper_packet"
+            ]
+          }
+        },
+        "grades": {
+          "apothecary": {
+            "compound_multipliers": {
+              "argent_resin": {
+                "minimum": 1.08,
+                "maximum": 1.18
+              }
+            },
+            "attribute_multipliers": {
+              "mineral_debris": {
+                "minimum": 0.55,
+                "maximum": 0.75
+              }
+            },
+            "price_multiplier": {
+              "minimum": 1.35,
+              "maximum": 1.55
+            },
+            "visible_trait_ids": [
+              "clean_bright_threads"
+            ]
+          },
+          "low": {
+            "compound_multipliers": {
+              "argent_resin": {
+                "minimum": 0.74,
+                "maximum": 0.9
+              },
+              "verdant_salt": {
+                "minimum": 0.92,
+                "maximum": 1.08
+              }
+            },
+            "attribute_multipliers": {
+              "mineral_debris": {
+                "minimum": 1.35,
+                "maximum": 1.65
+              }
+            },
+            "price_multiplier": {
+              "minimum": 0.62,
+              "maximum": 0.78
+            },
+            "visible_trait_ids": [
+              "heavy_grit"
+            ]
+          }
+        },
+        "lot_variation": {
+          "compound_multipliers": {
+            "argent_resin": {
+              "minimum": 0.94,
+              "maximum": 1.06
+            },
+            "verdant_salt": {
+              "minimum": 0.96,
+              "maximum": 1.04
+            }
+          },
+          "moisture_fraction_add": {
+            "minimum": -0.012,
+            "maximum": 0.012
+          },
+          "mass_multiplier": {
+            "minimum": 0.96,
+            "maximum": 1.04
+          },
+          "price_multiplier": {
+            "minimum": 0.96,
+            "maximum": 1.04
+          }
+        }
+      },
+      "baseline_visible_trait_ids": [
+        "silver_green_mesh"
+      ],
+      "observations": [
+        {
+          "id": "chalk_dusted_threads",
+          "text": "Chalky white dust clings between the threads."
+        },
+        {
+          "id": "clean_bright_threads",
+          "text": "The silver threads are bright and carefully cleaned."
+        },
+        {
+          "id": "heavy_grit",
+          "text": "The packet feels unusually heavy with loose grit."
+        },
+        {
+          "id": "powdery_mineral_crust",
+          "text": "A brittle mineral crust flakes from the moss."
+        },
+        {
+          "id": "reed_paper_packet",
+          "text": "The moss is folded into a Fen Collectors reed-paper packet."
+        },
+        {
+          "id": "silver_green_mesh",
+          "text": "Fine silver threads cross a muted green mesh."
+        },
+        {
+          "id": "supple_silver_threads",
+          "text": "The threads bend easily without shedding much grit."
+        }
+      ],
+      "commercial": {
+        "base_price": 12
+      }
+    }
+  ]
+}

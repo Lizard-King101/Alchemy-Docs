@@ -1,0 +1,146 @@
+{
+  "schema_version": "0.1.0",
+  "simulation": {
+    "ambient_temperature_c": 21,
+    "minimum_temperature_c": 2,
+    "maximum_temperature_c": 118,
+    "heat_rate_c_per_s": 1.5,
+    "cool_rate_c_per_s": 1.15,
+    "passive_temperature_rate": 0.055,
+    "reaction_rate_scale": 1.5,
+    "partition_rate": {
+      "none": 0.012,
+      "gentle": 0.12,
+      "vigorous": 0.34
+    },
+    "emulsion_gain": {
+      "none": 0.0,
+      "gentle": 0.7,
+      "vigorous": 1.4
+    },
+    "emulsion_decay_per_s": 0.005,
+    "solid_settle_per_s": 0.055,
+    "solid_resuspend_per_s": {
+      "gentle": 0.08,
+      "vigorous": 0.28
+    },
+    "event_log_limit": 220,
+    "history_seconds": 600,
+    "history_interval_s": 1,
+    "emulsion_target": {
+      "none": 0.0,
+      "gentle": 0.32,
+      "vigorous": 0.92
+    }
+  },
+  "focus_compound_ids": [
+    "somnine",
+    "somnalene",
+    "veiloside",
+    "veiline",
+    "emberic_acid",
+    "oneirite",
+    "umbrol",
+    "somnate",
+    "argent_resin",
+    "grey_resin",
+    "aetherol",
+    "aetherveil",
+    "lunal_salt",
+    "dreamglass",
+    "calx",
+    "calxate",
+    "saccharum"
+  ],
+  "compound_overrides": {
+    "somnine": {
+      "formula": "SmN",
+      "default_addition_phase": "polar"
+    },
+    "somnalene": {
+      "formula": "SmL",
+      "default_addition_phase": "polar"
+    },
+    "veiloside": {
+      "formula": "Vei-G",
+      "default_addition_phase": "polar"
+    },
+    "veiline": {
+      "formula": "Vei",
+      "default_addition_phase": "polar"
+    },
+    "emberic_acid": {
+      "formula": "EmA",
+      "default_addition_phase": "polar"
+    },
+    "oneirite": {
+      "formula": "OnR",
+      "default_addition_phase": "polar"
+    },
+    "umbrol": {
+      "formula": "UmB",
+      "default_addition_phase": "polar"
+    },
+    "somnate": {
+      "formula": "Sm-E",
+      "default_addition_phase": "polar"
+    },
+    "argent_resin": {
+      "formula": "AgR",
+      "default_addition_phase": "auto"
+    },
+    "grey_resin": {
+      "formula": "AgX",
+      "default_addition_phase": "solid"
+    },
+    "aetherol": {
+      "formula": "AeO",
+      "default_addition_phase": "oil"
+    },
+    "aetherveil": {
+      "formula": "AeV",
+      "default_addition_phase": "oil"
+    },
+    "lunal_salt": {
+      "formula": "LuS",
+      "default_addition_phase": "polar",
+      "ethanol_antisolvent_strength": 1.6
+    },
+    "dreamglass": {
+      "formula": "DrG",
+      "default_addition_phase": "solid",
+      "redissolution_mode": "reaction_only"
+    },
+    "calx": {
+      "formula": "CaX",
+      "default_addition_phase": "polar"
+    },
+    "calxate": {
+      "formula": "CaE",
+      "default_addition_phase": "polar"
+    },
+    "saccharum": {
+      "formula": "Sac",
+      "default_addition_phase": "polar"
+    }
+  },
+  "evaporation": {
+    "apparatus_return_fraction": {
+      "open": 0.0,
+      "covered": 0.78,
+      "reflux": 0.985,
+      "distillation": 0.0
+    },
+    "apparatus_oxygen_exposure": {
+      "open": 1.0,
+      "covered": 0.35,
+      "reflux": 0.14,
+      "distillation": 0.24
+    },
+    "water_rate_scale": 0.006,
+    "ethanol_rate_scale": 0.01,
+    "oil_rate_scale": 3e-05,
+    "distillation_rate_multiplier": 1.85,
+    "volatile_compound_rate_scale": 0.012
+  }
+}

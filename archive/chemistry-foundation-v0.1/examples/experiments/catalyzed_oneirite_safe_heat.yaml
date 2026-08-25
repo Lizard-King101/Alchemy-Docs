@@ -1,0 +1,36 @@
+schema_version: 0.1.0
+id: catalyzed_oneirite_safe_heat
+name: Catalyzed Oneirite at Safe Heat
+chemistry_data_version: 0.1.0
+seed: 117
+description: >-
+  Verifies that Argent Resin permits meaningful Oneirite formation near 65 C
+  while preserving most Somnine and avoiding severe veil degradation.
+initial_state:
+  vessel:
+    id: main_flask
+    capacity_ml: 250
+    temperature_c: 22
+    mode: covered
+    solvents_ml:
+      water: 70
+      ethanol: 30
+      carrier_oil: 0
+    compounds_eu:
+      veiline: 8
+      emberic_acid: 7
+      argent_resin: 1
+      somnine: 8
+steps:
+  - set_target_temperature_c: 65
+  - set_mixing_intensity: 0.45
+  - wait_seconds: 120
+  - set_mixing_intensity: 0
+  - set_target_temperature_c: 22
+  - wait_seconds: 30
+assertions:
+  - compound_minimum_eu: { compound_id: oneirite, amount: 3.0 }
+  - compound_minimum_eu: { compound_id: somnine, amount: 6.0 }
+  - compound_maximum_eu: { compound_id: somnalene, amount: 1.0 }
+  - inventory_reconciles: { tolerance: 0.000001 }
+tags: [dream_sleep, catalysis, safe_heat, regression]

@@ -1,0 +1,41 @@
+contract_version: 0.1.0
+schema_version: 0.2.0
+units:
+  time: simulated_seconds
+  temperature: celsius
+  liquid_volume: milliliters
+  compound_amount: equivalent_units
+  concentration: equivalent_units_per_milliliter
+  acidity_index: pseudo_ph_0_to_14
+simulation:
+  fixed_dt_seconds: 0.1
+  zero_epsilon: 1.0e-09
+  inventory_audit_tolerance: 1.0e-06
+  deterministic: true
+  default_random_seed: 1
+phase_defaults:
+  resting_contact_factor: 0.04
+  gentle_mix_contact_factor: 0.45
+  vigorous_mix_contact_factor: 1.0
+  funnel_clean_emulsion_threshold: 0.15
+  funnel_blocked_emulsion_threshold: 0.7
+apparatus_defaults:
+  open_vapor_escape_fraction: 1.0
+  covered_vapor_return_fraction: 0.8
+  reflux_vapor_return_fraction: 0.98
+  distillation_condenser_capture_fraction: 0.92
+crystallization_defaults:
+  saturation_ratio: 1.0
+  seeded_nucleation_ratio: 1.02
+  spontaneous_nucleation_ratio: 1.18
+maturity_statuses:
+- concept
+- connected
+- simulated
+- tuned
+- validated
+codex_version: 0.2.0
+ingredient_schema_version: 0.1.0
+lot_generator_version: 0.1.0
+save_schema_version: 0.1.0
+offline_step_policy_version: 0.1.0

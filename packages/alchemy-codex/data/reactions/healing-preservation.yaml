@@ -1,0 +1,331 @@
+schema_version: 0.2.0
+reactions:
+- schema_version: 0.2.0
+  id: hydrolyze_vitae_glycoside
+  name: Vitae Glycoside Hydrolysis
+  kind: hydrolysis
+  maturity: connected
+  branch_id: healing_preservation
+  description: Water-assisted heat releases restorative Vitaene and Saccharum.
+  reactants:
+  - compound_id: vitae_glycoside
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: vitaene
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: saccharum
+    coefficient: 0.5
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 54
+      optimum: 69
+      shape: bell
+      maximum: 82
+    water_fraction:
+      minimum: 0.45
+      optimum: 0.78
+    acidity_index:
+      minimum: 3.5
+      maximum: 7.0
+      optimum: 5.5
+  kinetics:
+    base_rate: 0.01
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The muted green extraction brightens to emerald.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: form_vitacline
+  name: Vitacline Stabilization
+  kind: complexation
+  maturity: connected
+  branch_id: healing_preservation
+  description: Cool Vitaene binds Azure Salt into a storage-stable blue-green complex.
+  reactants:
+  - compound_id: vitaene
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: azure_salt
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: vitacline
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 5
+      optimum: 24
+      shape: bell
+      maximum: 38
+    water_fraction:
+      minimum: 0.4
+  kinetics:
+    base_rate: 0.007
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Emerald green softens toward a clear teal.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - ice_bath
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: release_vitaene_from_vitacline
+  name: Vitacline Release
+  kind: decomposition
+  maturity: connected
+  branch_id: healing_preservation
+  description: Warm mild acidity separates Vitacline back into Vitaene and Azure Salt.
+  reactants:
+  - compound_id: vitacline
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: vitaene
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: azure_salt
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 42
+      optimum: 60
+      shape: bell
+      maximum: 78
+    acidity_index:
+      minimum: 3.0
+      maximum: 6.0
+      optimum: 4.5
+  kinetics:
+    base_rate: 0.006
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The teal complex shifts back toward vivid green.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: form_viteryl_ester
+  name: Viteryl Esterification
+  kind: esterification
+  maturity: connected
+  branch_id: healing_preservation
+  description: Vitaene binds Oleic Resin at the oil-polar interface to create slow-delivery Viteryl Ester.
+  reactants:
+  - compound_id: vitaene
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: oleic_resin
+    coefficient: 1
+    phase: oil
+    state: dissolved
+  products:
+  - compound_id: viteryl_ester
+    coefficient: 1
+    phase: oil
+    state: dissolved
+  locus: interface
+  conditions:
+    temperature_c:
+      minimum: 50
+      optimum: 63
+      shape: bell
+      maximum: 74
+    water_fraction:
+      maximum: 0.55
+    oil_fraction:
+      minimum: 0.15
+    contact_factor:
+      minimum: 0.28
+    mixing_intensity:
+      minimum: 0.2
+  kinetics:
+    base_rate: 0.0055
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The emerald healing color migrates into the golden oil layer.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - separatory_funnel
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+  catalysts:
+  - compound_id: thornic_acid
+    rate_multiplier: 2.1
+    consumed: false
+    required_phase: polar
+    minimum_amount_eu: 0.03
+  - compound_id: brume_resin
+    rate_multiplier: 2.8
+    consumed: false
+    required_phase: interface
+    minimum_amount_eu: 0.04
+- schema_version: 0.2.0
+  id: hydrolyze_viteryl_ester
+  name: Viteryl Ester Hydrolysis
+  kind: hydrolysis
+  maturity: connected
+  branch_id: healing_preservation
+  description: Water and Calx split Viteryl Ester back into Vitaene and Oleic Resin.
+  reactants:
+  - compound_id: viteryl_ester
+    coefficient: 1
+    phase: oil
+    state: dissolved
+  products:
+  - compound_id: vitaene
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: oleic_resin
+    coefficient: 1
+    phase: oil
+    state: dissolved
+  locus: interface
+  conditions:
+    temperature_c:
+      minimum: 35
+      optimum: 52
+      shape: bell
+      maximum: 68
+    water_fraction:
+      minimum: 0.45
+    contact_factor:
+      minimum: 0.3
+  kinetics:
+    base_rate: 0.0045
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Green color leaks from the oil layer back into the polar liquid.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - separatory_funnel
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+  catalysts:
+  - compound_id: calx
+    rate_multiplier: 3.0
+    consumed: false
+    required_phase: polar
+    minimum_amount_eu: 0.05
+- schema_version: 0.2.0
+  id: scorch_vitaene
+  name: Vitaene Scorching
+  kind: decomposition
+  maturity: connected
+  branch_id: healing_preservation
+  description: Excess heat destroys Vitaene and leaves Bitter Ash.
+  reactants:
+  - compound_id: vitaene
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  products:
+  - compound_id: bitter_ash
+    coefficient: 1
+    phase: solid
+    state: suspended
+  locus: any_liquid
+  conditions:
+    temperature_c:
+      minimum: 90
+      optimum: 108
+      shape: ramp
+  kinetics:
+    base_rate: 0.01
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Emerald color collapses into murky brown particulate.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: char_oleic_resin
+  name: Oleic Resin Charring
+  kind: decomposition
+  maturity: connected
+  branch_id: healing_preservation
+  description: Extreme heat chars Oleic Resin into opaque Resin Tar.
+  reactants:
+  - compound_id: oleic_resin
+    coefficient: 1
+    phase: oil
+    state: dissolved
+  products:
+  - compound_id: resin_tar
+    coefficient: 1
+    phase: solid
+    state: suspended
+  locus: oil
+  conditions:
+    temperature_c:
+      minimum: 118
+      optimum: 138
+      shape: ramp
+    oxygen_exposure:
+      minimum: 0.15
+  kinetics:
+    base_rate: 0.007
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Golden oil produces dark tarry clumps.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.

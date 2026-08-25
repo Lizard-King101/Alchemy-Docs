@@ -1,0 +1,29 @@
+schema_version: 0.1.0
+id: somnine_denaturation
+name: Somnine Denaturation
+kind: decomposition
+maturity: connected
+description: Excessive heat quietly converts useful Somnine into weak and nauseating Somnalene.
+reactants:
+  - { compound_id: somnine, coefficient: 1.0, phase: either_liquid, state: dissolved }
+products:
+  - { compound_id: somnalene, coefficient: 1.0, phase: either_liquid, state: dissolved }
+locus: any_liquid
+conditions:
+  temperature_c:
+    minimum: 72
+    optimum: 95
+    shape: ramp
+kinetics:
+  base_rate: 0.008
+  concentration_model: first_order
+reversible:
+  enabled: false
+presentation:
+  observation_threshold_eu: 0.20
+  observation: The pale blue tint appears only slightly duller.
+  intentionally_subtle: true
+progression:
+  minimum_tier: 1
+  required_apparatus_ids: [precision_burner]
+  design_role: Canonical silent thermal failure.

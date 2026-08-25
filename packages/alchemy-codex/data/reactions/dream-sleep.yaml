@@ -1,0 +1,510 @@
+schema_version: 0.2.0
+reactions:
+- schema_version: 0.2.0
+  id: hydrolyze_veiloside
+  name: Veiloside Hydrolysis
+  kind: hydrolysis
+  maturity: connected
+  branch_id: dream_sleep
+  description: Water-assisted heat releases Veiline and Saccharum from Veiloside.
+  reactants:
+  - compound_id: veiloside
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: veiline
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: saccharum
+    coefficient: 0.55
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 48
+      optimum: 64
+      shape: bell
+      maximum: 78
+    water_fraction:
+      minimum: 0.35
+      optimum: 0.7
+    acidity_index:
+      minimum: 3.5
+      maximum: 7.5
+      optimum: 5.5
+  kinetics:
+    base_rate: 0.01
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The golden extraction drifts toward violet as Veiline appears.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: denature_somnine
+  name: Somnine Denaturation
+  kind: decomposition
+  maturity: connected
+  branch_id: dream_sleep
+  description: Excess heat quietly converts Somnine into weak, nauseating Somnalene.
+  reactants:
+  - compound_id: somnine
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  products:
+  - compound_id: somnalene
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  locus: any_liquid
+  conditions:
+    temperature_c:
+      minimum: 72
+      optimum: 95
+      shape: ramp
+  kinetics:
+    base_rate: 0.008
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The pale blue tint becomes only slightly duller.
+    intentionally_subtle: true
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: form_somnate
+  name: Somnate Formation
+  kind: salt_formation
+  maturity: connected
+  branch_id: dream_sleep
+  description: Somnine captures Emberic Acid to form the faster, water-favoring Somnate salt.
+  reactants:
+  - compound_id: somnine
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: emberic_acid
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: somnate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 20
+      optimum: 45
+      shape: bell
+      maximum: 72
+    water_fraction:
+      minimum: 0.25
+    acidity_index:
+      minimum: 3.0
+      maximum: 6.5
+      optimum: 4.8
+  kinetics:
+    base_rate: 0.011
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The blue tone warms slightly without a dramatic color change.
+    intentionally_subtle: true
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: liberate_somnine
+  name: Somnine Liberation
+  kind: neutralization
+  maturity: connected
+  branch_id: dream_sleep
+  description: Calx consumes the acid portion of Somnate, restoring free Somnine and producing Calxate.
+  reactants:
+  - compound_id: somnate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: calx
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: somnine
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: calxate
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 15
+      optimum: 35
+      shape: bell
+      maximum: 65
+    acidity_index:
+      minimum: 6.5
+      maximum: 11.5
+      optimum: 8.5
+  kinetics:
+    base_rate: 0.012
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Off-white salt begins to accumulate as the sedative returns to its free form.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: form_oneirite
+  name: Oneirite Formation
+  kind: synthesis
+  maturity: connected
+  branch_id: dream_sleep
+  description: Veiline and Emberic Acid combine into vivid lucid-dream compound Oneirite.
+  reactants:
+  - compound_id: veiline
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: emberic_acid
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: oneirite
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 48
+      optimum: 66
+      shape: bell
+      maximum: 88
+    water_fraction:
+      minimum: 0.1
+    acidity_index:
+      minimum: 3.5
+      maximum: 6.5
+      optimum: 5.0
+  kinetics:
+    base_rate: 0.014
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The mixture develops a brilliant saturated violet hue.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+  catalysts:
+  - compound_id: argent_resin
+    rate_multiplier: 4.5
+    consumed: false
+    required_phase: polar
+    minimum_amount_eu: 0.05
+- schema_version: 0.2.0
+  id: form_dreamglass
+  name: Dreamglass Complexation
+  kind: complexation
+  maturity: connected
+  branch_id: dream_sleep
+  description: Cool Oneirite binds Lunal Salt into suspended Dreamglass crystals.
+  reactants:
+  - compound_id: oneirite
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: lunal_salt
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: dreamglass
+    coefficient: 1
+    phase: solid
+    state: suspended
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: -5
+      optimum: 18
+      shape: bell
+      maximum: 35
+    water_fraction:
+      minimum: 0.35
+    ethanol_fraction:
+      maximum: 0.7
+  kinetics:
+    base_rate: 0.007
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The violet liquid clouds, then sheds dark violet crystals.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - ice_bath
+    - crystallization_dish
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: dissolve_dreamglass
+  name: Dreamglass Dissolution
+  kind: decomposition
+  maturity: connected
+  branch_id: dream_sleep
+  description: Warm spirit-rich liquid separates Dreamglass back into Oneirite and Lunal Salt.
+  reactants:
+  - compound_id: dreamglass
+    coefficient: 1
+    phase: solid
+    state: any
+  products:
+  - compound_id: oneirite
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: lunal_salt
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: solid_liquid
+  conditions:
+    temperature_c:
+      minimum: 38
+      optimum: 55
+      shape: bell
+      maximum: 78
+    ethanol_fraction:
+      minimum: 0.4
+      optimum: 0.7
+  kinetics:
+    base_rate: 0.009
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Violet crystals shrink while color returns to the liquid.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 2
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: form_aetherveil
+  name: Aetherveil Interface Synthesis
+  kind: synthesis
+  maturity: connected
+  branch_id: dream_sleep
+  description: Veiline and Aetherol react across the oil-polar interface to create oil-favoring Aetherveil.
+  reactants:
+  - compound_id: veiline
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  - compound_id: aetherol
+    coefficient: 1
+    phase: oil
+    state: dissolved
+  products:
+  - compound_id: aetherveil
+    coefficient: 1
+    phase: oil
+    state: dissolved
+  locus: interface
+  conditions:
+    temperature_c:
+      minimum: 35
+      optimum: 49
+      shape: bell
+      maximum: 65
+    oil_fraction:
+      minimum: 0.1
+    contact_factor:
+      minimum: 0.25
+      optimum: 0.85
+    mixing_intensity:
+      minimum: 0.18
+  kinetics:
+    base_rate: 0.006
+    concentration_model: mass_action
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: A violet-cyan iridescent band grows inside the mixed oil layer.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - separatory_funnel
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+  catalysts:
+  - compound_id: argent_resin
+    rate_multiplier: 2.8
+    consumed: false
+    required_phase: interface
+    minimum_amount_eu: 0.05
+  - compound_id: brume_resin
+    rate_multiplier: 3.4
+    consumed: false
+    required_phase: interface
+    minimum_amount_eu: 0.05
+- schema_version: 0.2.0
+  id: break_aetherveil
+  name: Aetherveil Breakdown
+  kind: decomposition
+  maturity: connected
+  branch_id: dream_sleep
+  description: Heat and air collapse Aetherveil into Umbrol while releasing volatile Aetherol.
+  reactants:
+  - compound_id: aetherveil
+    coefficient: 1
+    phase: oil
+    state: dissolved
+  products:
+  - compound_id: umbrol
+    coefficient: 0.75
+    phase: oil
+    state: dissolved
+  - compound_id: aetherol
+    coefficient: 0.25
+    phase: vapor
+    state: any
+  locus: oil
+  conditions:
+    temperature_c:
+      minimum: 68
+      optimum: 88
+      shape: ramp
+    oxygen_exposure:
+      minimum: 0.2
+  kinetics:
+    base_rate: 0.01
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: The iridescent oil darkens while its cyan aroma escapes.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 3
+    required_apparatus_ids:
+    - field_analyzer
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: degrade_veiline
+  name: Veiline Thermal Breakdown
+  kind: decomposition
+  maturity: connected
+  branch_id: dream_sleep
+  description: Excess heat converts Veiline into dark, confusing Umbrol.
+  reactants:
+  - compound_id: veiline
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  products:
+  - compound_id: umbrol
+    coefficient: 1
+    phase: either_liquid
+    state: dissolved
+  locus: any_liquid
+  conditions:
+    temperature_c:
+      minimum: 86
+      optimum: 103
+      shape: ramp
+  kinetics:
+    base_rate: 0.009
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Violet deepens toward opaque indigo.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.
+- schema_version: 0.2.0
+  id: degrade_oneirite
+  name: Oneirite Thermal Breakdown
+  kind: decomposition
+  maturity: connected
+  branch_id: dream_sleep
+  description: Oneirite loses lucidity and becomes Umbrol above its safe window.
+  reactants:
+  - compound_id: oneirite
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  products:
+  - compound_id: umbrol
+    coefficient: 1
+    phase: polar
+    state: dissolved
+  locus: polar
+  conditions:
+    temperature_c:
+      minimum: 82
+      optimum: 100
+      shape: ramp
+  kinetics:
+    base_rate: 0.01
+    concentration_model: first_order
+  reversible:
+    enabled: false
+  presentation:
+    observation_threshold_eu: 0.04
+    observation: Brilliant violet dulls into dark indigo.
+    intentionally_subtle: false
+  progression:
+    minimum_tier: 1
+    required_apparatus_ids:
+    - precision_burner
+    design_role: Connected topology value; kinetics remain provisional until branch simulation.

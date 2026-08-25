@@ -1,0 +1,113 @@
+ingredients:
+- schema_version: 0.1.0
+  id: emberroot
+  name: Emberroot
+  maturity: concept
+  progression_tier: 1
+  lore:
+    short: A rust-red woody root prized for warming acids and quick bright stimulation.
+    source_regions:
+    - ashvale
+  matrix:
+    id: resinous_wood
+    type: woody_root
+    base_mass_g_range: {minimum: 12.0, maximum: 18.0}
+    solvent_accessibility: {water: 0.56, ethanol: 0.94, oil: 0.38}
+    base_extraction_rate_per_s: 0.0025
+    heat_softening_c: 58
+    heat_rupture_c: 88
+    debris_profile: fibrous
+  baseline_compounds:
+  - compound_id: emberic_acid
+    amount_eu_range: {minimum: 4.2, maximum: 6.2}
+  - compound_id: vigilene
+    amount_eu_range: {minimum: 1.8, maximum: 3.2}
+  - compound_id: pyrrhol
+    amount_eu_range: {minimum: 0.7, maximum: 1.5}
+  baseline_moisture_fraction: {minimum: 0.28, maximum: 0.44}
+  forms:
+    whole:
+      extraction_rate_multiplier: 0.48
+      oxidation_rate_multiplier: 0.60
+      debris_multiplier: 0.45
+      storage_rate_multiplier: 0.75
+      volatile_retention_multiplier: 1.0
+    dried:
+      extraction_rate_multiplier: 0.92
+      oxidation_rate_multiplier: 0.82
+      debris_multiplier: 0.80
+      storage_rate_multiplier: 0.42
+      volatile_retention_multiplier: 0.84
+    crushed:
+      extraction_rate_multiplier: 1.85
+      oxidation_rate_multiplier: 1.35
+      debris_multiplier: 1.55
+      storage_rate_multiplier: 1.10
+      volatile_retention_multiplier: 0.91
+  variation_profiles:
+    regions:
+      ashvale:
+        compound_multipliers:
+          emberic_acid: {minimum: 1.04, maximum: 1.14}
+        visible_trait_ids: [ash_streaked_skin]
+    seasons:
+      harvest:
+        compound_multipliers:
+          vigilene: {minimum: 1.04, maximum: 1.12}
+          pyrrhol: {minimum: 1.06, maximum: 1.18}
+        moisture_fraction_add: {minimum: 0.02, maximum: 0.06}
+        visible_trait_ids: [sharp_warm_aroma]
+      dormant:
+        compound_multipliers:
+          emberic_acid: {minimum: 1.05, maximum: 1.12}
+          pyrrhol: {minimum: 0.82, maximum: 0.94}
+        moisture_fraction_add: {minimum: -0.08, maximum: -0.03}
+        visible_trait_ids: [dense_dull_root]
+    suppliers:
+      redbank_cooperative:
+        price_multiplier: {minimum: 0.94, maximum: 1.02}
+        visible_trait_ids: [redbank_stamp]
+    grades:
+      common:
+        compound_multipliers:
+          emberic_acid: {minimum: 0.95, maximum: 1.03}
+        price_multiplier: {minimum: 0.88, maximum: 1.00}
+        visible_trait_ids: [rough_cut_ends]
+      resin_rich:
+        compound_multipliers:
+          vigilene: {minimum: 1.10, maximum: 1.22}
+          pyrrhol: {minimum: 1.12, maximum: 1.28}
+        price_multiplier: {minimum: 1.28, maximum: 1.48}
+        visible_trait_ids: [glossy_resin_veins]
+    lot_variation:
+      compound_multipliers:
+        emberic_acid: {minimum: 0.96, maximum: 1.04}
+        vigilene: {minimum: 0.95, maximum: 1.05}
+        pyrrhol: {minimum: 0.94, maximum: 1.06}
+      moisture_fraction_add: {minimum: -0.015, maximum: 0.015}
+      mass_multiplier: {minimum: 0.95, maximum: 1.05}
+      price_multiplier: {minimum: 0.96, maximum: 1.04}
+  baseline_visible_trait_ids: [rust_red_root]
+  observations:
+  - {id: rust_red_root, text: The cut root is a deep rust red.}
+  - {id: ash_streaked_skin, text: Pale ash streaks run along the outer skin.}
+  - {id: sharp_warm_aroma, text: A sharp warming aroma escapes from a fresh cut.}
+  - {id: dense_dull_root, text: The root feels dense and gives off little aroma.}
+  - {id: redbank_stamp, text: The wrapping carries the Redbank cooperative stamp.}
+  - {id: rough_cut_ends, text: The cut ends are rough and uneven.}
+  - {id: glossy_resin_veins, text: Glossy amber veins show through the cut surface.}
+  authoring_notes:
+    intended_route: Use spirit extraction and controlled heat to recover acid and stimulant branches without losing Pyrrhol.
+    fair_trap: Open heat drives off useful Pyrrhol while concentrating Emberic Acid enough to redirect later chemistry.
+    clues:
+    - Aroma fades as volatile Pyrrhol leaves.
+    - Falling volume signals increasing acid concentration.
+    alternate_products:
+    - Warming tincture
+    - Stimulant salt feedstock
+    - Distilled volatile fraction
+    trap_solutions:
+    - Use covered heat or reflux to retain volatiles.
+    - Collect an early volatile fraction before concentrating the acid extract.
+  commercial:
+    base_price: 16

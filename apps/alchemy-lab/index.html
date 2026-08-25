@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alchemy Lab V2 — Codex Chemistry Sandbox</title>
+  <meta name="description" content="A data-driven fictional chemistry sandbox powered by the Alchemy Codex.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-mark">⚗</div>
+      <div>
+        <h1>Alchemy Lab <span>V2</span></h1>
+        <p>Codex-driven physical chemistry sandbox</p>
+      </div>
+    </div>
+
+    <div class="topbar-badges" aria-label="Build information">
+      <span class="badge" id="codex-badge">Codex</span>
+      <span class="badge" id="topology-badge">40 compounds · 36 reactions</span>
+      <span class="badge badge-live" id="audit-badge">Matter balanced</span>
+    </div>
+
+    <div class="simulation-controls">
+      <div class="sim-clock" title="Simulation time">
+        <span class="label">SIM</span>
+        <strong id="sim-time">00:00</strong>
+      </div>
+      <button class="button button-primary" id="pause-button" type="button">Run</button>
+      <div class="segmented compact" id="speed-controls" aria-label="Simulation speed">
+        <button type="button" data-speed="1" class="active">1×</button>
+        <button type="button" data-speed="5">5×</button>
+        <button type="button" data-speed="20">20×</button>
+      </div>
+      <div class="segmented compact step-controls" id="step-controls" aria-label="Advance simulation while paused">
+        <button type="button" data-step="1" title="Advance one simulated second">+1s</button>
+        <button type="button" data-step="10" title="Advance ten simulated seconds">+10s</button>
+        <button type="button" data-step="60" title="Advance one simulated minute">+60s</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-grid">
+    <aside class="panel controls-panel">
+      <section class="panel-section protocol-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Protocol</span>
+            <h2>Experiment setup</h2>
+          </div>
+          <button class="icon-button" id="reset-button" type="button" title="Reload selected protocol">↻</button>
+        </div>
+        <label class="field-label" for="protocol-select">Canonical experiment</label>
+        <select id="protocol-select" class="select"></select>
+        <div class="protocol-card">
+          <strong id="protocol-name">Blank Lab</strong>
+          <p id="protocol-summary"></p>
+          <div class="goal"><span>Goal</span><p id="protocol-goal"></p></div>
+        </div>
+      </section>
+
+      <details class="control-group" open>
+        <summary>
+          <span><b>1</b> Solvents</span>
+          <small>Water · Spirit · Oil</small>
+        </summary>
+        <div class="details-body">
+          <label class="field-label" for="solvent-product">Solvent product</label>
+          <select id="solvent-product" class="select"></select>
+          <p class="field-help" id="solvent-description"></p>
+          <div class="inline-fields">
+            <label>
+              <span>Volume</span>
+              <input id="solvent-volume" type="number" min="1" max="250" step="1" value="20">
+            </label>
+            <button class="button" id="add-solvent" type="button">Add mL</button>
+          </div>
+          <div class="quick-add-row" aria-label="Quick solvent volumes">
+            <button type="button" data-solvent-volume="10">+10</button>
+            <button type="button" data-solvent-volume="25">+25</button>
+            <button type="button" data-solvent-volume="50">+50</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="control-group" open>
+        <summary>
+          <span><b>2</b> Reagents</span>
+          <small>Controlled materials</small>
+        </summary>
+        <div class="details-body">
+          <label class="field-label" for="compound-select">Compound</label>
+          <select id="compound-select" class="select"></select>
+          <div class="compound-preview" id="compound-preview"></div>
+          <div class="inline-fields three">
+            <label>
+              <span>Amount</span>
+              <input id="compound-amount" type="number" min="0.05" max="100" step="0.25" value="2">
+            </label>
+            <label>
+              <span>Phase</span>
+              <select id="compound-phase" class="select compact-select">
+                <option value="auto">Auto</option>
+                <option value="polar">Polar</option>
+                <option value="oil">Oil</option>
+                <option value="solid">Solid</option>
+              </select>
+            </label>
+            <button class="button" id="add-compound" type="button">Add EU</button>
+          </div>
+          <div class="subheading-row"><span>Reference mixtures</span></div>
+          <div class="mixture-list" id="mixture-list"></div>
+        </div>
+      </details>
+
+      <details class="control-group" open>
+        <summary>
+          <span><b>3</b> Apparatus</span>
+          <small>Vapor routing</small>
+        </summary>
+        <div class="details-body">
+          <div class="segmented apparatus-controls" id="apparatus-controls">
+            <button type="button" data-apparatus="open">Open</button>
+            <button type="button" data-apparatus="covered">Covered</button>
+            <button type="button" data-apparatus="reflux">Reflux</button>
+            <button type="button" data-apparatus="distillation">Distill</button>
+          </div>
+          <div class="inline-fields">
+            <label>
+              <span>Distillation receiver</span>
+              <select id="distill-target" class="select compact-select">
+                <option value="receiver_a">Receiver A</option>
+                <option value="receiver_b">Receiver B</option>
+                <option value="main">Main Vessel</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <details class="control-group" open>
+        <summary>
+          <span><b>4</b> Processing</span>
+          <small>Heat · Mix · Isolate</small>
+        </summary>
+        <div class="details-body">
+          <div class="temperature-control">
+            <div class="temperature-readout">
+              <span>Target temperature</span>
+              <strong><span id="target-temp-value">21</span>°C</strong>
+            </div>
+            <input id="target-temperature" type="range" min="2" max="118" step="1" value="21">
+            <div class="temperature-presets">
+              <button type="button" data-temperature="5">Ice 5°</button>
+              <button type="button" data-temperature="21">Ambient</button>
+              <button type="button" data-temperature="65">Gentle 65°</button>
+              <button type="button" data-temperature="98">Boil 98°</button>
+            </div>
+          </div>
+
+          <label class="field-label">Mixing</label>
+          <div class="segmented" id="mixing-controls">
+            <button type="button" data-mixing="none">Still</button>
+            <button type="button" data-mixing="gentle">Gentle</button>
+            <button type="button" data-mixing="vigorous">Vigorous</button>
+          </div>
+
+          <div class="process-grid">
+            <button class="button" id="settle-button" type="button"><span>⌛</span> Settle</button>
+            <button class="button" id="seed-button" type="button"><span>✦</span> Seed crystals</button>
+            <button class="button" id="filter-button" type="button"><span>▽</span> Filter solids</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="control-group">
+        <summary>
+          <span><b>5</b> Layer transfer</span>
+          <small>Separatory funnel</small>
+        </summary>
+        <div class="details-body">
+          <label class="field-label" for="separation-target">Transfer into</label>
+          <select id="separation-target" class="select">
+            <option value="receiver_a">Receiver A</option>
+            <option value="receiver_b">Receiver B</option>
+            <option value="main">Main Vessel</option>
+          </select>
+          <div class="separation-quality" id="separation-quality"></div>
+          <div class="process-grid two">
+            <button class="button" id="transfer-polar" type="button">Drain polar</button>
+            <button class="button" id="transfer-oil" type="button">Decant oil</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="panel-footer-actions">
+        <a class="button button-ghost link-button" href="codex-snapshot/reaction-map.html" target="_blank" rel="noopener">Open reaction map</a>
+        <button class="button button-ghost" id="export-button" type="button">Export state JSON</button>
+      </div>
+    </aside>
+
+    <section class="workbench-panel">
+      <div class="vessel-tabs" id="vessel-tabs">
+        <button type="button" data-vessel="main" class="active"><span>Main Vessel</span><small id="tab-main-volume">0 mL</small></button>
+        <button type="button" data-vessel="receiver_a"><span>Receiver A</span><small id="tab-a-volume">0 mL</small></button>
+        <button type="button" data-vessel="receiver_b"><span>Receiver B</span><small id="tab-b-volume">0 mL</small></button>
+      </div>
+
+      <div class="workbench-stage">
+        <div class="apparatus-visual" id="apparatus-visual" aria-hidden="true">
+          <div class="condenser-column"></div>
+          <div class="condenser-arm"></div>
+          <div class="vapor-puff one"></div>
+          <div class="vapor-puff two"></div>
+        </div>
+
+        <div class="vessel-wrap">
+          <div class="vessel-label">
+            <span id="selected-vessel-name">Main Vessel</span>
+            <small id="apparatus-label">Open vessel</small>
+          </div>
+          <div class="flask" id="flask">
+            <div class="flask-neck"></div>
+            <div class="flask-body">
+              <div class="liquid-layer polar-layer" id="polar-layer"></div>
+              <div class="liquid-layer oil-layer" id="oil-layer"></div>
+              <div class="emulsion-layer" id="emulsion-layer"></div>
+              <div class="cloud-layer" id="cloud-layer"></div>
+              <div class="crystal-field" id="crystal-field"></div>
+              <div class="settled-solids" id="settled-solids"></div>
+              <div class="bubble-field" id="bubble-field"></div>
+              <div class="flask-glare"></div>
+            </div>
+            <div class="heat-ring" id="heat-ring"></div>
+          </div>
+          <div class="temperature-pill" id="temperature-pill">21.0°C</div>
+        </div>
+
+        <div class="phase-legend">
+          <div><span class="swatch" id="polar-swatch"></span><b>Polar</b><small id="polar-volume">0 mL</small></div>
+          <div><span class="swatch" id="oil-swatch"></span><b>Oil</b><small id="oil-volume">0 mL</small></div>
+          <div><span class="swatch solid"></span><b>Solids</b><small id="solid-amount">0 EU</small></div>
+        </div>
+      </div>
+
+      <div class="live-strip">
+        <div class="live-metric"><span>Water / spirit</span><strong id="polar-ratio">—</strong></div>
+        <div class="live-metric"><span>Acidity index</span><strong id="live-ph">7.00</strong></div>
+        <div class="live-metric"><span>Interface contact</span><strong id="live-contact">0%</strong></div>
+        <div class="live-metric"><span>Emulsion</span><strong id="live-emulsion">0%</strong></div>
+        <div class="live-metric"><span>Active reactions</span><strong id="active-count">0</strong></div>
+      </div>
+
+      <div class="current-reactions" id="current-reactions"></div>
+
+      <section class="event-console">
+        <div class="console-heading">
+          <div><span class="eyebrow">Observations</span><h2>Reaction log</h2></div>
+          <span id="event-count">0 events</span>
+        </div>
+        <div class="event-list" id="event-list"></div>
+      </section>
+    </section>
+
+    <aside class="panel inspector-panel">
+      <div class="inspector-header">
+        <div><span class="eyebrow">Live analysis</span><h2>Under the flask</h2></div>
+        <span class="status-dot" id="status-dot" title="Matter audit status"></span>
+      </div>
+      <div class="tab-bar" id="inspector-tabs">
+        <button type="button" data-tab="overview" class="active">Overview</button>
+        <button type="button" data-tab="compounds">Compounds</button>
+        <button type="button" data-tab="reactions">Reactions</button>
+        <button type="button" data-tab="solids">Solids</button>
+        <button type="button" data-tab="audit">Audit</button>
+      </div>
+      <div class="inspector-content" id="inspector-content"></div>
+    </aside>
+  </main>
+
+  <section class="campaign-panel" aria-labelledby="campaign-title">
+    <div class="campaign-heading">
+      <div><span class="eyebrow">Persistent laboratory</span><h2 id="campaign-title">Ingredients, containers, and storage</h2></div>
+      <span class="campaign-status" id="campaign-status">Local campaign ready</span>
+    </div>
+    <div class="campaign-grid">
+      <article class="campaign-card ingredient-forge-card">
+        <div class="campaign-card-heading"><span class="campaign-step">A</span><div><h3>Ingredient lot</h3><p>Generate one stored, deterministic natural material.</p></div></div>
+        <label class="field-label" for="ingredient-select">Ingredient</label>
+        <select id="ingredient-select" class="select"></select>
+        <div class="campaign-fields two">
+          <label><span>Region</span><select id="ingredient-region" class="select compact-select"></select></label>
+          <label><span>Season</span><select id="ingredient-season" class="select compact-select"></select></label>
+          <label><span>Supplier</span><select id="ingredient-supplier" class="select compact-select"></select></label>
+          <label><span>Grade</span><select id="ingredient-grade" class="select compact-select"></select></label>
+        </div>
+        <div class="inline-fields">
+          <label><span>Lot seed</span><input id="ingredient-seed" type="number" step="1" value="482913"></label>
+          <button class="button" id="generate-lot" type="button">Generate lot</button>
+        </div>
+        <div class="lot-result empty" id="lot-result">Choose a source profile and generate a lot.</div>
+        <div class="campaign-actions three">
+          <button class="button" id="dry-portion" type="button" disabled>Dry</button>
+          <button class="button" id="crush-portion" type="button" disabled>Crush</button>
+          <button class="button button-primary" id="add-portion" type="button" disabled>Add to vessel</button>
+        </div>
+      </article>
+
+      <article class="campaign-card storage-card">
+        <div class="campaign-card-heading"><span class="campaign-step">B</span><div><h3>Container rack</h3><p>Bottle exact vessel state, label it, and choose storage.</p></div></div>
+        <div class="inline-fields">
+          <label><span>Preparation label</span><input id="bottle-label" type="text" maxlength="60" placeholder="Purple extract #1"></label>
+          <button class="button button-primary" id="bottle-vessel" type="button">Bottle selected vessel</button>
+        </div>
+        <div class="container-list" id="container-list"></div>
+        <div class="sampling-box">
+          <strong>Partial sample</strong>
+          <div class="campaign-fields two">
+            <label><span>Source</span><select id="sample-source" class="select compact-select"></select></label>
+            <label><span>Clean destination</span><select id="sample-destination" class="select compact-select"></select></label>
+            <label><span>Volume mL</span><input id="sample-volume" type="number" min="0.1" step="0.1" value="2"></label>
+            <label><span>Mode</span><select id="sample-mode" class="select compact-select"><option value="clear">Clear liquid</option><option value="mixed">Mix first</option></select></label>
+          </div>
+          <button class="button" id="take-sample" type="button">Transfer sample</button>
+        </div>
+      </article>
+
+      <article class="campaign-card persistence-card">
+        <div class="campaign-card-heading"><span class="campaign-step">C</span><div><h3>Close and return</h3><p>Persist locally, advance stored chemistry, and inspect visible changes.</p></div></div>
+        <div class="campaign-actions two">
+          <button class="button button-primary" id="save-campaign" type="button">Save locally</button>
+          <button class="button" id="load-campaign" type="button">Load and advance</button>
+        </div>
+        <div class="inline-fields">
+          <label><span>Preview elapsed seconds</span><input id="offline-seconds" type="number" min="0" max="1800" step="10" value="120"></label>
+          <button class="button" id="advance-storage" type="button">Preview return</button>
+        </div>
+        <p class="field-help">Stored vessels enter passive conditions. The preview cap is explicit and does not reveal hidden compounds.</p>
+        <div class="return-summary empty" id="return-summary">No stored changes to report yet.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="timeline-panel">
+    <div class="timeline-heading">
+      <div><span class="eyebrow">History</span><h2>Vessel timeline</h2></div>
+      <div class="timeline-controls">
+        <select id="timeline-mode" class="select compact-select">
+          <option value="temperature">Temperature</option>
+          <option value="solvents">Solvent volumes</option>
+          <option value="compound">Compound amount</option>
+        </select>
+        <select id="timeline-compound" class="select compact-select"></select>
+      </div>
+    </div>
+    <canvas id="timeline-canvas" height="170"></canvas>
+    <div class="timeline-legend" id="timeline-legend"></div>
+  </section>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="chemistry-data.js"></script>
+  <script src="lot-generator.js"></script>
+  <script src="ingredient-model.js"></script>
+  <script src="simulation.js"></script>
+  <script src="storage-model.js"></script>
+  <script src="save-model.js"></script>
+  <script src="offline-simulation.js"></script>
+  <script src="app.js"></script>
+  <script src="campaign-ui.js"></script>
+</body>
+</html>

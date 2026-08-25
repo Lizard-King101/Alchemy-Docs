@@ -1,0 +1,287 @@
+{
+  "schema_version": "0.1.0",
+  "presets": [
+    {
+      "id": "blank_lab",
+      "name": "Blank Lab",
+      "tier": 0,
+      "summary": "An empty clean flask for freeform work.",
+      "goal": "Add solvents and controlled reagents, then make your own trouble.",
+      "vessel": {
+        "solvents": {},
+        "compounds": {},
+        "temperature_c": 21,
+        "target_temperature_c": 21,
+        "apparatus": "open",
+        "mixing": "none"
+      }
+    },
+    {
+      "id": "gentle_activation",
+      "name": "Gentle Veil Activation",
+      "tier": 1,
+      "summary": "A water-rich Veiloside extraction with delicate Somnine nearby.",
+      "goal": "Hold near 64\u00b0C. Release Veiline while preserving Somnine and avoiding Umbrol.",
+      "vessel": {
+        "solvents": {
+          "water": 58,
+          "ethanol": 22
+        },
+        "compounds": {
+          "veiloside": {
+            "polar": 8
+          },
+          "somnine": {
+            "polar": 6
+          }
+        },
+        "temperature_c": 21,
+        "target_temperature_c": 64,
+        "apparatus": "covered",
+        "mixing": "gentle"
+      }
+    },
+    {
+      "id": "open_overheat",
+      "name": "Open-Vessel Failure",
+      "tier": 1,
+      "summary": "The same dream chemistry, now invited to boil its own shoelaces.",
+      "goal": "Run at 98\u00b0C and watch solvent drift, Somnine denaturation, and Umbrol formation.",
+      "vessel": {
+        "solvents": {
+          "water": 50,
+          "ethanol": 35
+        },
+        "compounds": {
+          "veiloside": {
+            "polar": 8
+          },
+          "somnine": {
+            "polar": 6
+          }
+        },
+        "temperature_c": 21,
+        "target_temperature_c": 98,
+        "apparatus": "open",
+        "mixing": "gentle"
+      }
+    },
+    {
+      "id": "catalyzed_oneirite",
+      "name": "Catalyzed Oneirite",
+      "tier": 1,
+      "summary": "Argent Resin opens the lucid-dream path at a Somnine-safe temperature.",
+      "goal": "Hold 64\u201367\u00b0C. Compare Oneirite formation against the uncatalyzed route.",
+      "vessel": {
+        "solvents": {
+          "water": 48,
+          "ethanol": 28
+        },
+        "compounds": {
+          "veiloside": {
+            "polar": 8
+          },
+          "somnine": {
+            "polar": 5
+          },
+          "emberic_acid": {
+            "polar": 8
+          },
+          "argent_resin": {
+            "polar": 0.8
+          }
+        },
+        "temperature_c": 21,
+        "target_temperature_c": 65,
+        "apparatus": "covered",
+        "mixing": "gentle"
+      }
+    },
+    {
+      "id": "acid_competition",
+      "name": "Competing Acid Paths",
+      "tier": 2,
+      "summary": "Somnine and Veiline both want a limited pool of Emberic Acid.",
+      "goal": "Watch Oneirite and Somnate compete from the same state snapshot.",
+      "vessel": {
+        "solvents": {
+          "water": 50,
+          "ethanol": 25
+        },
+        "compounds": {
+          "somnine": {
+            "polar": 7
+          },
+          "veiline": {
+            "polar": 7
+          },
+          "emberic_acid": {
+            "polar": 7
+          }
+        },
+        "temperature_c": 45,
+        "target_temperature_c": 52,
+        "apparatus": "covered",
+        "mixing": "gentle"
+      }
+    },
+    {
+      "id": "aetherveil_interface",
+      "name": "Aetherveil Interface",
+      "tier": 3,
+      "summary": "Veiline waits in the polar layer while Aetherol hides in oil.",
+      "goal": "Vigorous stirring forms Aetherveil quickly, but leaves an emulsion to settle before separation.",
+      "vessel": {
+        "solvents": {
+          "water": 42,
+          "ethanol": 20,
+          "carrier_oil": 28
+        },
+        "compounds": {
+          "veiline": {
+            "polar": 7
+          },
+          "aetherol": {
+            "oil": 7
+          },
+          "argent_resin": {
+            "polar": 0.6
+          }
+        },
+        "temperature_c": 35,
+        "target_temperature_c": 49,
+        "apparatus": "covered",
+        "mixing": "vigorous"
+      }
+    },
+    {
+      "id": "dreamglass_crystallization",
+      "name": "Dreamglass Crystallization",
+      "tier": 2,
+      "summary": "Oneirite and Lunal Salt are poised to leave the liquid as violet crystal.",
+      "goal": "Cool toward 18\u00b0C, stop stirring, and watch color move from liquid into solid.",
+      "vessel": {
+        "solvents": {
+          "water": 62,
+          "ethanol": 18
+        },
+        "compounds": {
+          "oneirite": {
+            "polar": 8
+          },
+          "lunal_salt": {
+            "polar": 9
+          }
+        },
+        "temperature_c": 38,
+        "target_temperature_c": 18,
+        "apparatus": "covered",
+        "mixing": "none"
+      }
+    },
+    {
+      "id": "antisolvent_lunal",
+      "name": "Lunal Antisolvent",
+      "tier": 2,
+      "summary": "A warm water-rich Lunal Salt solution sits near its capacity.",
+      "goal": "Add strong or rectified spirit. The changing ethanol fraction can crash Lunal Salt into crystals.",
+      "vessel": {
+        "solvents": {
+          "water": 70,
+          "ethanol": 5
+        },
+        "compounds": {
+          "lunal_salt": {
+            "polar": 8
+          }
+        },
+        "temperature_c": 35,
+        "target_temperature_c": 35,
+        "apparatus": "covered",
+        "mixing": "none"
+      }
+    },
+    {
+      "id": "aetherol_distillation",
+      "name": "Aetherol Distillation",
+      "tier": 4,
+      "summary": "A spirit-rich brew contains volatile Aetherol across polar and oil phases.",
+      "goal": "Distill near 82\u00b0C into Receiver A, then inspect the captured solvent and essence.",
+      "vessel": {
+        "solvents": {
+          "water": 28,
+          "ethanol": 52,
+          "carrier_oil": 12
+        },
+        "compounds": {
+          "aetherol": {
+            "oil": 7
+          },
+          "veiline": {
+            "polar": 2
+          }
+        },
+        "temperature_c": 21,
+        "target_temperature_c": 82,
+        "apparatus": "distillation",
+        "mixing": "none",
+        "distill_target": "receiver_a"
+      }
+    },
+    {
+      "id": "somnate_liberation",
+      "name": "Somnate Liberation",
+      "tier": 2,
+      "summary": "A water-favoring sedative salt meets a basic mineral reagent.",
+      "goal": "Use Calx around 35\u00b0C to restore free Somnine, then observe its redistribution when oil is present.",
+      "vessel": {
+        "solvents": {
+          "water": 48,
+          "ethanol": 20,
+          "carrier_oil": 22
+        },
+        "compounds": {
+          "somnate": {
+            "polar": 7
+          },
+          "calx": {
+            "polar": 7
+          }
+        },
+        "temperature_c": 25,
+        "target_temperature_c": 35,
+        "apparatus": "covered",
+        "mixing": "gentle"
+      }
+    }
+  ],
+  "test_mixtures": [
+    {
+      "id": "moonflower_standard",
+      "name": "Moonflower Standard",
+      "description": "Controlled sleep-and-dream reference material.",
+      "compounds": {
+        "somnine": 4,
+        "veiloside": 5,
+        "lunal_salt": 1.5
+      }
+    },
+    {
+      "id": "emberroot_standard",
+      "name": "Emberroot Standard",
+      "description": "Warm acid reference with a volatile trace.",
+      "compounds": {
+        "emberic_acid": 5,
+        "aetherol": 0.6
+      }
+    },
+    {
+      "id": "silver_moss_standard",
+      "name": "Silver Moss Standard",
+      "description": "Catalytic silver resin in a mostly inert carrier.",
+      "compounds": {
+        "argent_resin": 1.2
+      }
+    }
+  ]
+}

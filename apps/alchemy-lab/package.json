@@ -1,0 +1,15 @@
+{
+  "name": "alchemy-lab-v2",
+  "version": "2.0.0-prototype",
+  "private": true,
+  "description": "Static Codex-driven fictional chemistry sandbox.",
+  "scripts": {
+    "build:data": "python tools/build_data.py",
+    "build:standalone": "python tools/build_standalone.py",
+    "build": "npm run build:data && npm run build:standalone && npm run build:manifest",
+    "test": "node tests/simulation.test.js",
+    "test:ui": "python tests/ui_smoke.py",
+    "verify": "npm test && npm run test:ui",
+    "build:manifest": "python tools/build_manifest.py"
+  }
+}

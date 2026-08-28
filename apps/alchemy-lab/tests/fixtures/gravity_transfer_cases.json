@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "two_phase_capacity_limited",
+      "source": {
+        "id": "source_flask",
+        "solvents": { "water": 60, "ethanol": 20, "carrier_oil": 40 },
+        "compounds": {
+          "veiline": { "polar": 10, "oil": 2, "solidSuspended": 4, "solidSettled": 6, "vapor": 0.5, "filterCake": 0.25 },
+          "aetherol": { "polar": 1, "oil": 8, "solidSuspended": 2, "solidSettled": 1, "vapor": 0.2, "filterCake": 0 }
+        },
+        "ingredientSources": [{ "sourceId": "matrix_a", "remainingMassG": 3 }],
+        "ingredientFilterCake": [{ "sourceId": "cake_a", "remainingMassG": 1 }],
+        "temperatureC": 35,
+        "emulsion": 0.2
+      },
+      "destination": {
+        "id": "receiver_beaker",
+        "solvents": { "water": 30, "ethanol": 10, "carrier_oil": 20 },
+        "compounds": {},
+        "ingredientSources": [],
+        "ingredientFilterCake": [],
+        "temperatureC": 20,
+        "emulsion": 0.1
+      },
+      "request": {
+        "sourceId": "source_flask",
+        "destinationId": "receiver_beaker",
+        "polarMl": 30,
+        "oilMl": 20,
+        "destinationCapacityMl": 100
+      },
+      "expected": {
+        "sourceSolvents": { "water": 37.5, "ethanol": 12.5, "carrier_oil": 20 },
+        "destinationSolvents": { "water": 48, "ethanol": 16, "carrier_oil": 36 },
+        "acceptedSolvents": { "water": 18, "ethanol": 6, "carrier_oil": 16 },
+        "spilledSolvents": { "water": 4.5, "ethanol": 1.5, "carrier_oil": 4 },
+        "acceptedVolumeMl": 40,
+        "spilledVolumeMl": 10,
+        "remainingCapacityMl": 0,
+        "destinationTemperatureC": 26,
+        "destinationEmulsion": 0.14,
+        "compoundChecks": [
+          { "location": "source", "compoundId": "veiline", "state": "polar", "value": 6.25 },
+          { "location": "source", "compoundId": "veiline", "state": "oil", "value": 1 },
+          { "location": "source", "compoundId": "veiline", "state": "solidSuspended", "value": 2.333333333333333 },
+          { "location": "source", "compoundId": "veiline", "state": "solidSettled", "value": 6 },
+          { "location": "accepted", "compoundId": "veiline", "state": "polar", "value": 3 },
+          { "location": "accepted", "compoundId": "veiline", "state": "oil", "value": 0.8 },
+          { "location": "accepted", "compoundId": "veiline", "state": "solidSuspended", "value": 1.3333333333333335 },
+          { "location": "spilled", "compoundId": "veiline", "state": "polar", "value": 0.75 },
+          { "location": "spilled", "compoundId": "veiline", "state": "oil", "value": 0.2 },
+          { "location": "spilled", "compoundId": "veiline", "state": "solidSuspended", "value": 0.33333333333333326 },
+          { "location": "destination", "compoundId": "aetherol", "state": "polar", "value": 0.3 },
+          { "location": "destination", "compoundId": "aetherol", "state": "oil", "value": 3.2 },
+          { "location": "destination", "compoundId": "aetherol", "state": "solidSuspended", "value": 0.6666666666666667 }
+        ]
+      }
+    },
+    {
+      "id": "off_target_oil_spill",
+      "source": {
+        "id": "source_flask",
+        "solvents": { "water": 60, "ethanol": 20, "carrier_oil": 40 },
+        "compounds": {
+          "veiline": { "polar": 10, "oil": 2, "solidSuspended": 4, "solidSettled": 6, "vapor": 0.5, "filterCake": 0.25 },
+          "aetherol": { "polar": 1, "oil": 8, "solidSuspended": 2, "solidSettled": 1, "vapor": 0.2, "filterCake": 0 }
+        },
+        "ingredientSources": [],
+        "ingredientFilterCake": [],
+        "temperatureC": 35,
+        "emulsion": 0.2
+      },
+      "destination": null,
+      "request": {
+        "sourceId": "source_flask",
+        "polarMl": 0,
+        "oilMl": 15,
+        "destinationCapacityMl": 0
+      },
+      "expected": {
+        "sourceSolvents": { "water": 60, "ethanol": 20, "carrier_oil": 25 },
+        "destinationSolvents": { "water": 0, "ethanol": 0, "carrier_oil": 0 },
+        "acceptedSolvents": { "water": 0, "ethanol": 0, "carrier_oil": 0 },
+        "spilledSolvents": { "water": 0, "ethanol": 0, "carrier_oil": 15 },
+        "acceptedVolumeMl": 0,
+        "spilledVolumeMl": 15,
+        "remainingCapacityMl": 0,
+        "destinationTemperatureC": 0,
+        "destinationEmulsion": 0,
+        "compoundChecks": [
+          { "location": "source", "compoundId": "veiline", "state": "oil", "value": 1.25 },
+          { "location": "source", "compoundId": "veiline", "state": "solidSuspended", "value": 3.5 },
+          { "location": "source", "compoundId": "veiline", "state": "solidSettled", "value": 6 },
+          { "location": "spilled", "compoundId": "veiline", "state": "oil", "value": 0.75 },
+          { "location": "spilled", "compoundId": "veiline", "state": "solidSuspended", "value": 0.5 },
+          { "location": "spilled", "compoundId": "aetherol", "state": "oil", "value": 3 },
+          { "location": "spilled", "compoundId": "aetherol", "state": "solidSuspended", "value": 0.25 }
+        ]
+      }
+    }
+  ]
+}

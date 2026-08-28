@@ -15,6 +15,12 @@ const Storage = require("../storage-model.js");
 const Save = require("../save-model.js");
 const Offline = require("../offline-simulation.js");
 const LotGenerator = require("../lot-generator.js");
+const GravityTransfer = require("../gravity-transfer.js");
+const gravityTransferCases = require("./fixtures/gravity_transfer_cases.json");
+
+function assertNear(actual, expected, label, epsilon = 1e-9) {
+  assert.ok(Math.abs(actual - expected) <= epsilon, `${label}: expected ${expected}, got ${actual}`);
+}
 
 function advance(engine, seconds, step = 0.5) {
   for (let time = 0; time < seconds; time += step) engine.step(Math.min(step, seconds - time));
@@ -813,6 +819,79 @@ const tests = [
     assert.equal(audit.healthy, true);
     assert.ok(audit.maxSolventError < 1e-5);
     assert.ok(audit.maxCompoundError < 1e-5);
+  }],
+  ["gravity transfer parity fixtures remain exact and matter-conserving", () => {
+    for (const fixture of gravityTransferCases.cases) {
+      const result = GravityTransfer.applyGravityTransfer(
+        fixture.source,
+        fixture.destination,
+        fixture.request,
+      );
+      for (const componentId of ["water", "ethanol", "carrier_oil"]) {
+        assertNear(result.source.solvents[componentId], fixture.expected.sourceSolvents[componentId], `${fixture.id} source ${componentId}`);
+        assertNear(result.accepted.solvents[componentId], fixture.expected.acceptedSolvents[componentId], `${fixture.id} accepted ${componentId}`);
+        assertNear(result.spilled.solvents[componentId], fixture.expected.spilledSolvents[componentId], `${fixture.id} spilled ${componentId}`);
+        if (result.destination != null) {
+          assertNear(result.destination.solvents[componentId], fixture.expected.destinationSolvents[componentId], `${fixture.id} destination ${componentId}`);
+        }
+        const before = fixture.source.solvents[componentId] + Number(fixture.destination?.solvents?.[componentId] || 0);
+        const after = result.source.solvents[componentId]
+          + Number(result.destination?.solvents?.[componentId] || 0)
+          + result.spilled.solvents[componentId];
+        assertNear(after, before, `${fixture.id} conserved ${componentId}`);
+      }
+      assertNear(result.acceptedVolumeMl, fixture.expected.acceptedVolumeMl, `${fixture.id} accepted volume`);
+      assertNear(result.spilledVolumeMl, fixture.expected.spilledVolumeMl, `${fixture.id} spilled volume`);
+      assertNear(result.destinationRemainingCapacityMl, fixture.expected.remainingCapacityMl, `${fixture.id} remaining capacity`);
+      if (result.destination != null) {
+        assertNear(result.destination.temperatureC, fixture.expected.destinationTemperatureC, `${fixture.id} temperature`);
+        assertNear(result.destination.emulsion, fixture.expected.destinationEmulsion, `${fixture.id} emulsion`);
+      }
+      for (const check of fixture.expected.compoundChecks) {
+        const owner = result[check.location];
+        const actual = Number(owner?.compounds?.[check.compoundId]?.[check.state] || 0);
+        assertNear(actual, check.value, `${fixture.id} ${check.location} ${check.compoundId}.${check.state}`);
+      }
+    }
+  }],
+  ["gravity transfer capacity allocation is independent of compound record order", () => {
+    const fixture = gravityTransferCases.cases[0];
+    const reversedSource = structuredClone(fixture.source);
+    reversedSource.compounds = Object.fromEntries(Object.entries(reversedSource.compounds).reverse());
+    const normal = GravityTransfer.applyGravityTransfer(fixture.source, fixture.destination, fixture.request);
+    const reversed = GravityTransfer.applyGravityTransfer(reversedSource, fixture.destination, fixture.request);
+    assert.deepEqual(reversed.source.solvents, normal.source.solvents);
+    assert.deepEqual(reversed.destination.solvents, normal.destination.solvents);
+    assert.deepEqual(reversed.accepted.solvents, normal.accepted.solvents);
+    assert.deepEqual(reversed.spilled.solvents, normal.spilled.solvents);
+  }],
+  ["gravity transfer leaves retained matter and caller snapshots untouched", () => {
+    const fixture = gravityTransferCases.cases[0];
+    const sourceBefore = structuredClone(fixture.source);
+    const destinationBefore = structuredClone(fixture.destination);
+    const result = GravityTransfer.applyGravityTransfer(fixture.source, fixture.destination, fixture.request);
+    assert.deepEqual(fixture.source, sourceBefore);
+    assert.deepEqual(fixture.destination, destinationBefore);
+    for (const compoundId of Object.keys(fixture.source.compounds)) {
+      assert.equal(result.source.compounds[compoundId].solidSettled, fixture.source.compounds[compoundId].solidSettled);
+      assert.equal(result.source.compounds[compoundId].vapor, fixture.source.compounds[compoundId].vapor);
+      assert.equal(result.source.compounds[compoundId].filterCake, fixture.source.compounds[compoundId].filterCake);
+    }
+    assert.deepEqual(result.source.ingredientSources, fixture.source.ingredientSources);
+    assert.deepEqual(result.source.ingredientFilterCake, fixture.source.ingredientFilterCake);
+  }],
+  ["gravity transfer rejects invalid requests before mutation", () => {
+    const fixture = gravityTransferCases.cases[0];
+    assert.throws(() => GravityTransfer.applyGravityTransfer(
+      fixture.source,
+      fixture.destination,
+      { ...fixture.request, polarMl: -1 },
+    ), /finite and nonnegative/);
+    assert.throws(() => GravityTransfer.applyGravityTransfer(
+      fixture.source,
+      { ...fixture.destination, id: fixture.source.id },
+      { ...fixture.request, destinationId: fixture.source.id },
+    ), /different vessels/);
   }],
 ];
 

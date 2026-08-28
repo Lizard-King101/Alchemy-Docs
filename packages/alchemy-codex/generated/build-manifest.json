@@ -1,121 +1,121 @@
 {
   "codex_version": "0.2.0",
-  "source_digest": "9d42f5f6e9d269457692b9ec9b5c88faa11a02f13b9c34791b26f91849ab054e",
+  "source_digest": "c77367800f1a9a2131a0a8983224ef9ace124cc90d727aacf3b74fbffc16c8bc",
   "files": [
     {
       "path": "contract\\constants.yaml",
-      "sha256": "0b6c7a88b440ce3065bc3c73a428209679941f3087256346d41f57d9309d6f7f",
-      "bytes": 1105
+      "sha256": "c6f3500540b98224a4c223858edbfe77eac5c05d2f903bc0df44ca749a8e9162",
+      "bytes": 1146
     },
     {
       "path": "contract\\taxonomy.yaml",
-      "sha256": "1ead4a9c731f2c8ddc272042995d83c63bb8a24eb04f0695dd9df78d44b931e4",
-      "bytes": 1600
+      "sha256": "6481ad2a71502c2c3e0645948510c2bd09a41be1a39866a7a6fd8dcbefb59596",
+      "bytes": 1668
     },
     {
       "path": "data\\apparatus.yaml",
-      "sha256": "ed04f79a1d9c80311a74d24c149c28dd3762dc9cca4e8878f6d38099bc8e82d9",
-      "bytes": 2562
+      "sha256": "58265c18ffeba5f36496a7bc940929562beb3811f35a53ae6434724eb61ebc9e",
+      "bytes": 2663
     },
     {
       "path": "data\\compounds\\analgesia-toxins.yaml",
-      "sha256": "d4d5ea6f3b9090aec2d7e88723ec5f9bd6db1579a4c47e6b3c641dc6cd857597",
-      "bytes": 7738
+      "sha256": "cc6cdefcc0dc01ba23fbf0f1dcc0925a3493d53b01c5d63412de30077ff4af48",
+      "bytes": 8051
     },
     {
       "path": "data\\compounds\\catalysts-reagents.yaml",
-      "sha256": "4acfe54b78ff946a3f430a7142e4dfe2e28bd96e5ca8bdf56fe5dfdd81cf6a00",
-      "bytes": 5962
+      "sha256": "642f8ee9eeba3f9e8fd1bc2879010587f18e09aab3fa37025377501c526fc13f",
+      "bytes": 6201
     },
     {
       "path": "data\\compounds\\dream-sleep.yaml",
-      "sha256": "aa996ed5abd8a6aa985e72db82f644de63e1718c9551bc695c4af670d0074f8e",
-      "bytes": 11852
+      "sha256": "89c8e098795a7bba5d0bbd569c949878d0ed0af3776d0398a29d6e31c024317b",
+      "bytes": 12322
     },
     {
       "path": "data\\compounds\\healing-preservation.yaml",
-      "sha256": "cd8d85f735fc23cfc308567493cc4a0a65404b6a565df29b87942785df7d2f5c",
-      "bytes": 6881
+      "sha256": "65707d672a1300f7ff981224803a0224b9f9af61a1737052c749aaa9cb211569",
+      "bytes": 7156
     },
     {
       "path": "data\\compounds\\stimulation-volatiles.yaml",
-      "sha256": "8a790198e68b886e3c579a5a613ea5ee4b98b2344496b79699b0c95985eb84a7",
-      "bytes": 7163
+      "sha256": "76b36b685a84a18b38523cb0ee0a7cb26973e0b3108c5679bf820c893c5c07bc",
+      "bytes": 7449
     },
     {
       "path": "data\\compounds\\wastes-byproducts.yaml",
-      "sha256": "63fa4928d6d897d9fdf148dc1587958e1c18eb7605aa1611f57633f56d016843",
-      "bytes": 4691
+      "sha256": "9b5f0a82e1e38589b05aee6a37aa487afbac0ec1feed88adb52494c5b89bebea",
+      "bytes": 4879
     },
     {
       "path": "data\\effects.yaml",
-      "sha256": "4110b52fb88fddbe4fad7c11c517de61b4b762e30155a27c1b4dad018a4d4f39",
-      "bytes": 1410
+      "sha256": "5faec2ca647a53fb46bff531668f25a1559e0a9e362ab9c7e48e32f4032d8be4",
+      "bytes": 1484
     },
     {
       "path": "data\\experiments\\topology-experiment-index.yaml",
-      "sha256": "9a8e38425ec89f3ddb002c1ed36f42e376ac17b95102293dea2ca10992c71bb6",
-      "bytes": 1875
+      "sha256": "cc8011f455bcfa8f211b94aa0819ef3a8d3bfaab4c7bd01eda14a6decfe3c984",
+      "bytes": 1925
     },
     {
       "path": "data\\families.yaml",
-      "sha256": "912c8748d575928cd4d041fb7d2093ef5a382c6dd9bbb71f278496f2f3c2c08d",
-      "bytes": 1975
+      "sha256": "6e83db51d88c28cc1d04889a6bc7bd729336d862b8f6de67afe4d6767d6337ef",
+      "bytes": 2019
     },
     {
       "path": "data\\ingredients\\bloodroot.yaml",
-      "sha256": "1b262585c052168618b8b45c44d37d57569218ba9f6638d4638a22f848060721",
-      "bytes": 4545
+      "sha256": "9eb21008c78165c1e980d397560b581f1a470c93edd5d1ae05136cf09627b047",
+      "bytes": 4658
     },
     {
       "path": "data\\ingredients\\emberroot.yaml",
-      "sha256": "1dfbf82b7a3cd1e25745b36d8445681cbba6a974ad9a8667b19bbe0d8343991c",
-      "bytes": 4412
+      "sha256": "d4ac3b53da944ed8d4cf439925741ca0e10e278d6b757d81395c483eeaf1b09d",
+      "bytes": 4525
     },
     {
       "path": "data\\ingredients\\moonflower.yaml",
-      "sha256": "bdfb953c1bd6e1fb4b16dd152a9def30da2be9291685e1a17e7f0cd4e2e9feb8",
-      "bytes": 4748
+      "sha256": "2cfb6215ca66bee829dc363a2dc7a4bb001e605071c4fd4d629435d0f509fb80",
+      "bytes": 4879
     },
     {
       "path": "data\\ingredients\\silver_moss.yaml",
-      "sha256": "45fdecfd9fa87b7fbfffb2aa73e843f1ea7901503491215a69961733e191c480",
-      "bytes": 4641
+      "sha256": "29b135455eb2c100d778c157a222318e22509aec272f0a80ebf7d2055238a250",
+      "bytes": 4755
     },
     {
       "path": "data\\processes.yaml",
-      "sha256": "4b54147e8004aace2a2ccfa2089666dd3c48a9ef678a9c62f8422f5508482001",
-      "bytes": 2596
+      "sha256": "13c918a6de40b897864b43b674b4ec7c168a6206fbb67a2c872b595f20c4ff66",
+      "bytes": 2668
     },
     {
       "path": "data\\reactions\\analgesia-toxins.yaml",
-      "sha256": "73b4c9ef497ee9cdee58728c1820aed3bca1ba03f8f27a55baf1a12633706264",
-      "bytes": 6123
+      "sha256": "0f54012f212a5af9474194f9fe403443740d2c3e1fe4a5e3403c15ec45c719e3",
+      "bytes": 6366
     },
     {
       "path": "data\\reactions\\dream-sleep.yaml",
-      "sha256": "2b287b8840cff4f5a2c4066d14085af09b2f87006b6acb837a9e5db448be2cfe",
-      "bytes": 12834
+      "sha256": "2e4b5673e10333bd557558aede45b71e91f41c7346a60fcaa6f8c6591992c567",
+      "bytes": 13344
     },
     {
       "path": "data\\reactions\\healing-preservation.yaml",
-      "sha256": "ca4f0798193a93c373756502beeafd0c29f25fe74924a3d55b86aa539edad498",
-      "bytes": 8331
+      "sha256": "f926ea1e98936b530b3f29ac01e3436f0cd0b8ae99d66b2efbea7ef5efd697f1",
+      "bytes": 8662
     },
     {
       "path": "data\\reactions\\shared-reagents-wastes.yaml",
-      "sha256": "53f45887e70ab7c5301278cee0174bd01b08a8307627aac62ca8cea65ef18ee9",
-      "bytes": 5478
+      "sha256": "aae1f31f993b0754b8c4dd64c913f94da709ee93e0d834f8016cc9e685b19a02",
+      "bytes": 5691
     },
     {
       "path": "data\\reactions\\stimulation-volatiles.yaml",
-      "sha256": "7826b556ee27eac0fb81029a0251bae4a69c9dddfd44d92ff1863a96e3736ff3",
-      "bytes": 9083
+      "sha256": "01dceebb91b695f972a3b5dd3b5bc128a3f11dc1fe1c26ad939c33a2ec8bbb81",
+      "bytes": 9439
     },
     {
       "path": "data\\solvents.yaml",
-      "sha256": "f724bc304ad4bd97587ea4fd33ffe6b8b6be3fefe6a0fa15dda9585f05d7ee8e",
-      "bytes": 1411
+      "sha256": "7c41abfe969c3beb88c9f7430e662b280a64cd7f55ba28279dfdc94b7fb502a2",
+      "bytes": 1471
     }
   ]
 }

@@ -21,6 +21,7 @@ def main() -> None:
         (ROOT / "chemistry-data.js").read_text(encoding="utf-8"),
         (ROOT / "lot-generator.js").read_text(encoding="utf-8"),
         (ROOT / "ingredient-model.js").read_text(encoding="utf-8"),
+        (ROOT / "gravity-transfer.js").read_text(encoding="utf-8"),
         (ROOT / "simulation.js").read_text(encoding="utf-8"),
         (ROOT / "storage-model.js").read_text(encoding="utf-8"),
         (ROOT / "save-model.js").read_text(encoding="utf-8"),
@@ -34,7 +35,7 @@ def main() -> None:
         f"<style>\n{css}\n</style>",
     )
     html = re.sub(
-        r'\s*<script src="(?:chemistry-data|lot-generator|ingredient-model|simulation|storage-model|save-model|offline-simulation|app|campaign-ui)\.js"></script>',
+        r'\s*<script src="(?:chemistry-data|lot-generator|ingredient-model|gravity-transfer|simulation|storage-model|save-model|offline-simulation|app|campaign-ui)\.js"></script>',
         "",
         html,
     )

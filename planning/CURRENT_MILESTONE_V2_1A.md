@@ -29,6 +29,19 @@ Recommended closeout order:
 
 Pressing is not a blocker because the accepted scope requires filtering **or** pressing, and the auditable filtration path is complete. Knowledge-aware summary wording depends on the minimal V2.1b knowledge-stage model and may be completed at that boundary.
 
+### Godot receiving-pour interoperability, 2026-08-27
+
+The browser now exposes one dependency-free `gravity-transfer.js` command and
+compound-level JSON fixture for the separately authorized Godot receiving-pour
+vertical slice. The command moves requested polar/oil volume, enforces
+destination capacity, and returns explicit accepted and spilled slices without
+mutating caller snapshots. Godot mirrors only this frozen operation and runs
+the same fixture in its bench self-check.
+
+This does not change V2.1a's **full Godot port** exclusion. The browser remains
+authoritative for reactions, extraction, storage, saves, and all wider
+chemistry. Decision D-024 and Godot ADR-005 record the interoperability seam.
+
 ## Implementation progress
 
 Completed on 2026-08-24 as the first narrow V2.1a slice:

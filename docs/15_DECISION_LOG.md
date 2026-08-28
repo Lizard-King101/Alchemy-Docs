@@ -39,6 +39,7 @@ This file records approved decisions and distinguishes them from recommendations
 | D-021 | Confirmed | Visual changes provide evidence but do not reveal every important transformation. | Preserves testing and reasoning. |
 | D-022 | Confirmed | Some meaningful failures should remain visually subtle. | Supports hidden traps such as Somnine denaturation without arbitrary surprise. |
 | D-023 | Confirmed | Chemistry is fictional and game-shaped, not a real chemistry simulator. | Enables readable consistency without unsafe or excessive realism. |
+| D-024 | Confirmed | Godot may mirror the frozen gravity-transfer command through shared fixtures while the browser remains the chemistry authority; reactions stay browser-only. | Enables an auditable receiving-pour slice without creating a competing chemistry engine. |
 
 ## Codex and data decisions
 
